@@ -15,7 +15,7 @@ Team: Ybyraiym Aktanberdi, Orazymbetov Zhantore
 
 ## Setup
 
-1. Create a Supabase project and run `supabase/schema.sql` in the SQL editor
+1. Create a Supabase project, then run `supabase link --project-ref <ref>` and `supabase db push`
 2. Copy `Config/Secrets.example.xcconfig` to `Config/Secrets.xcconfig` and put your project URL and anon key there
 3. Open `Qalmasyn.xcodeproj` and run
 
