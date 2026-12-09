@@ -41,6 +41,16 @@ Orazymbetov Zhantore:
 
 Each part lives in its own folder and storyboard, so we don't edit the same files.
 
+## Design
+
+Buyer flow
+
+![Buyer flow](design/buyer-flow.png)
+
+Venue flow
+
+![Venue flow](design/venue-flow.png)
+
 ## Screenshots
 
 coming soon
