@@ -2,7 +2,7 @@
 
 Food that venues didn't sell gets cheaper every 30 minutes until someone picks it up.
 
-Team: Aktan, (teammate)
+Team: Ybyraiym Aktanberdi, Orazymbetov Zhantore
 
 ## API
 
@@ -21,7 +21,7 @@ Team: Aktan, (teammate)
 
 ## Who does what
 
-Aktan:
+Ybyraiym Aktanberdi:
 - project setup, Supabase tables
 - Open Food Facts networking with Codable
 - Discover list with a custom cell (F2)
@@ -30,7 +30,7 @@ Aktan:
 - loading, error and empty states (F13–F15)
 - onboarding (F1)
 
-Teammate:
+Orazymbetov Zhantore:
 - target price, sends data back with a closure (F6)
 - checkout as a modal (F7)
 - pickup code (F8)
