@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="24127" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="Tab-Br-Ctl">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24063"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <scene sceneID="Tab-Br-Scn">
+            <objects>
+                <tabBarController id="Tab-Br-Ctl" sceneMemberID="viewController">
+                    <tabBar key="tabBar" contentMode="scaleToFill" id="Tab-Br-Bar">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="49"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </tabBar>
+                    <connections>
+                        <segue destination="Dsc-Rf-Ctl" kind="relationship" relationship="viewControllers" id="Dsc-Tb-Seg"/>
+                        <segue destination="Mpv-Rf-Ctl" kind="relationship" relationship="viewControllers" id="Mpv-Tb-Seg"/>
+                        <segue destination="Ord-Rf-Ctl" kind="relationship" relationship="viewControllers" id="Ord-Tb-Seg"/>
+                        <segue destination="Prf-Rf-Ctl" kind="relationship" relationship="viewControllers" id="Prf-Tb-Seg"/>
+                    </connections>
+                </tabBarController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Tab-Fr-Rsp" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+        </scene>
+        <scene sceneID="Dsc-Rf-Scn">
+            <objects>
+                <viewControllerPlaceholder storyboardName="Discover" id="Dsc-Rf-Ctl" sceneMemberID="viewController"/>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Dscr-Fr-Rsp" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+        </scene>
+        <scene sceneID="Mpv-Rf-Scn">
+            <objects>
+                <viewControllerPlaceholder storyboardName="Map" id="Mpv-Rf-Ctl" sceneMemberID="viewController"/>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Mpvr-Fr-Rsp" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+        </scene>
+        <scene sceneID="Ord-Rf-Scn">
+            <objects>
+                <viewControllerPlaceholder storyboardName="Orders" id="Ord-Rf-Ctl" sceneMemberID="viewController"/>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Ordr-Fr-Rsp" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+        </scene>
+        <scene sceneID="Prf-Rf-Scn">
+            <objects>
+                <viewControllerPlaceholder storyboardName="Profile" id="Prf-Rf-Ctl" sceneMemberID="viewController"/>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Prfr-Fr-Rsp" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+        </scene>
+    </scenes>
+</document>
