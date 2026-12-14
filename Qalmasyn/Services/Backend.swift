@@ -1,6 +1,17 @@
 import Foundation
 import Supabase
 
+enum BackendError: LocalizedError {
+    case notConfigured
+
+    var errorDescription: String? {
+        switch self {
+        case .notConfigured:
+            return "Supabase is not configured. Check Config/Secrets.xcconfig."
+        }
+    }
+}
+
 enum Backend {
     static let client: SupabaseClient? = {
         guard let link = Bundle.main.object(forInfoDictionaryKey: "SupabaseURL") as? String,
@@ -11,4 +22,11 @@ enum Backend {
         }
         return SupabaseClient(supabaseURL: url, supabaseKey: key)
     }()
+
+    static func requireClient() throws -> SupabaseClient {
+        guard let client else {
+            throw BackendError.notConfigured
+        }
+        return client
+    }
 }
