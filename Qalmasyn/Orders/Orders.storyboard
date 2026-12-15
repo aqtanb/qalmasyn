@@ -116,6 +116,9 @@
                                             <slider opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" value="0.5" minValue="0.0" maxValue="1" translatesAutoresizingMaskIntoConstraints="NO" id="o1k-BV-JhR" userLabel="Price Slider">
                                                 <rect key="frame" x="0.0" y="0.0" width="353" height="34"/>
                                                 <color key="minimumTrackTintColor" red="0.12156862745098039" green="0.36862745098039218" blue="0.23137254901960785" alpha="1" colorSpace="calibratedRGB"/>
+                                                <connections>
+                                                    <action selector="sliderChanged:" destination="4iD-b2-UP5" eventType="valueChanged" id="07v-Lm-ydw"/>
+                                                </connections>
                                             </slider>
                                             <stackView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="hxL-0d-eYL" userLabel="Range Row">
                                                 <rect key="frame" x="0.0" y="40" width="353" height="15.666666666666664"/>
@@ -184,6 +187,9 @@
                                     <fontDescription key="titleFontDescription" type="system" weight="semibold" pointSize="17"/>
                                     <color key="baseBackgroundColor" red="0.12156862745098039" green="0.36862745098039218" blue="0.23137254901960785" alpha="1" colorSpace="calibratedRGB"/>
                                 </buttonConfiguration>
+                                <connections>
+                                    <action selector="saveTapped:" destination="4iD-b2-UP5" eventType="touchUpInside" id="pF8-Ub-PB9"/>
+                                </connections>
                             </button>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="ffo-Rb-TOP"/>
@@ -198,6 +204,16 @@
                             <constraint firstItem="ffo-Rb-TOP" firstAttribute="bottom" secondItem="Yx2-kO-27n" secondAttribute="bottom" constant="16" id="y5A-D1-kuQ"/>
                         </constraints>
                     </view>
+                    <connections>
+                        <outlet property="discountLabel" destination="ArL-Fm-r1Q" id="VwG-4E-TGS"/>
+                        <outlet property="expectedLabel" destination="7Nb-jn-RCC" id="Jxo-NF-YXj"/>
+                        <outlet property="maxPriceLabel" destination="WpG-V4-p0J" id="m27-75-RFN"/>
+                        <outlet property="minPriceLabel" destination="pTo-H9-nlJ" id="Z1P-2T-QJC"/>
+                        <outlet property="priceCardView" destination="7nM-y7-rhb" id="98u-dT-Sf7"/>
+                        <outlet property="priceSlider" destination="o1k-BV-JhR" id="jTZ-eS-PQs"/>
+                        <outlet property="subtitleLabel" destination="zws-Xn-gvU" id="cpN-ia-92g"/>
+                        <outlet property="targetPriceLabel" destination="149-wS-O8I" id="jqr-vh-QCl"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="3am-wJ-vjF" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
