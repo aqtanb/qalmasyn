@@ -20,7 +20,13 @@ enum Backend {
               !key.isEmpty else {
             return nil
         }
-        return SupabaseClient(supabaseURL: url, supabaseKey: key)
+        return SupabaseClient(
+            supabaseURL: url,
+            supabaseKey: key,
+            options: SupabaseClientOptions(
+                auth: .init(emitLocalSessionAsInitialSession: true)
+            )
+        )
     }()
 
     static func requireClient() throws -> SupabaseClient {
