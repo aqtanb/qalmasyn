@@ -1,6 +1,5 @@
 import UIKit
 
-/// Resolves listing photos from `imageLink` or via Open Food Facts barcode lookup with in-memory caching.
 final class ListingImageResolver {
     static let shared = ListingImageResolver()
 

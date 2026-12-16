@@ -100,8 +100,6 @@ final class FilterSortViewController: UIViewController {
         syncControlsFromFilter()
     }
 
-    // MARK: - Layout
-
     private func setupUI() {
         let headerView = buildHeader()
 
@@ -395,8 +393,6 @@ final class FilterSortViewController: UIViewController {
         return label
     }
 
-    // MARK: - State Sync
-
     private func syncControlsFromFilter() {
         for button in sortButtons {
             let isSelected = button.tag == draftFilter.sortBy.rawValue
@@ -432,8 +428,6 @@ final class FilterSortViewController: UIViewController {
         let noun = count == 1 ? "result" : "results"
         applyButton.setTitle("Show \(count) \(noun)", for: .normal)
     }
-
-    // MARK: - Actions
 
     @objc private func sortOptionTapped(_ sender: UIButton) {
         guard let option = ListingSortOption(rawValue: sender.tag) else { return }

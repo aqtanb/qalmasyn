@@ -15,8 +15,6 @@ final class DiscoverViewController: UIViewController {
     private var refreshTimer: Timer?
     private var categoryButtons: [UIButton] = []
 
-    // MARK: - Top Chrome
-
     private let greetingLabel: UILabel = {
         let label = UILabel()
         label.font = .systemFont(ofSize: 13, weight: .regular)
@@ -103,8 +101,6 @@ final class DiscoverViewController: UIViewController {
         return label
     }()
 
-    // MARK: - Table & Header Components
-
     private let tableView: UITableView = {
         let table = UITableView(frame: .zero, style: .plain)
         table.backgroundColor = .clear
@@ -141,8 +137,6 @@ final class DiscoverViewController: UIViewController {
         return button
     }()
 
-    // MARK: - State Views (F13-F15)
-
     private let loadingView: DiscoverLoadingView = {
         let view = DiscoverLoadingView()
         view.translatesAutoresizingMaskIntoConstraints = false
@@ -164,8 +158,6 @@ final class DiscoverViewController: UIViewController {
     }()
 
     private var tableHeaderContainer: UIView?
-
-    // MARK: - Lifecycle
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -207,8 +199,6 @@ final class DiscoverViewController: UIViewController {
         stopPriceTimer()
         NotificationCenter.default.removeObserver(self)
     }
-
-    // MARK: - Setup
 
     private func setupUI() {
         let headerView = buildTopHeader()
@@ -545,8 +535,6 @@ final class DiscoverViewController: UIViewController {
         }
     }
 
-    // MARK: - Data Loading
-
     private func loadListings(showSkeleton: Bool) {
         if showSkeleton {
             setState(.loading)
@@ -618,8 +606,6 @@ final class DiscoverViewController: UIViewController {
 
         tableView.reloadData()
     }
-
-    // MARK: - UI Updates
 
     private func updateGreeting() {
         let hour = Calendar.current.component(.hour, from: Date())
@@ -708,8 +694,6 @@ final class DiscoverViewController: UIViewController {
         refreshTimer?.invalidate()
         refreshTimer = nil
     }
-
-    // MARK: - Actions
 
     @objc private func handlePullToRefresh() {
         loadListings(showSkeleton: false)
@@ -815,8 +799,6 @@ final class DiscoverViewController: UIViewController {
     }
 }
 
-// MARK: - UITableViewDataSource & UITableViewDelegate
-
 extension DiscoverViewController: UITableViewDataSource, UITableViewDelegate {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         visibleListings.count
@@ -850,8 +832,6 @@ extension DiscoverViewController: UITableViewDataSource, UITableViewDelegate {
     }
 }
 
-// MARK: - FilterSortDelegate
-
 extension DiscoverViewController: FilterSortDelegate {
     func filterSortViewController(_ controller: FilterSortViewController, didApply filter: DiscoverFilter) {
         self.filter = filter
@@ -859,8 +839,6 @@ extension DiscoverViewController: FilterSortDelegate {
         applyFilterAndReload()
     }
 }
-
-// MARK: - UITextFieldDelegate
 
 extension DiscoverViewController: UITextFieldDelegate {
     func textFieldShouldReturn(_ textField: UITextField) -> Bool {

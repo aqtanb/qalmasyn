@@ -125,7 +125,6 @@ struct DiscoverFilter: Equatable {
 
 enum DiscoverLocation {
     static let displayName = "Bostandyk, Almaty"
-    /// Central Bostandyk reference coordinate used for distance calculations.
     static let bostandyk = CLLocation(latitude: 43.2389, longitude: 76.9457)
 }
 

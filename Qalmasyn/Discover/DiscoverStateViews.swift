@@ -1,7 +1,5 @@
 import UIKit
 
-// MARK: - F13: Loading State (Skeleton Cards)
-
 final class DiscoverLoadingView: UIView {
     private var skeletonViews: [UIView] = []
     private let activityIndicator: UIActivityIndicatorView = {
@@ -163,8 +161,6 @@ final class DiscoverLoadingView: UIView {
     }
 }
 
-// MARK: - F14: Error State (No Connection)
-
 final class DiscoverErrorView: UIView {
     var onRetry: (() -> Void)?
     var onShowSaved: (() -> Void)?
@@ -299,8 +295,6 @@ final class DiscoverErrorView: UIView {
         onShowSaved?()
     }
 }
-
-// MARK: - F15: Empty State (Nothing Nearby Yet)
 
 final class DiscoverEmptyView: UIView {
     var onPrimaryAction: (() -> Void)?
