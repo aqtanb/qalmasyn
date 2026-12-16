@@ -48,8 +48,13 @@ struct Listing: Codable, Hashable, Identifiable {
     }
 
     var discountPercent: Int {
+        discountPercent(for: currentPrice)
+    }
+
+    /// Скидка в процентах от исходной цены для любой цены, не только текущей.
+    func discountPercent(for price: Int) -> Int {
         guard startPrice > 0 else { return 0 }
-        let ratio = Double(startPrice - currentPrice) / Double(startPrice)
+        let ratio = Double(startPrice - price) / Double(startPrice)
         return max(0, Int((ratio * 100).rounded()))
     }
 
