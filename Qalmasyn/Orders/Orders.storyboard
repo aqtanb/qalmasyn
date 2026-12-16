@@ -283,6 +283,9 @@
                                                                             </label>
                                                                             <stepper opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" value="1" minimumValue="1" maximumValue="10" translatesAutoresizingMaskIntoConstraints="NO" id="LA8-eD-a2B" userLabel="Quantity Stepper">
                                                                                 <rect key="frame" x="1" y="22" width="93" height="32"/>
+                                                                                <connections>
+                                                                                    <action selector="quantityChanged:" destination="nH1-yv-VIO" eventType="valueChanged" id="x2C-qk-UiN"/>
+                                                                                </connections>
                                                                             </stepper>
                                                                         </subviews>
                                                                     </stackView>
@@ -475,6 +478,9 @@
                                                                     <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="qEx-Qe-Vpt" userLabel="Donation Switch">
                                                                         <rect key="frame" x="242" y="86" width="63" height="28"/>
                                                                         <color key="onTintColor" red="0.36862745098039218" green="0.30980392156862746" blue="0.63529411764705879" alpha="1" colorSpace="calibratedRGB"/>
+                                                                        <connections>
+                                                                            <action selector="donationChanged:" destination="nH1-yv-VIO" eventType="valueChanged" id="f2y-GU-yfR"/>
+                                                                        </connections>
                                                                     </switch>
                                                                 </subviews>
                                                             </stackView>
@@ -524,6 +530,9 @@
                                     <fontDescription key="titleFontDescription" type="system" weight="semibold" pointSize="17"/>
                                     <color key="baseBackgroundColor" red="0.12156862745098039" green="0.36862745098039218" blue="0.23137254901960785" alpha="1" colorSpace="calibratedRGB"/>
                                 </buttonConfiguration>
+                                <connections>
+                                    <action selector="payTapped:" destination="nH1-yv-VIO" eventType="touchUpInside" id="iwk-PX-0bL"/>
+                                </connections>
                             </button>
                             <activityIndicatorView hidden="YES" opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" hidesWhenStopped="YES" style="medium" translatesAutoresizingMaskIntoConstraints="NO" id="BcY-gz-NTV" userLabel="Pay Spinner">
                                 <rect key="frame" x="177.5" y="615" width="20" height="20"/>
@@ -544,6 +553,22 @@
                             <constraint firstItem="XQz-qG-lWQ" firstAttribute="top" secondItem="tUo-UP-zvv" secondAttribute="top" id="zS1-wl-IwV"/>
                         </constraints>
                     </view>
+                    <connections>
+                        <outlet property="donationSwitch" destination="qEx-Qe-Vpt" id="c4v-aN-4A4"/>
+                        <outlet property="donationTitleLabel" destination="z49-Gv-ZE6" id="4hq-iS-QAY"/>
+                        <outlet property="feeValueLabel" destination="lOX-6H-jbG" id="zLy-dq-zNq"/>
+                        <outlet property="itemImageView" destination="9QF-4c-OWT" id="08Y-vd-cQ4"/>
+                        <outlet property="itemPriceValueLabel" destination="7MP-oV-xXt" id="0yF-ck-hfg"/>
+                        <outlet property="itemTitleLabel" destination="qna-Bl-Fe0" id="aFy-cd-kJ4"/>
+                        <outlet property="itemVenueLabel" destination="6SV-oM-tG4" id="Fnz-S4-74y"/>
+                        <outlet property="lockLabel" destination="JeU-1h-JZk" id="z0f-7F-zYD"/>
+                        <outlet property="payButton" destination="HfA-Zn-CAN" id="Ge3-Oe-6Zd"/>
+                        <outlet property="paySpinner" destination="BcY-gz-NTV" id="gHl-CC-XgY"/>
+                        <outlet property="quantityLabel" destination="Z8q-d4-zou" id="GYK-mw-MLW"/>
+                        <outlet property="quantityStepper" destination="LA8-eD-a2B" id="9tS-hF-BPO"/>
+                        <outlet property="savingsValueLabel" destination="ZpF-m4-Iov" id="dkA-x2-LwF"/>
+                        <outlet property="totalValueLabel" destination="Cjn-Bd-eix" id="Ecs-a9-GTx"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="iJz-FL-VQk" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
                 <stackView opaque="NO" contentMode="scaleToFill" id="4Wa-t0-Met" userLabel="Fee Row">
