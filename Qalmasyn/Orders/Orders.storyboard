@@ -4,7 +4,6 @@
     <dependencies>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="25507"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
-        <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <scenes>
@@ -878,10 +877,13 @@
                                     <segment title="Active"/>
                                     <segment title="History"/>
                                 </segments>
+                                <connections>
+                                    <action selector="segmentChanged:" destination="Ord-Vc-Ctl" eventType="valueChanged" id="r4q-s3-uWh"/>
+                                </connections>
                             </segmentedControl>
                             <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="100" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="u6A-Hh-VXc">
                                 <rect key="frame" x="0.0" y="219" width="440" height="737"/>
-                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <color key="sectionIndexBackgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <prototypes>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="none" indentationWidth="10" reuseIdentifier="OrderCell" rowHeight="100" id="M0U-7i-Wo2" userLabel="Order Cell" customClass="OrderCell" customModule="Qalmasyn" customModuleProvider="target">
@@ -1020,6 +1022,9 @@
                                             <color key="baseForegroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                             <color key="baseBackgroundColor" red="0.12156862745098039" green="0.36862745098039218" blue="0.23137254901960785" alpha="1" colorSpace="calibratedRGB"/>
                                         </buttonConfiguration>
+                                        <connections>
+                                            <action selector="actionTapped:" destination="Ord-Vc-Ctl" eventType="touchUpInside" id="jWU-lj-qr8"/>
+                                        </connections>
                                     </button>
                                 </subviews>
                             </stackView>
@@ -1042,6 +1047,15 @@
                         </constraints>
                     </view>
                     <navigationItem key="navigationItem" title="Orders" id="Ord-Ni-Itm"/>
+                    <connections>
+                        <outlet property="actionButton" destination="aen-49-PiW" id="bWj-mS-J18"/>
+                        <outlet property="loadingIndicator" destination="Z8l-He-kAS" id="FiA-dk-Qpe"/>
+                        <outlet property="messageLabel" destination="jOl-u4-foc" id="Oyu-z7-FrH"/>
+                        <outlet property="messageStack" destination="jUS-zn-WkD" id="QtL-Ws-Xw0"/>
+                        <outlet property="messageTitleLabel" destination="QXq-vt-Pfe" id="rYh-Ey-ONa"/>
+                        <outlet property="segmentControl" destination="xCv-iG-AHG" id="QkP-m7-Fff"/>
+                        <outlet property="tableView" destination="u6A-Hh-VXc" id="rc4-Ea-OnO"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Ordv-Fr-Rsp" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
@@ -1057,8 +1071,5 @@
         <image name="location.fill" catalog="system" width="128" height="123"/>
         <image name="lock.fill" catalog="system" width="107" height="128"/>
         <image name="qrcode" catalog="system" width="128" height="119"/>
-        <systemColor name="systemBackgroundColor">
-            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-        </systemColor>
     </resources>
 </document>
