@@ -216,7 +216,7 @@ final class CheckoutViewController: UIViewController {
     // MARK: - Navigation
 
     private func showPickupCode(for order: Order) {
-        let pickup = PickupCodeViewController(order: order, listing: listing)
+        let pickup = PickupCodeViewController.make(order: order, listing: listing, showsDoneButton: true)
         navigationController?.pushViewController(pickup, animated: true)
     }
 }
