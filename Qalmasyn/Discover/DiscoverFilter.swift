@@ -13,6 +13,14 @@ enum ListingSortOption: Int, CaseIterable {
         case .distance: return "Distance"
         }
     }
+
+    var sectionTitle: String {
+        switch self {
+        case .nextDrop: return "Dropping soon"
+        case .price: return "Lowest price first"
+        case .distance: return "Nearest to you"
+        }
+    }
 }
 
 struct DiscoverFilter: Equatable {
@@ -121,11 +129,54 @@ struct DiscoverFilter: Equatable {
             }
         }
     }
+    func emptyStateCopy(searchText: String) -> (subtitle: String, primaryTitle: String, canWiden: Bool) {
+        let trimmed = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
+        let distanceText = String(format: "%.0f km", maxDistanceKm)
+        let canWiden = maxDistanceKm < Self.maxDistanceLimitKm
+
+        if !trimmed.isEmpty {
+            return (
+                "No \"\(trimmed)\" offers within \(distanceText) right now. Clear your search or widen the radius to see more drops.",
+                "Clear search & filters",
+                canWiden
+            )
+        }
+        if !isDefault {
+            return (
+                "No offers match your current filters within \(distanceText). Reset filters or widen your search area.",
+                "Reset all filters",
+                canWiden
+            )
+        }
+        return (
+            "No offers nearby right now. Venues post fresh leftovers every evening — pull to refresh soon.",
+            "Refresh offers",
+            canWiden
+        )
+    }
+
+    func bannerSummary(for listings: [Listing]) -> String {
+        let count = listings.count
+        let maxDiscount = listings.map(\.discountPercent).max() ?? 0
+        guard count > 0, maxDiscount > 0 else {
+            return "Fresh surplus offers nearby · drops every 30 min"
+        }
+        let noun = count == 1 ? "offer" : "offers"
+        return "\(count) \(noun) within \(Int(maxDistanceKm)) km · up to −\(maxDiscount)%"
+    }
 }
 
 enum DiscoverLocation {
     static let displayName = "Bostandyk, Almaty"
     static let bostandyk = CLLocation(latitude: 43.2389, longitude: 76.9457)
+
+    static func greeting(for date: Date = Date()) -> String {
+        switch Calendar.current.component(.hour, from: date) {
+        case 5..<12: return "Good morning"
+        case 12..<18: return "Good afternoon"
+        default: return "Good evening"
+        }
+    }
 }
 
 extension Listing {
