@@ -884,7 +884,7 @@
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                 <color key="sectionIndexBackgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <prototypes>
-                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="none" indentationWidth="10" reuseIdentifier="OrderCell" rowHeight="100" id="M0U-7i-Wo2" userLabel="Order Cell">
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="none" indentationWidth="10" reuseIdentifier="OrderCell" rowHeight="100" id="M0U-7i-Wo2" userLabel="Order Cell" customClass="OrderCell" customModule="Qalmasyn" customModuleProvider="target">
                                         <rect key="frame" x="0.0" y="50" width="440" height="100"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="M0U-7i-Wo2" id="XJH-F9-fvI">
@@ -984,6 +984,13 @@
                                             </constraints>
                                         </tableViewCellContentView>
                                         <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <connections>
+                                            <outlet property="badgeLabel" destination="t3X-hg-2k9" id="4IF-qQ-rCP"/>
+                                            <outlet property="badgeView" destination="xIU-fk-v24" id="J0a-52-2lC"/>
+                                            <outlet property="itemImageView" destination="Y6J-nr-nV8" id="YYS-Gv-fHy"/>
+                                            <outlet property="subtitleLabel" destination="mQD-Xu-lSA" id="lyg-sR-1zg"/>
+                                            <outlet property="titleLabel" destination="glf-QY-QXG" id="9wa-5l-OGf"/>
+                                        </connections>
                                     </tableViewCell>
                                 </prototypes>
                             </tableView>
