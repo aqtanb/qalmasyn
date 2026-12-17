@@ -1,6 +1,9 @@
 import UIKit
 
 final class ItemDetailViewController: UIViewController {
+
+    // MARK: - Factory
+
     private static let storyboardName = "Discover"
     private static let storyboardID = "ItemDetailViewController"
 
@@ -11,7 +14,11 @@ final class ItemDetailViewController: UIViewController {
         }
     }
 
+    // MARK: - Properties
+
     let listing: Listing
+
+    // MARK: - Init
 
     init?(coder: NSCoder, listing: Listing) {
         self.listing = listing
@@ -22,6 +29,8 @@ final class ItemDetailViewController: UIViewController {
     required init?(coder: NSCoder) {
         fatalError("Use ItemDetailViewController.make(listing:)")
     }
+
+    // MARK: - Lifecycle
 
     override func viewDidLoad() {
         super.viewDidLoad()

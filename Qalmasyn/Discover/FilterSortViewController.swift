@@ -5,6 +5,9 @@ protocol FilterSortDelegate: AnyObject {
 }
 
 final class FilterSortViewController: UIViewController {
+
+    // MARK: - Factory
+
     private static let storyboardName = "Discover"
     private static let storyboardID = "FilterSortViewController"
 
@@ -28,6 +31,8 @@ final class FilterSortViewController: UIViewController {
         return controller
     }
 
+    // MARK: - Outlets
+
     @IBOutlet private weak var sortSegmentedControl: UISegmentedControl!
     @IBOutlet private var categoryButtons: [UIButton]!
     @IBOutlet private weak var distanceValueLabel: UILabel!
@@ -40,11 +45,15 @@ final class FilterSortViewController: UIViewController {
     @IBOutlet private weak var favoritesOnlySwitch: UISwitch!
     @IBOutlet private weak var applyButton: UIButton!
 
+    // MARK: - Properties
+
     weak var delegate: FilterSortDelegate?
 
     private var draftFilter: DiscoverFilter
     private let allListings: [Listing]
     private let searchText: String
+
+    // MARK: - Init
 
     init?(
         coder: NSCoder,
@@ -63,6 +72,8 @@ final class FilterSortViewController: UIViewController {
         fatalError("Use FilterSortViewController.make(filter:allListings:searchText:delegate:)")
     }
 
+    // MARK: - Lifecycle
+
     override func viewDidLoad() {
         super.viewDidLoad()
         sheetPresentationController?.detents = [.large()]
@@ -77,6 +88,8 @@ final class FilterSortViewController: UIViewController {
 
         syncControlsFromFilter()
     }
+
+    // MARK: - Private
 
     private func syncControlsFromFilter() {
         sortSegmentedControl.selectedSegmentIndex = draftFilter.sortBy.rawValue
@@ -108,6 +121,8 @@ final class FilterSortViewController: UIViewController {
         let noun = count == 1 ? "result" : "results"
         applyButton.configuration?.title = "Show \(count) \(noun)"
     }
+
+    // MARK: - Actions
 
     @IBAction private func sortChanged(_ sender: UISegmentedControl) {
         guard let option = ListingSortOption(rawValue: sender.selectedSegmentIndex) else { return }

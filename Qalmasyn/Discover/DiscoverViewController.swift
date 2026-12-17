@@ -3,6 +3,8 @@ import UIKit
 final class DiscoverViewController: UIViewController {
     private enum ViewState { case loading, error(String), loaded }
 
+    // MARK: - Outlets
+
     @IBOutlet private weak var greetingLabel: UILabel!
     @IBOutlet private weak var locationLabel: UILabel!
     @IBOutlet private weak var notificationButton: UIButton!
@@ -26,12 +28,16 @@ final class DiscoverViewController: UIViewController {
     @IBOutlet private weak var emptyPrimaryButton: UIButton!
     @IBOutlet private weak var widenRadiusButton: UIButton!
 
+    // MARK: - Properties
+
     private var allListings: [Listing] = []
     private var visibleListings: [Listing] = []
     private var filter: DiscoverFilter = .default
     private var state: ViewState = .loading
     private var refreshTimer: Timer?
     private let refreshControl = UIRefreshControl()
+
+    // MARK: - Lifecycle
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -69,6 +75,8 @@ final class DiscoverViewController: UIViewController {
 
     deinit { refreshTimer?.invalidate(); NotificationCenter.default.removeObserver(self) }
 
+    // MARK: - Data Loading
+
     private func loadListings(showSkeleton: Bool) {
         if showSkeleton { setState(.loading) }
         Task { @MainActor [weak self] in
@@ -81,14 +89,13 @@ final class DiscoverViewController: UIViewController {
                 applyFilterAndReload()
             } catch {
                 refreshControl.endRefreshing()
-                if allListings.isEmpty || showSkeleton {
-                    setState(.error(error.localizedDescription))
-                } else {
-                    presentAlert(title: "Couldn't refresh", message: error.localizedDescription)
-                }
+                if allListings.isEmpty || showSkeleton { setState(.error(error.localizedDescription)) }
+                else { presentAlert(title: "Couldn't refresh", message: error.localizedDescription) }
             }
         }
     }
+
+    // MARK: - Private
 
     private func setState(_ newState: ViewState) {
         state = newState
@@ -102,10 +109,7 @@ final class DiscoverViewController: UIViewController {
         }
         loadingView.isHidden = !isLoading
         errorView.isHidden = !isError
-        if isLoading || isError {
-            emptyView.isHidden = true
-            tableView.isHidden = true
-        }
+        if isLoading || isError { emptyView.isHidden = true; tableView.isHidden = true }
         setSkeletonAnimating(isLoading)
     }
 
@@ -115,9 +119,7 @@ final class DiscoverViewController: UIViewController {
             view.layer.removeAllAnimations()
             view.alpha = 1
             guard animating else { return }
-            UIView.animate(withDuration: 0.9, delay: 0, options: [.repeat, .autoreverse, .allowUserInteraction]) {
-                view.alpha = 0.45
-            }
+            UIView.animate(withDuration: 0.9, delay: 0, options: [.repeat, .autoreverse, .allowUserInteraction]) { view.alpha = 0.45 }
         }
     }
 
@@ -182,6 +184,8 @@ final class DiscoverViewController: UIViewController {
         present(alert, animated: true)
     }
 
+    // MARK: - Actions
+
     @objc private func handlePullToRefresh() { loadListings(showSkeleton: false) }
 
     @objc private func localStoreDidChange() {
@@ -239,13 +243,8 @@ final class DiscoverViewController: UIViewController {
 
     @IBAction private func emptyPrimaryTapped(_ sender: UIButton) {
         let hasQuery = !(searchField.text ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-        if hasQuery || !filter.isDefault {
-            searchField.text = nil
-            filter = .default
-            applyFilterAndReload()
-        } else {
-            loadListings(showSkeleton: true)
-        }
+        if hasQuery || !filter.isDefault { searchField.text = nil; filter = .default; applyFilterAndReload() }
+        else { loadListings(showSkeleton: true) }
     }
 
     @IBAction private func widenRadiusTapped(_ sender: UIButton) {
@@ -254,6 +253,8 @@ final class DiscoverViewController: UIViewController {
         applyFilterAndReload()
     }
 }
+
+// MARK: - UITableViewDataSource & UITableViewDelegate
 
 extension DiscoverViewController: UITableViewDataSource, UITableViewDelegate {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int { visibleListings.count }
@@ -278,6 +279,8 @@ extension DiscoverViewController: UITableViewDataSource, UITableViewDelegate {
     }
 }
 
+// MARK: - FilterSortDelegate
+
 extension DiscoverViewController: FilterSortDelegate {
     func filterSortViewController(_ controller: FilterSortViewController, didApply filter: DiscoverFilter) {
         self.filter = filter
@@ -285,6 +288,8 @@ extension DiscoverViewController: FilterSortDelegate {
         applyFilterAndReload()
     }
 }
+
+// MARK: - UITextFieldDelegate
 
 extension DiscoverViewController: UITextFieldDelegate {
     func textFieldShouldReturn(_ textField: UITextField) -> Bool {
