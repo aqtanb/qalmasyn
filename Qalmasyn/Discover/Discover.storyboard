@@ -1454,9 +1454,662 @@
                     <view key="view" contentMode="scaleToFill" id="Dtl-Vw-Roo">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" showsVerticalScrollIndicator="NO" contentInsetAdjustmentBehavior="never" translatesAutoresizingMaskIntoConstraints="NO" id="Dtl-Sc-Vw">
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="752"/>
+                                <subviews>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Dtl-Cn-Vw" userLabel="Scroll Content View">
+                                        <rect key="frame" x="0.0" y="0.0" width="393" height="680"/>
+                                        <subviews>
+                                            <view clipsSubviews="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Dtl-Hr-Vw" userLabel="Hero Container">
+                                                <rect key="frame" x="0.0" y="0.0" width="393" height="276"/>
+                                                <subviews>
+                                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="birthday.cake.fill" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="Dtl-Hr-Plc" userLabel="Hero Placeholder">
+                                                        <rect key="frame" x="156.66666666666666" y="108" width="80" height="80"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="width" constant="80" id="Dtl-Hp-Wdt"/>
+                                                            <constraint firstAttribute="height" constant="80" id="Dtl-Hp-Hgt"/>
+                                                        </constraints>
+                                                    </imageView>
+                                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="Dtl-Hr-Img" userLabel="Hero Image">
+                                                        <rect key="frame" x="0.0" y="0.0" width="393" height="276"/>
+                                                    </imageView>
+                                                </subviews>
+                                                <color key="backgroundColor" red="0.98431372549019602" green="0.9137254901960784" blue="0.84313725490196079" alpha="1" colorSpace="calibratedRGB"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="276" id="Dtl-Hr-Hgt"/>
+                                                    <constraint firstItem="Dtl-Hr-Plc" firstAttribute="centerX" secondItem="Dtl-Hr-Vw" secondAttribute="centerX" id="Dtl-Hp-Ctx"/>
+                                                    <constraint firstItem="Dtl-Hr-Plc" firstAttribute="centerY" secondItem="Dtl-Hr-Vw" secondAttribute="centerY" constant="10" id="Dtl-Hp-Cty"/>
+                                                    <constraint firstItem="Dtl-Hr-Img" firstAttribute="top" secondItem="Dtl-Hr-Vw" secondAttribute="top" id="Dtl-Hi-Top"/>
+                                                    <constraint firstItem="Dtl-Hr-Img" firstAttribute="leading" secondItem="Dtl-Hr-Vw" secondAttribute="leading" id="Dtl-Hi-Led"/>
+                                                    <constraint firstAttribute="trailing" secondItem="Dtl-Hr-Img" secondAttribute="trailing" id="Dtl-Hi-Trl"/>
+                                                    <constraint firstAttribute="bottom" secondItem="Dtl-Hr-Img" secondAttribute="bottom" id="Dtl-Hi-Btm"/>
+                                                </constraints>
+                                            </view>
+                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Dtl-Sh-Vw" userLabel="Detail Sheet">
+                                                <rect key="frame" x="0.0" y="252" width="393" height="428"/>
+                                                <subviews>
+                                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="Dtl-Mn-Stk" userLabel="Detail Stack">
+                                                        <rect key="frame" x="20" y="20" width="353" height="384"/>
+                                                        <subviews>
+                                                            <stackView opaque="NO" contentMode="scaleToFill" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="Dtl-Pl-Row">
+                                                                <rect key="frame" x="0.0" y="0.0" width="353" height="26"/>
+                                                                <subviews>
+                                                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Dtl-Av-Pil">
+                                                                        <rect key="frame" x="0.0" y="0.0" width="170" height="26"/>
+                                                                        <subviews>
+                                                                            <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="5" translatesAutoresizingMaskIntoConstraints="NO" id="Dtl-Av-Stk">
+                                                                                <rect key="frame" x="10" y="4" width="150" height="18"/>
+                                                                                <subviews>
+                                                                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="clock.fill" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="Dtl-Av-Icn">
+                                                                                        <rect key="frame" x="0.0" y="3" width="12" height="12"/>
+                                                                                        <color key="tintColor" red="0.12156862745098039" green="0.36862745098039218" blue="0.23137254901960785" alpha="1" colorSpace="calibratedRGB"/>
+                                                                                        <constraints>
+                                                                                            <constraint firstAttribute="width" constant="12" id="Dtl-Ai-Wdt"/>
+                                                                                            <constraint firstAttribute="height" constant="12" id="Dtl-Ai-Hgt"/>
+                                                                                        </constraints>
+                                                                                    </imageView>
+                                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="3 left · pickup until 21:00" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Dtl-Av-Lbl" userLabel="Availability Label">
+                                                                                        <rect key="frame" x="17" y="2" width="133" height="14"/>
+                                                                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="12"/>
+                                                                                        <color key="textColor" red="0.12156862745098039" green="0.36862745098039218" blue="0.23137254901960785" alpha="1" colorSpace="calibratedRGB"/>
+                                                                                        <nil key="highlightedColor"/>
+                                                                                    </label>
+                                                                                </subviews>
+                                                                            </stackView>
+                                                                        </subviews>
+                                                                        <color key="backgroundColor" red="0.89411764705882357" green="0.94117647058823528" blue="0.90980392156862744" alpha="1" colorSpace="calibratedRGB"/>
+                                                                        <constraints>
+                                                                            <constraint firstItem="Dtl-Av-Stk" firstAttribute="top" secondItem="Dtl-Av-Pil" secondAttribute="top" constant="4" id="Dtl-As-Top"/>
+                                                                            <constraint firstAttribute="bottom" secondItem="Dtl-Av-Stk" secondAttribute="bottom" constant="4" id="Dtl-As-Btm"/>
+                                                                            <constraint firstItem="Dtl-Av-Stk" firstAttribute="leading" secondItem="Dtl-Av-Pil" secondAttribute="leading" constant="10" id="Dtl-As-Led"/>
+                                                                            <constraint firstAttribute="trailing" secondItem="Dtl-Av-Stk" secondAttribute="trailing" constant="10" id="Dtl-As-Trl"/>
+                                                                        </constraints>
+                                                                        <userDefinedRuntimeAttributes>
+                                                                            <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                                                <integer key="value" value="13"/>
+                                                                            </userDefinedRuntimeAttribute>
+                                                                        </userDefinedRuntimeAttributes>
+                                                                    </view>
+                                                                    <view contentMode="scaleToFill" horizontalHuggingPriority="249" translatesAutoresizingMaskIntoConstraints="NO" id="Dtl-Av-Spc">
+                                                                        <rect key="frame" x="170" y="0.0" width="183" height="26"/>
+                                                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                                    </view>
+                                                                </subviews>
+                                                            </stackView>
+                                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="Dtl-Hd-Stk">
+                                                                <rect key="frame" x="0.0" y="42" width="353" height="52"/>
+                                                                <subviews>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Croissant box ×6" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Dtl-Tl-Lbl" userLabel="Title Label">
+                                                                        <rect key="frame" x="0.0" y="0.0" width="353" height="29"/>
+                                                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="24"/>
+                                                                        <color key="textColor" red="0.11372549019607843" green="0.10588235294117647" blue="0.094117647058823528" alpha="1" colorSpace="calibratedRGB"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                    <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="Dtl-Vn-Row">
+                                                                        <rect key="frame" x="0.0" y="35" width="353" height="17"/>
+                                                                        <subviews>
+                                                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="storefront" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="Dtl-Vn-Icn">
+                                                                                <rect key="frame" x="0.0" y="1" width="15" height="15"/>
+                                                                                <color key="tintColor" red="0.43137254901960786" green="0.40784313725490196" blue="0.37254901960784315" alpha="1" colorSpace="calibratedRGB"/>
+                                                                                <constraints>
+                                                                                    <constraint firstAttribute="width" constant="15" id="Dtl-Vi-Wdt"/>
+                                                                                    <constraint firstAttribute="height" constant="15" id="Dtl-Vi-Hgt"/>
+                                                                                </constraints>
+                                                                            </imageView>
+                                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="249" verticalHuggingPriority="251" text="Paul Bakery · 0.4 km" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Dtl-Vn-Lbl" userLabel="Venue Label">
+                                                                                <rect key="frame" x="21" y="0.0" width="332" height="17"/>
+                                                                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                                                <color key="textColor" red="0.43137254901960786" green="0.40784313725490196" blue="0.37254901960784315" alpha="1" colorSpace="calibratedRGB"/>
+                                                                                <nil key="highlightedColor"/>
+                                                                            </label>
+                                                                        </subviews>
+                                                                    </stackView>
+                                                                </subviews>
+                                                            </stackView>
+                                                            <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="Dtl-Pr-Row">
+                                                                <rect key="frame" x="0.0" y="110" width="353" height="34"/>
+                                                                <subviews>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="252" verticalHuggingPriority="251" text="1 200 ₸" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Dtl-Pr-Cur" userLabel="Current Price Label">
+                                                                        <rect key="frame" x="0.0" y="0.0" width="98" height="34"/>
+                                                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="28"/>
+                                                                        <color key="textColor" red="0.11372549019607843" green="0.10588235294117647" blue="0.094117647058823528" alpha="1" colorSpace="calibratedRGB"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="249" verticalHuggingPriority="251" text="3 000 ₸" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Dtl-Pr-Org" userLabel="Original Price Label">
+                                                                        <rect key="frame" x="108" y="7.3333333333333144" width="181" height="19.333333333333332"/>
+                                                                        <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                                                        <color key="textColor" red="0.43137254901960786" green="0.40784313725490196" blue="0.37254901960784315" alpha="1" colorSpace="calibratedRGB"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                    <label opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="252" verticalHuggingPriority="251" text=" −60% " textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Dtl-Ds-Bdg" userLabel="Discount Badge">
+                                                                        <rect key="frame" x="299" y="5" width="54" height="24"/>
+                                                                        <color key="backgroundColor" red="0.76078431372549016" green="0.32941176470588235" blue="0.10196078431372549" alpha="1" colorSpace="calibratedRGB"/>
+                                                                        <constraints>
+                                                                            <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="52" id="Dtl-Db-Wdt"/>
+                                                                            <constraint firstAttribute="height" constant="24" id="Dtl-Db-Hgt"/>
+                                                                        </constraints>
+                                                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="12"/>
+                                                                        <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                        <userDefinedRuntimeAttributes>
+                                                                            <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                                                <integer key="value" value="12"/>
+                                                                            </userDefinedRuntimeAttribute>
+                                                                        </userDefinedRuntimeAttributes>
+                                                                    </label>
+                                                                </subviews>
+                                                            </stackView>
+                                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Dtl-Sc-Crd" userLabel="Schedule Card">
+                                                                <rect key="frame" x="0.0" y="160" width="353" height="156"/>
+                                                                <subviews>
+                                                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="Dtl-Sc-Stk">
+                                                                        <rect key="frame" x="14" y="14" width="325" height="128"/>
+                                                                        <subviews>
+                                                                            <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="Dtl-Sc-Hdr">
+                                                                                <rect key="frame" x="0.0" y="0.0" width="325" height="24"/>
+                                                                                <subviews>
+                                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="249" verticalHuggingPriority="251" text="Price schedule" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Dtl-Sc-Ttl">
+                                                                                        <rect key="frame" x="0.0" y="3" width="199" height="18"/>
+                                                                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="15"/>
+                                                                                        <color key="textColor" red="0.11372549019607843" green="0.10588235294117647" blue="0.094117647058823528" alpha="1" colorSpace="calibratedRGB"/>
+                                                                                        <nil key="highlightedColor"/>
+                                                                                    </label>
+                                                                                    <label opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="252" verticalHuggingPriority="251" text=" next drop in 12 min " textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Dtl-Cd-Lbl" userLabel="Countdown Pill">
+                                                                                        <rect key="frame" x="207" y="1" width="118" height="22"/>
+                                                                                        <color key="backgroundColor" red="0.98431372549019602" green="0.92549019607843142" blue="0.89411764705882346" alpha="1" colorSpace="calibratedRGB"/>
+                                                                                        <constraints>
+                                                                                            <constraint firstAttribute="height" constant="22" id="Dtl-Cd-Hgt"/>
+                                                                                        </constraints>
+                                                                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="11"/>
+                                                                                        <color key="textColor" red="0.76078431372549016" green="0.32941176470588235" blue="0.10196078431372549" alpha="1" colorSpace="calibratedRGB"/>
+                                                                                        <nil key="highlightedColor"/>
+                                                                                        <userDefinedRuntimeAttributes>
+                                                                                            <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                                                                <integer key="value" value="11"/>
+                                                                                            </userDefinedRuntimeAttribute>
+                                                                                        </userDefinedRuntimeAttributes>
+                                                                                    </label>
+                                                                                </subviews>
+                                                                            </stackView>
+                                                                            <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" alignment="bottom" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="Dtl-Br-Row" userLabel="Bars Row">
+                                                                                <rect key="frame" x="0.0" y="36" width="325" height="92"/>
+                                                                                <subviews>
+                                                                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="Dtl-B0-Col">
+                                                                                        <rect key="frame" x="0.0" y="0.0" width="47.333333333333336" height="92"/>
+                                                                                        <subviews>
+                                                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="now" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Dtl-B0-Pr">
+                                                                                                <rect key="frame" x="13" y="0.0" width="21.333333333333329" height="12"/>
+                                                                                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="10"/>
+                                                                                                <color key="textColor" red="0.76078431372549016" green="0.32941176470588235" blue="0.10196078431372549" alpha="1" colorSpace="calibratedRGB"/>
+                                                                                                <nil key="highlightedColor"/>
+                                                                                            </label>
+                                                                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Dtl-B0-Bar">
+                                                                                                <rect key="frame" x="8" y="16" width="31.333333333333329" height="60"/>
+                                                                                                <color key="backgroundColor" red="0.76078431372549016" green="0.32941176470588235" blue="0.10196078431372549" alpha="1" colorSpace="calibratedRGB"/>
+                                                                                                <constraints>
+                                                                                                    <constraint firstAttribute="height" constant="60" id="Dtl-B0-Hgt"/>
+                                                                                                </constraints>
+                                                                                                <userDefinedRuntimeAttributes>
+                                                                                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                                                                        <integer key="value" value="6"/>
+                                                                                                    </userDefinedRuntimeAttribute>
+                                                                                                </userDefinedRuntimeAttributes>
+                                                                                            </view>
+                                                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="18:00" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Dtl-B0-Tm">
+                                                                                                <rect key="frame" x="9.6666666666666679" y="80" width="28" height="12"/>
+                                                                                                <fontDescription key="fontDescription" type="system" pointSize="10"/>
+                                                                                                <color key="textColor" red="0.43137254901960786" green="0.40784313725490196" blue="0.37254901960784315" alpha="1" colorSpace="calibratedRGB"/>
+                                                                                                <nil key="highlightedColor"/>
+                                                                                            </label>
+                                                                                        </subviews>
+                                                                                        <constraints>
+                                                                                            <constraint firstItem="Dtl-B0-Bar" firstAttribute="width" secondItem="Dtl-B0-Col" secondAttribute="width" multiplier="0.68" id="Dtl-B0-Wdt"/>
+                                                                                        </constraints>
+                                                                                    </stackView>
+                                                                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="Dtl-B1-Col">
+                                                                                        <rect key="frame" x="55.333333333333329" y="10" width="47.666666666666671" height="82"/>
+                                                                                        <subviews>
+                                                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="900" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Dtl-B1-Pr">
+                                                                                                <rect key="frame" x="14" y="0.0" width="19.666666666666671" height="12"/>
+                                                                                                <fontDescription key="fontDescription" type="system" weight="medium" pointSize="10"/>
+                                                                                                <color key="textColor" red="0.43137254901960786" green="0.40784313725490196" blue="0.37254901960784315" alpha="1" colorSpace="calibratedRGB"/>
+                                                                                                <nil key="highlightedColor"/>
+                                                                                            </label>
+                                                                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Dtl-B1-Bar">
+                                                                                                <rect key="frame" x="7.6666666666666714" y="16" width="32.333333333333329" height="50"/>
+                                                                                                <color key="backgroundColor" red="0.92941176470588238" green="0.90980392156862744" blue="0.87058823529411766" alpha="1" colorSpace="calibratedRGB"/>
+                                                                                                <constraints>
+                                                                                                    <constraint firstAttribute="height" constant="50" id="Dtl-B1-Hgt"/>
+                                                                                                </constraints>
+                                                                                                <userDefinedRuntimeAttributes>
+                                                                                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                                                                        <integer key="value" value="6"/>
+                                                                                                    </userDefinedRuntimeAttribute>
+                                                                                                </userDefinedRuntimeAttributes>
+                                                                                            </view>
+                                                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="18:30" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Dtl-B1-Tm">
+                                                                                                <rect key="frame" x="9.6666666666666714" y="70" width="28" height="12"/>
+                                                                                                <fontDescription key="fontDescription" type="system" pointSize="10"/>
+                                                                                                <color key="textColor" red="0.43137254901960786" green="0.40784313725490196" blue="0.37254901960784315" alpha="1" colorSpace="calibratedRGB"/>
+                                                                                                <nil key="highlightedColor"/>
+                                                                                            </label>
+                                                                                        </subviews>
+                                                                                        <constraints>
+                                                                                            <constraint firstItem="Dtl-B1-Bar" firstAttribute="width" secondItem="Dtl-B1-Col" secondAttribute="width" multiplier="0.68" id="Dtl-B1-Wdt"/>
+                                                                                        </constraints>
+                                                                                    </stackView>
+                                                                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="Dtl-B2-Col">
+                                                                                        <rect key="frame" x="111" y="18" width="47.333333333333343" height="74"/>
+                                                                                        <subviews>
+                                                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="700" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Dtl-B2-Pr">
+                                                                                                <rect key="frame" x="14" y="0.0" width="19.333333333333329" height="12"/>
+                                                                                                <fontDescription key="fontDescription" type="system" weight="medium" pointSize="10"/>
+                                                                                                <color key="textColor" red="0.43137254901960786" green="0.40784313725490196" blue="0.37254901960784315" alpha="1" colorSpace="calibratedRGB"/>
+                                                                                                <nil key="highlightedColor"/>
+                                                                                            </label>
+                                                                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Dtl-B2-Bar">
+                                                                                                <rect key="frame" x="7.6666666666666714" y="16" width="32" height="42"/>
+                                                                                                <color key="backgroundColor" red="0.92941176470588238" green="0.90980392156862744" blue="0.87058823529411766" alpha="1" colorSpace="calibratedRGB"/>
+                                                                                                <constraints>
+                                                                                                    <constraint firstAttribute="height" constant="42" id="Dtl-B2-Hgt"/>
+                                                                                                </constraints>
+                                                                                                <userDefinedRuntimeAttributes>
+                                                                                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                                                                        <integer key="value" value="6"/>
+                                                                                                    </userDefinedRuntimeAttribute>
+                                                                                                </userDefinedRuntimeAttributes>
+                                                                                            </view>
+                                                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="19:00" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Dtl-B2-Tm">
+                                                                                                <rect key="frame" x="9.6666666666666714" y="62" width="28" height="12"/>
+                                                                                                <fontDescription key="fontDescription" type="system" pointSize="10"/>
+                                                                                                <color key="textColor" red="0.43137254901960786" green="0.40784313725490196" blue="0.37254901960784315" alpha="1" colorSpace="calibratedRGB"/>
+                                                                                                <nil key="highlightedColor"/>
+                                                                                            </label>
+                                                                                        </subviews>
+                                                                                        <constraints>
+                                                                                            <constraint firstItem="Dtl-B2-Bar" firstAttribute="width" secondItem="Dtl-B2-Col" secondAttribute="width" multiplier="0.68" id="Dtl-B2-Wdt"/>
+                                                                                        </constraints>
+                                                                                    </stackView>
+                                                                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="Dtl-B3-Col">
+                                                                                        <rect key="frame" x="166.33333333333334" y="26" width="47.666666666666657" height="66"/>
+                                                                                        <subviews>
+                                                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="600" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Dtl-B3-Pr">
+                                                                                                <rect key="frame" x="14" y="0.0" width="19.666666666666671" height="12"/>
+                                                                                                <fontDescription key="fontDescription" type="system" weight="medium" pointSize="10"/>
+                                                                                                <color key="textColor" red="0.43137254901960786" green="0.40784313725490196" blue="0.37254901960784315" alpha="1" colorSpace="calibratedRGB"/>
+                                                                                                <nil key="highlightedColor"/>
+                                                                                            </label>
+                                                                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Dtl-B3-Bar">
+                                                                                                <rect key="frame" x="7.6666666666666572" y="16" width="32.333333333333336" height="34"/>
+                                                                                                <color key="backgroundColor" red="0.92941176470588238" green="0.90980392156862744" blue="0.87058823529411766" alpha="1" colorSpace="calibratedRGB"/>
+                                                                                                <constraints>
+                                                                                                    <constraint firstAttribute="height" constant="34" id="Dtl-B3-Hgt"/>
+                                                                                                </constraints>
+                                                                                                <userDefinedRuntimeAttributes>
+                                                                                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                                                                        <integer key="value" value="6"/>
+                                                                                                    </userDefinedRuntimeAttribute>
+                                                                                                </userDefinedRuntimeAttributes>
+                                                                                            </view>
+                                                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="19:30" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Dtl-B3-Tm">
+                                                                                                <rect key="frame" x="9.6666666666666572" y="54" width="28" height="12"/>
+                                                                                                <fontDescription key="fontDescription" type="system" pointSize="10"/>
+                                                                                                <color key="textColor" red="0.43137254901960786" green="0.40784313725490196" blue="0.37254901960784315" alpha="1" colorSpace="calibratedRGB"/>
+                                                                                                <nil key="highlightedColor"/>
+                                                                                            </label>
+                                                                                        </subviews>
+                                                                                        <constraints>
+                                                                                            <constraint firstItem="Dtl-B3-Bar" firstAttribute="width" secondItem="Dtl-B3-Col" secondAttribute="width" multiplier="0.68" id="Dtl-B3-Wdt"/>
+                                                                                        </constraints>
+                                                                                    </stackView>
+                                                                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="Dtl-B4-Col">
+                                                                                        <rect key="frame" x="222" y="34" width="47.333333333333314" height="58"/>
+                                                                                        <subviews>
+                                                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="600" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Dtl-B4-Pr">
+                                                                                                <rect key="frame" x="14" y="0.0" width="19.333333333333329" height="12"/>
+                                                                                                <fontDescription key="fontDescription" type="system" weight="medium" pointSize="10"/>
+                                                                                                <color key="textColor" red="0.43137254901960786" green="0.40784313725490196" blue="0.37254901960784315" alpha="1" colorSpace="calibratedRGB"/>
+                                                                                                <nil key="highlightedColor"/>
+                                                                                            </label>
+                                                                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Dtl-B4-Bar">
+                                                                                                <rect key="frame" x="7.6666666666666572" y="16" width="32" height="26"/>
+                                                                                                <color key="backgroundColor" red="0.92941176470588238" green="0.90980392156862744" blue="0.87058823529411766" alpha="1" colorSpace="calibratedRGB"/>
+                                                                                                <constraints>
+                                                                                                    <constraint firstAttribute="height" constant="26" id="Dtl-B4-Hgt"/>
+                                                                                                </constraints>
+                                                                                                <userDefinedRuntimeAttributes>
+                                                                                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                                                                        <integer key="value" value="6"/>
+                                                                                                    </userDefinedRuntimeAttribute>
+                                                                                                </userDefinedRuntimeAttributes>
+                                                                                            </view>
+                                                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="20:00" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Dtl-B4-Tm">
+                                                                                                <rect key="frame" x="9.6666666666666572" y="46" width="28" height="12"/>
+                                                                                                <fontDescription key="fontDescription" type="system" pointSize="10"/>
+                                                                                                <color key="textColor" red="0.43137254901960786" green="0.40784313725490196" blue="0.37254901960784315" alpha="1" colorSpace="calibratedRGB"/>
+                                                                                                <nil key="highlightedColor"/>
+                                                                                            </label>
+                                                                                        </subviews>
+                                                                                        <constraints>
+                                                                                            <constraint firstItem="Dtl-B4-Bar" firstAttribute="width" secondItem="Dtl-B4-Col" secondAttribute="width" multiplier="0.68" id="Dtl-B4-Wdt"/>
+                                                                                        </constraints>
+                                                                                    </stackView>
+                                                                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="Dtl-B5-Col">
+                                                                                        <rect key="frame" x="277.33333333333331" y="40" width="47.666666666666686" height="52"/>
+                                                                                        <subviews>
+                                                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="600" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Dtl-B5-Pr">
+                                                                                                <rect key="frame" x="14" y="0.0" width="19.666666666666671" height="12"/>
+                                                                                                <fontDescription key="fontDescription" type="system" weight="medium" pointSize="10"/>
+                                                                                                <color key="textColor" red="0.43137254901960786" green="0.40784313725490196" blue="0.37254901960784315" alpha="1" colorSpace="calibratedRGB"/>
+                                                                                                <nil key="highlightedColor"/>
+                                                                                            </label>
+                                                                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Dtl-B5-Bar">
+                                                                                                <rect key="frame" x="7.6666666666666856" y="16" width="32.333333333333336" height="20"/>
+                                                                                                <color key="backgroundColor" red="0.92941176470588238" green="0.90980392156862744" blue="0.87058823529411766" alpha="1" colorSpace="calibratedRGB"/>
+                                                                                                <constraints>
+                                                                                                    <constraint firstAttribute="height" constant="20" id="Dtl-B5-Hgt"/>
+                                                                                                </constraints>
+                                                                                                <userDefinedRuntimeAttributes>
+                                                                                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                                                                        <integer key="value" value="6"/>
+                                                                                                    </userDefinedRuntimeAttribute>
+                                                                                                </userDefinedRuntimeAttributes>
+                                                                                            </view>
+                                                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="20:30" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Dtl-B5-Tm">
+                                                                                                <rect key="frame" x="9.6666666666666856" y="40" width="28" height="12"/>
+                                                                                                <fontDescription key="fontDescription" type="system" pointSize="10"/>
+                                                                                                <color key="textColor" red="0.43137254901960786" green="0.40784313725490196" blue="0.37254901960784315" alpha="1" colorSpace="calibratedRGB"/>
+                                                                                                <nil key="highlightedColor"/>
+                                                                                            </label>
+                                                                                        </subviews>
+                                                                                        <constraints>
+                                                                                            <constraint firstItem="Dtl-B5-Bar" firstAttribute="width" secondItem="Dtl-B5-Col" secondAttribute="width" multiplier="0.68" id="Dtl-B5-Wdt"/>
+                                                                                        </constraints>
+                                                                                    </stackView>
+                                                                                </subviews>
+                                                                            </stackView>
+                                                                        </subviews>
+                                                                    </stackView>
+                                                                </subviews>
+                                                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                                                                <constraints>
+                                                                    <constraint firstItem="Dtl-Sc-Stk" firstAttribute="top" secondItem="Dtl-Sc-Crd" secondAttribute="top" constant="14" id="Dtl-Sc-Top"/>
+                                                                    <constraint firstItem="Dtl-Sc-Stk" firstAttribute="leading" secondItem="Dtl-Sc-Crd" secondAttribute="leading" constant="14" id="Dtl-Sc-Led"/>
+                                                                    <constraint firstAttribute="trailing" secondItem="Dtl-Sc-Stk" secondAttribute="trailing" constant="14" id="Dtl-Sc-Trl"/>
+                                                                    <constraint firstAttribute="bottom" secondItem="Dtl-Sc-Stk" secondAttribute="bottom" constant="14" id="Dtl-Sc-Btm"/>
+                                                                </constraints>
+                                                                <userDefinedRuntimeAttributes>
+                                                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                                        <integer key="value" value="20"/>
+                                                                    </userDefinedRuntimeAttribute>
+                                                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.borderWidth">
+                                                                        <real key="value" value="1"/>
+                                                                    </userDefinedRuntimeAttribute>
+                                                                </userDefinedRuntimeAttributes>
+                                                            </view>
+                                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Dtl-Dn-Crd" userLabel="Donation Card">
+                                                                <rect key="frame" x="0.0" y="332" width="353" height="52"/>
+                                                                <subviews>
+                                                                    <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="Dtl-Dn-Row">
+                                                                        <rect key="frame" x="14" y="12" width="325" height="28"/>
+                                                                        <subviews>
+                                                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="heart.circle.fill" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="Dtl-Dn-Icn">
+                                                                                <rect key="frame" x="0.0" y="3" width="22" height="22"/>
+                                                                                <color key="tintColor" red="0.36862745098039218" green="0.30980392156862746" blue="0.63529411764705879" alpha="1" colorSpace="calibratedRGB"/>
+                                                                                <constraints>
+                                                                                    <constraint firstAttribute="width" constant="22" id="Dtl-Di-Wdt"/>
+                                                                                    <constraint firstAttribute="height" constant="22" id="Dtl-Di-Hgt"/>
+                                                                                </constraints>
+                                                                            </imageView>
+                                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="249" verticalHuggingPriority="251" text="Not sold by 21:00? It's donated to Food Bank Almaty" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Dtl-Dn-Lbl" userLabel="Donation Label">
+                                                                                <rect key="frame" x="32" y="0.0" width="293" height="28"/>
+                                                                                <fontDescription key="fontDescription" type="system" weight="medium" pointSize="12"/>
+                                                                                <color key="textColor" red="0.36862745098039218" green="0.30980392156862746" blue="0.63529411764705879" alpha="1" colorSpace="calibratedRGB"/>
+                                                                                <nil key="highlightedColor"/>
+                                                                            </label>
+                                                                        </subviews>
+                                                                    </stackView>
+                                                                </subviews>
+                                                                <color key="backgroundColor" red="0.93333333333333335" green="0.91764705882352937" blue="0.97254901960784312" alpha="1" colorSpace="calibratedRGB"/>
+                                                                <constraints>
+                                                                    <constraint firstItem="Dtl-Dn-Row" firstAttribute="top" secondItem="Dtl-Dn-Crd" secondAttribute="top" constant="12" id="Dtl-Dr-Top"/>
+                                                                    <constraint firstItem="Dtl-Dn-Row" firstAttribute="leading" secondItem="Dtl-Dn-Crd" secondAttribute="leading" constant="14" id="Dtl-Dr-Led"/>
+                                                                    <constraint firstAttribute="trailing" secondItem="Dtl-Dn-Row" secondAttribute="trailing" constant="14" id="Dtl-Dr-Trl"/>
+                                                                    <constraint firstAttribute="bottom" secondItem="Dtl-Dn-Row" secondAttribute="bottom" constant="12" id="Dtl-Dr-Btm"/>
+                                                                </constraints>
+                                                                <userDefinedRuntimeAttributes>
+                                                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                                        <integer key="value" value="14"/>
+                                                                    </userDefinedRuntimeAttribute>
+                                                                </userDefinedRuntimeAttributes>
+                                                            </view>
+                                                        </subviews>
+                                                    </stackView>
+                                                </subviews>
+                                                <color key="backgroundColor" red="0.96470588235294119" green="0.94901960784313721" blue="0.91764705882352937" alpha="1" colorSpace="calibratedRGB"/>
+                                                <constraints>
+                                                    <constraint firstItem="Dtl-Mn-Stk" firstAttribute="top" secondItem="Dtl-Sh-Vw" secondAttribute="top" constant="20" id="Dtl-Ms-Top"/>
+                                                    <constraint firstItem="Dtl-Mn-Stk" firstAttribute="leading" secondItem="Dtl-Sh-Vw" secondAttribute="leading" constant="20" id="Dtl-Ms-Led"/>
+                                                    <constraint firstAttribute="trailing" secondItem="Dtl-Mn-Stk" secondAttribute="trailing" constant="20" id="Dtl-Ms-Trl"/>
+                                                    <constraint firstAttribute="bottom" secondItem="Dtl-Mn-Stk" secondAttribute="bottom" constant="24" id="Dtl-Ms-Btm"/>
+                                                </constraints>
+                                                <userDefinedRuntimeAttributes>
+                                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                        <integer key="value" value="24"/>
+                                                    </userDefinedRuntimeAttribute>
+                                                </userDefinedRuntimeAttributes>
+                                            </view>
+                                        </subviews>
+                                        <color key="backgroundColor" red="0.96470588235294119" green="0.94901960784313721" blue="0.91764705882352937" alpha="1" colorSpace="calibratedRGB"/>
+                                        <constraints>
+                                            <constraint firstItem="Dtl-Hr-Vw" firstAttribute="top" secondItem="Dtl-Cn-Vw" secondAttribute="top" id="Dtl-Hv-Top"/>
+                                            <constraint firstItem="Dtl-Hr-Vw" firstAttribute="leading" secondItem="Dtl-Cn-Vw" secondAttribute="leading" id="Dtl-Hv-Led"/>
+                                            <constraint firstAttribute="trailing" secondItem="Dtl-Hr-Vw" secondAttribute="trailing" id="Dtl-Hv-Trl"/>
+                                            <constraint firstItem="Dtl-Sh-Vw" firstAttribute="top" secondItem="Dtl-Hr-Vw" secondAttribute="bottom" constant="-24" id="Dtl-Sh-Top"/>
+                                            <constraint firstItem="Dtl-Sh-Vw" firstAttribute="leading" secondItem="Dtl-Cn-Vw" secondAttribute="leading" id="Dtl-Sh-Led"/>
+                                            <constraint firstAttribute="trailing" secondItem="Dtl-Sh-Vw" secondAttribute="trailing" id="Dtl-Sh-Trl"/>
+                                            <constraint firstAttribute="bottom" secondItem="Dtl-Sh-Vw" secondAttribute="bottom" id="Dtl-Sh-Btm"/>
+                                        </constraints>
+                                    </view>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstItem="Dtl-Cn-Vw" firstAttribute="top" secondItem="Dtl-Sc-Cnt" secondAttribute="top" id="Dtl-Cv-Top"/>
+                                    <constraint firstItem="Dtl-Cn-Vw" firstAttribute="leading" secondItem="Dtl-Sc-Cnt" secondAttribute="leading" id="Dtl-Cv-Led"/>
+                                    <constraint firstItem="Dtl-Cn-Vw" firstAttribute="trailing" secondItem="Dtl-Sc-Cnt" secondAttribute="trailing" id="Dtl-Cv-Trl"/>
+                                    <constraint firstItem="Dtl-Cn-Vw" firstAttribute="bottom" secondItem="Dtl-Sc-Cnt" secondAttribute="bottom" id="Dtl-Cv-Btm"/>
+                                    <constraint firstItem="Dtl-Cn-Vw" firstAttribute="width" secondItem="Dtl-Sc-Frm" secondAttribute="width" id="Dtl-Cv-Wdt"/>
+                                </constraints>
+                                <viewLayoutGuide key="contentLayoutGuide" id="Dtl-Sc-Cnt"/>
+                                <viewLayoutGuide key="frameLayoutGuide" id="Dtl-Sc-Frm"/>
+                            </scrollView>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Dtl-Bk-Btn" userLabel="Back Button">
+                                <rect key="frame" x="16" y="67" width="38" height="38"/>
+                                <color key="backgroundColor" white="1" alpha="0.92" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="38" id="Dtl-Bk-Wdt"/>
+                                    <constraint firstAttribute="height" constant="38" id="Dtl-Bk-Hgt"/>
+                                </constraints>
+                                <color key="tintColor" red="0.11372549019607843" green="0.10588235294117647" blue="0.094117647058823528" alpha="1" colorSpace="calibratedRGB"/>
+                                <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                <state key="normal" image="chevron.left" catalog="system"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                        <integer key="value" value="19"/>
+                                    </userDefinedRuntimeAttribute>
+                                </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <action selector="backTapped:" destination="Dtl-Vc-Ctl" eventType="touchUpInside" id="Dtl-Bk-Act"/>
+                                </connections>
+                            </button>
+                            <stackView opaque="NO" contentMode="scaleToFill" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="Dtl-Tp-Act">
+                                <rect key="frame" x="293" y="67" width="84" height="38"/>
+                                <subviews>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Dtl-Sr-Btn" userLabel="Share Button">
+                                        <rect key="frame" x="0.0" y="0.0" width="38" height="38"/>
+                                        <color key="backgroundColor" white="1" alpha="0.92" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="38" id="Dtl-Sr-Wdt"/>
+                                            <constraint firstAttribute="height" constant="38" id="Dtl-Sr-Hgt"/>
+                                        </constraints>
+                                        <color key="tintColor" red="0.11372549019607843" green="0.10588235294117647" blue="0.094117647058823528" alpha="1" colorSpace="calibratedRGB"/>
+                                        <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                        <state key="normal" image="square.and.arrow.up" catalog="system"/>
+                                        <userDefinedRuntimeAttributes>
+                                            <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                <integer key="value" value="19"/>
+                                            </userDefinedRuntimeAttribute>
+                                        </userDefinedRuntimeAttributes>
+                                        <connections>
+                                            <action selector="shareTapped:" destination="Dtl-Vc-Ctl" eventType="touchUpInside" id="Dtl-Sr-Act"/>
+                                        </connections>
+                                    </button>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Dtl-Fv-Btn" userLabel="Favorite Button">
+                                        <rect key="frame" x="46" y="0.0" width="38" height="38"/>
+                                        <color key="backgroundColor" white="1" alpha="0.92" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="38" id="Dtl-Fv-Wdt"/>
+                                            <constraint firstAttribute="height" constant="38" id="Dtl-Fv-Hgt"/>
+                                        </constraints>
+                                        <color key="tintColor" red="0.11372549019607843" green="0.10588235294117647" blue="0.094117647058823528" alpha="1" colorSpace="calibratedRGB"/>
+                                        <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                        <state key="normal" image="heart" catalog="system"/>
+                                        <userDefinedRuntimeAttributes>
+                                            <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                <integer key="value" value="19"/>
+                                            </userDefinedRuntimeAttribute>
+                                        </userDefinedRuntimeAttributes>
+                                        <connections>
+                                            <action selector="favoriteTapped:" destination="Dtl-Vc-Ctl" eventType="touchUpInside" id="Dtl-Fv-Act"/>
+                                        </connections>
+                                    </button>
+                                </subviews>
+                            </stackView>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Dtl-Ft-Vw" userLabel="Bottom Bar">
+                                <rect key="frame" x="0.0" y="752" width="393" height="100"/>
+                                <subviews>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Dtl-Ft-Ln">
+                                        <rect key="frame" x="0.0" y="0.0" width="393" height="1"/>
+                                        <color key="backgroundColor" red="0.89803921568627454" green="0.87450980392156863" blue="0.82745098039215681" alpha="1" colorSpace="calibratedRGB"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="1" id="Dtl-Fl-Hgt"/>
+                                        </constraints>
+                                    </view>
+                                    <stackView opaque="NO" contentMode="scaleToFill" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="Dtl-Ft-Row">
+                                        <rect key="frame" x="20" y="12" width="353" height="52"/>
+                                        <subviews>
+                                            <button opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="252" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Dtl-Tr-Btn" userLabel="Target Button">
+                                                <rect key="frame" x="0.0" y="0.0" width="124" height="52"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="116" id="Dtl-Tb-Wdt"/>
+                                                </constraints>
+                                                <state key="normal" title="Button"/>
+                                                <buttonConfiguration key="configuration" style="filled" image="bell" catalog="system" title="Target" imagePadding="6" cornerStyle="large">
+                                                    <preferredSymbolConfiguration key="preferredSymbolConfigurationForImage" configurationType="pointSize" pointSize="13" weight="semibold"/>
+                                                    <fontDescription key="titleFontDescription" type="system" weight="semibold" pointSize="15"/>
+                                                    <color key="baseForegroundColor" red="0.11372549019607843" green="0.10588235294117647" blue="0.094117647058823528" alpha="1" colorSpace="calibratedRGB"/>
+                                                    <color key="baseBackgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                                                </buttonConfiguration>
+                                                <userDefinedRuntimeAttributes>
+                                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.borderWidth">
+                                                        <real key="value" value="1"/>
+                                                    </userDefinedRuntimeAttribute>
+                                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                        <integer key="value" value="14"/>
+                                                    </userDefinedRuntimeAttribute>
+                                                </userDefinedRuntimeAttributes>
+                                                <connections>
+                                                    <action selector="targetTapped:" destination="Dtl-Vc-Ctl" eventType="touchUpInside" id="Dtl-Tr-Act"/>
+                                                </connections>
+                                            </button>
+                                            <button opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="249" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Dtl-By-Btn" userLabel="Buy Button">
+                                                <rect key="frame" x="134" y="0.0" width="219" height="52"/>
+                                                <state key="normal" title="Button"/>
+                                                <buttonConfiguration key="configuration" style="filled" title="Buy for 1 200 ₸" cornerStyle="large">
+                                                    <fontDescription key="titleFontDescription" type="system" weight="semibold" pointSize="16"/>
+                                                    <color key="baseForegroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                    <color key="baseBackgroundColor" red="0.12156862745098039" green="0.36862745098039218" blue="0.23137254901960785" alpha="1" colorSpace="calibratedRGB"/>
+                                                </buttonConfiguration>
+                                                <connections>
+                                                    <action selector="buyTapped:" destination="Dtl-Vc-Ctl" eventType="touchUpInside" id="Dtl-By-Act"/>
+                                                </connections>
+                                            </button>
+                                        </subviews>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="52" id="Dtl-Fr-Hgt"/>
+                                        </constraints>
+                                    </stackView>
+                                </subviews>
+                                <color key="backgroundColor" red="0.96470588235294119" green="0.94901960784313721" blue="0.91764705882352937" alpha="1" colorSpace="calibratedRGB"/>
+                                <constraints>
+                                    <constraint firstItem="Dtl-Ft-Ln" firstAttribute="top" secondItem="Dtl-Ft-Vw" secondAttribute="top" id="Dtl-Fl-Top"/>
+                                    <constraint firstItem="Dtl-Ft-Ln" firstAttribute="leading" secondItem="Dtl-Ft-Vw" secondAttribute="leading" id="Dtl-Fl-Led"/>
+                                    <constraint firstAttribute="trailing" secondItem="Dtl-Ft-Ln" secondAttribute="trailing" id="Dtl-Fl-Trl"/>
+                                    <constraint firstItem="Dtl-Ft-Row" firstAttribute="top" secondItem="Dtl-Ft-Vw" secondAttribute="top" constant="12" id="Dtl-Fr-Top"/>
+                                    <constraint firstItem="Dtl-Ft-Row" firstAttribute="leading" secondItem="Dtl-Ft-Vw" secondAttribute="leading" constant="20" id="Dtl-Fr-Led"/>
+                                    <constraint firstAttribute="trailing" secondItem="Dtl-Ft-Row" secondAttribute="trailing" constant="20" id="Dtl-Fr-Trl"/>
+                                </constraints>
+                            </view>
+                        </subviews>
                         <viewLayoutGuide key="safeArea" id="Dtl-Sa-Gde"/>
                         <color key="backgroundColor" red="0.96470588235294119" green="0.94901960784313721" blue="0.91764705882352937" alpha="1" colorSpace="calibratedRGB"/>
+                        <constraints>
+                            <constraint firstItem="Dtl-Sc-Vw" firstAttribute="top" secondItem="Dtl-Vw-Roo" secondAttribute="top" id="Dtl-Sv-Top"/>
+                            <constraint firstItem="Dtl-Sc-Vw" firstAttribute="leading" secondItem="Dtl-Vw-Roo" secondAttribute="leading" id="Dtl-Sv-Led"/>
+                            <constraint firstItem="Dtl-Sc-Vw" firstAttribute="trailing" secondItem="Dtl-Vw-Roo" secondAttribute="trailing" id="Dtl-Sv-Trl"/>
+                            <constraint firstItem="Dtl-Sc-Vw" firstAttribute="bottom" secondItem="Dtl-Ft-Vw" secondAttribute="top" id="Dtl-Sv-Btm"/>
+                            <constraint firstItem="Dtl-Bk-Btn" firstAttribute="top" secondItem="Dtl-Sa-Gde" secondAttribute="top" constant="8" id="Dtl-Bk-Top"/>
+                            <constraint firstItem="Dtl-Bk-Btn" firstAttribute="leading" secondItem="Dtl-Sa-Gde" secondAttribute="leading" constant="16" id="Dtl-Bk-Led"/>
+                            <constraint firstItem="Dtl-Tp-Act" firstAttribute="top" secondItem="Dtl-Sa-Gde" secondAttribute="top" constant="8" id="Dtl-Ta-Top"/>
+                            <constraint firstItem="Dtl-Sa-Gde" firstAttribute="trailing" secondItem="Dtl-Tp-Act" secondAttribute="trailing" constant="16" id="Dtl-Ta-Trl"/>
+                            <constraint firstItem="Dtl-Ft-Vw" firstAttribute="leading" secondItem="Dtl-Vw-Roo" secondAttribute="leading" id="Dtl-Fv-Led"/>
+                            <constraint firstItem="Dtl-Ft-Vw" firstAttribute="trailing" secondItem="Dtl-Vw-Roo" secondAttribute="trailing" id="Dtl-Fv-Trl"/>
+                            <constraint firstAttribute="bottom" secondItem="Dtl-Ft-Vw" secondAttribute="bottom" id="Dtl-Fv-Btm"/>
+                            <constraint firstItem="Dtl-Sa-Gde" firstAttribute="bottom" secondItem="Dtl-Ft-Row" secondAttribute="bottom" constant="12" id="Dtl-Fr-Btm"/>
+                        </constraints>
                     </view>
+                    <connections>
+                        <outlet property="availabilityLabel" destination="Dtl-Av-Lbl" id="Dtl-Ot-Avl"/>
+                        <outlet property="buyButton" destination="Dtl-By-Btn" id="Dtl-Ot-Buy"/>
+                        <outlet property="countdownLabel" destination="Dtl-Cd-Lbl" id="Dtl-Ot-Cdl"/>
+                        <outlet property="currentPriceLabel" destination="Dtl-Pr-Cur" id="Dtl-Ot-Cur"/>
+                        <outlet property="discountBadgeLabel" destination="Dtl-Ds-Bdg" id="Dtl-Ot-Dsc"/>
+                        <outlet property="donationLabel" destination="Dtl-Dn-Lbl" id="Dtl-Ot-Dnl"/>
+                        <outlet property="favoriteButton" destination="Dtl-Fv-Btn" id="Dtl-Ot-Fav"/>
+                        <outlet property="heroContainerView" destination="Dtl-Hr-Vw" id="Dtl-Ot-Hrc"/>
+                        <outlet property="heroImageView" destination="Dtl-Hr-Img" id="Dtl-Ot-Hri"/>
+                        <outlet property="heroPlaceholderView" destination="Dtl-Hr-Plc" id="Dtl-Ot-Hrp"/>
+                        <outlet property="originalPriceLabel" destination="Dtl-Pr-Org" id="Dtl-Ot-Org"/>
+                        <outlet property="scheduleCardView" destination="Dtl-Sc-Crd" id="Dtl-Ot-Scc"/>
+                        <outlet property="sheetView" destination="Dtl-Sh-Vw" id="Dtl-Ot-Sht"/>
+                        <outlet property="targetButton" destination="Dtl-Tr-Btn" id="Dtl-Ot-Trg"/>
+                        <outlet property="titleLabel" destination="Dtl-Tl-Lbl" id="Dtl-Ot-Ttl"/>
+                        <outlet property="venueLabel" destination="Dtl-Vn-Lbl" id="Dtl-Ot-Vnu"/>
+                        <outletCollection property="schedulePriceLabels" destination="Dtl-B0-Pr" collectionClass="NSMutableArray" id="Dtl-Oc-P0"/>
+                        <outletCollection property="schedulePriceLabels" destination="Dtl-B1-Pr" collectionClass="NSMutableArray" id="Dtl-Oc-P1"/>
+                        <outletCollection property="schedulePriceLabels" destination="Dtl-B2-Pr" collectionClass="NSMutableArray" id="Dtl-Oc-P2"/>
+                        <outletCollection property="schedulePriceLabels" destination="Dtl-B3-Pr" collectionClass="NSMutableArray" id="Dtl-Oc-P3"/>
+                        <outletCollection property="schedulePriceLabels" destination="Dtl-B4-Pr" collectionClass="NSMutableArray" id="Dtl-Oc-P4"/>
+                        <outletCollection property="schedulePriceLabels" destination="Dtl-B5-Pr" collectionClass="NSMutableArray" id="Dtl-Oc-P5"/>
+                        <outletCollection property="scheduleBarViews" destination="Dtl-B0-Bar" collectionClass="NSMutableArray" id="Dtl-Oc-B0"/>
+                        <outletCollection property="scheduleBarViews" destination="Dtl-B1-Bar" collectionClass="NSMutableArray" id="Dtl-Oc-B1"/>
+                        <outletCollection property="scheduleBarViews" destination="Dtl-B2-Bar" collectionClass="NSMutableArray" id="Dtl-Oc-B2"/>
+                        <outletCollection property="scheduleBarViews" destination="Dtl-B3-Bar" collectionClass="NSMutableArray" id="Dtl-Oc-B3"/>
+                        <outletCollection property="scheduleBarViews" destination="Dtl-B4-Bar" collectionClass="NSMutableArray" id="Dtl-Oc-B4"/>
+                        <outletCollection property="scheduleBarViews" destination="Dtl-B5-Bar" collectionClass="NSMutableArray" id="Dtl-Oc-B5"/>
+                        <outletCollection property="scheduleBarHeights" destination="Dtl-B0-Hgt" collectionClass="NSMutableArray" id="Dtl-Oc-H0"/>
+                        <outletCollection property="scheduleBarHeights" destination="Dtl-B1-Hgt" collectionClass="NSMutableArray" id="Dtl-Oc-H1"/>
+                        <outletCollection property="scheduleBarHeights" destination="Dtl-B2-Hgt" collectionClass="NSMutableArray" id="Dtl-Oc-H2"/>
+                        <outletCollection property="scheduleBarHeights" destination="Dtl-B3-Hgt" collectionClass="NSMutableArray" id="Dtl-Oc-H3"/>
+                        <outletCollection property="scheduleBarHeights" destination="Dtl-B4-Hgt" collectionClass="NSMutableArray" id="Dtl-Oc-H4"/>
+                        <outletCollection property="scheduleBarHeights" destination="Dtl-B5-Hgt" collectionClass="NSMutableArray" id="Dtl-Oc-H5"/>
+                        <outletCollection property="scheduleTimeLabels" destination="Dtl-B0-Tm" collectionClass="NSMutableArray" id="Dtl-Oc-T0"/>
+                        <outletCollection property="scheduleTimeLabels" destination="Dtl-B1-Tm" collectionClass="NSMutableArray" id="Dtl-Oc-T1"/>
+                        <outletCollection property="scheduleTimeLabels" destination="Dtl-B2-Tm" collectionClass="NSMutableArray" id="Dtl-Oc-T2"/>
+                        <outletCollection property="scheduleTimeLabels" destination="Dtl-B3-Tm" collectionClass="NSMutableArray" id="Dtl-Oc-T3"/>
+                        <outletCollection property="scheduleTimeLabels" destination="Dtl-B4-Tm" collectionClass="NSMutableArray" id="Dtl-Oc-T4"/>
+                        <outletCollection property="scheduleTimeLabels" destination="Dtl-B5-Tm" collectionClass="NSMutableArray" id="Dtl-Oc-T5"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Dtl-Fr-Rsp" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
@@ -1468,14 +2121,18 @@
         <image name="basket.fill" catalog="system" width="128" height="128"/>
         <image name="bell" catalog="system" width="128" height="128"/>
         <image name="birthday.cake.fill" catalog="system" width="128" height="128"/>
+        <image name="chevron.left" catalog="system" width="128" height="128"/>
+        <image name="clock.fill" catalog="system" width="128" height="128"/>
         <image name="flame.fill" catalog="system" width="128" height="128"/>
         <image name="fork.knife" catalog="system" width="128" height="128"/>
         <image name="heart" catalog="system" width="128" height="128"/>
+        <image name="heart.circle.fill" catalog="system" width="128" height="128"/>
         <image name="house" catalog="system" width="128" height="128"/>
         <image name="leaf.fill" catalog="system" width="128" height="128"/>
         <image name="magnifyingglass" catalog="system" width="128" height="128"/>
         <image name="mappin.and.ellipse" catalog="system" width="128" height="128"/>
         <image name="slider.horizontal.3" catalog="system" width="128" height="128"/>
+        <image name="square.and.arrow.up" catalog="system" width="128" height="128"/>
         <image name="storefront" catalog="system" width="128" height="128"/>
         <image name="wifi.slash" catalog="system" width="128" height="128"/>
         <image name="xmark" catalog="system" width="128" height="128"/>
