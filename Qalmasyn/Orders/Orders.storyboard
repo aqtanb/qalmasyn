@@ -733,6 +733,9 @@
                                                                             <color key="baseForegroundColor" red="0.12156862745098039" green="0.36862745098039218" blue="0.23137254901960785" alpha="1" colorSpace="calibratedRGB"/>
                                                                             <color key="baseBackgroundColor" red="0.89411764705882346" green="0.94117647058823528" blue="0.90980392156862744" alpha="1" colorSpace="calibratedRGB"/>
                                                                         </buttonConfiguration>
+                                                                        <connections>
+                                                                            <action selector="directionsTapped:" destination="2Ib-L9-7ii" eventType="touchUpInside" id="xpy-iW-eZm"/>
+                                                                        </connections>
                                                                     </button>
                                                                 </subviews>
                                                             </stackView>
@@ -761,6 +764,11 @@
                                                             </label>
                                                             <slider opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" minValue="0.0" maxValue="1" translatesAutoresizingMaskIntoConstraints="NO" id="gOY-zX-6WI" userLabel="Slide Slider">
                                                                 <rect key="frame" x="4" y="11" width="352" height="34"/>
+                                                                <connections>
+                                                                    <action selector="slideChanged:" destination="2Ib-L9-7ii" eventType="valueChanged" id="IjE-xG-2hd"/>
+                                                                    <action selector="slideEnded:" destination="2Ib-L9-7ii" eventType="touchUpInside" id="e9z-an-3dF"/>
+                                                                    <action selector="slideEnded:" destination="2Ib-L9-7ii" eventType="touchUpOutside" id="j8f-wa-Yex"/>
+                                                                </connections>
                                                             </slider>
                                                         </subviews>
                                                         <color key="backgroundColor" red="0.12156862745098039" green="0.36862745098039218" blue="0.23137254901960785" alpha="1" colorSpace="calibratedRGB"/>
@@ -794,6 +802,9 @@
                                                                 <buttonConfiguration key="configuration" style="plain" image="exclamationmark.circle" catalog="system" title="Problem with the order?" imagePadding="4">
                                                                     <color key="baseForegroundColor" red="0.76078431372549016" green="0.32941176470588235" blue="0.10196078431372549" alpha="1" colorSpace="calibratedRGB"/>
                                                                 </buttonConfiguration>
+                                                                <connections>
+                                                                    <action selector="problemTapped:" destination="2Ib-L9-7ii" eventType="touchUpInside" id="HjX-0r-bWw"/>
+                                                                </connections>
                                                             </button>
                                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Venue closed or no food → instant refund" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Qd2-Z8-rnG" userLabel="Problem Hint Label">
                                                                 <rect key="frame" x="54.666666666666671" y="36.333333333333371" width="250.66666666666663" height="15.666666666666664"/>
@@ -835,6 +846,19 @@
                             <constraint firstItem="Ctk-Vb-tQg" firstAttribute="top" secondItem="rY3-iy-Iy0" secondAttribute="top" id="o6s-q9-Q2W"/>
                         </constraints>
                     </view>
+                    <connections>
+                        <outlet property="codeLabel" destination="qGa-f7-4Ur" id="ZhG-ex-Z3h"/>
+                        <outlet property="pickedUpLabel" destination="QKX-QU-gTy" id="IJA-eZ-vze"/>
+                        <outlet property="qrImageView" destination="507-2g-7a8" id="2Jt-Fu-d44"/>
+                        <outlet property="slideLabel" destination="zOs-h2-bVE" id="jpi-Pt-sT1"/>
+                        <outlet property="slideSlider" destination="gOY-zX-6WI" id="K4x-SI-oQM"/>
+                        <outlet property="slideTrackView" destination="9uJ-au-pFa" id="0ed-FA-TuJ"/>
+                        <outlet property="statusLabel" destination="Yfg-da-STR" id="DgQ-MZ-2Km"/>
+                        <outlet property="venueDetailLabel" destination="iP3-Dy-LCF" id="mXb-sV-skh"/>
+                        <outlet property="venueImageView" destination="VtJ-Fg-mpA" id="VfQ-25-mgs"/>
+                        <outlet property="venueNameLabel" destination="NAf-PN-Sb8" id="T4b-l6-EMP"/>
+                        <outlet property="venueTimeLabel" destination="CyT-me-0hd" id="7eh-Vg-UXf"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="FXx-Rq-854" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
