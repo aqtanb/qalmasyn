@@ -4,6 +4,8 @@
 <dict>
 	<key>SupabaseURL</key>
 	<string>$(SUPABASE_URL)</string>
+	<key>UIUserInterfaceStyle</key>
+	<string>Light</string>
 	<key>SupabaseKey</key>
 	<string>$(SUPABASE_KEY)</string>
 	<key>UIApplicationSceneManifest</key>
