@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="24127" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="Dsc-Nv-Ctl">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="25509" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="Dsc-Nv-Ctl">
     <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24063"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="25507"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
-        <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <scenes>
+        <!--Discover-->
         <scene sceneID="Dsc-Nv-Scn">
             <objects>
                 <navigationController id="Dsc-Nv-Ctl" sceneMemberID="viewController">
@@ -22,26 +22,1462 @@
                 </navigationController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Dscn-Fr-Rsp" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
+            <point key="canvasLocation" x="-920" y="0"/>
         </scene>
+        <!--Discover-->
         <scene sceneID="Dsc-Vc-Scn">
             <objects>
                 <viewController id="Dsc-Vc-Ctl" customClass="DiscoverViewController" customModule="Qalmasyn" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="Dsc-Vw-Roo">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="Dsc-Hd-Row" userLabel="Header Row">
+                                <rect key="frame" x="16" y="65" width="361" height="40"/>
+                                <subviews>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="2" translatesAutoresizingMaskIntoConstraints="NO" id="Dsc-Hd-Lft" userLabel="Greeting Location Stack">
+                                        <rect key="frame" x="0.0" y="0.0" width="309" height="40"/>
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Good evening" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Dsc-Gr-Lbl" userLabel="Greeting Label">
+                                                <rect key="frame" x="0.0" y="0.0" width="309" height="16"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="13"/>
+                                                <color key="textColor" red="0.43137254901960786" green="0.40784313725490196" blue="0.37254901960784315" alpha="1" colorSpace="calibratedRGB"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="Dsc-Lc-Row" userLabel="Location Row">
+                                                <rect key="frame" x="0.0" y="18" width="309" height="22"/>
+                                                <subviews>
+                                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="mappin.and.ellipse" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="Dsc-Pn-Img" userLabel="Pin Icon">
+                                                        <rect key="frame" x="0.0" y="3" width="16" height="16"/>
+                                                        <color key="tintColor" red="0.12156862745098039" green="0.36862745098039218" blue="0.23137254901960785" alpha="1" colorSpace="calibratedRGB"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="width" constant="16" id="Dsc-Pn-Wdt"/>
+                                                            <constraint firstAttribute="height" constant="16" id="Dsc-Pn-Hgt"/>
+                                                        </constraints>
+                                                    </imageView>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="249" verticalHuggingPriority="251" text="Bostandyk, Almaty" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Dsc-Lc-Lbl" userLabel="Location Label">
+                                                        <rect key="frame" x="22" y="1" width="287" height="20.333333333333332"/>
+                                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
+                                                        <color key="textColor" red="0.11372549019607843" green="0.10588235294117647" blue="0.094117647058823528" alpha="1" colorSpace="calibratedRGB"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                </subviews>
+                                            </stackView>
+                                        </subviews>
+                                    </stackView>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Dsc-Bl-Wrp" userLabel="Bell Container">
+                                        <rect key="frame" x="321" y="0.0" width="40" height="40"/>
+                                        <subviews>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Dsc-Bl-Btn" userLabel="Notification Button">
+                                                <rect key="frame" x="0.0" y="0.0" width="40" height="40"/>
+                                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                                                <color key="tintColor" red="0.11372549019607843" green="0.10588235294117647" blue="0.094117647058823528" alpha="1" colorSpace="calibratedRGB"/>
+                                                <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                                <state key="normal" image="bell" catalog="system"/>
+                                                <userDefinedRuntimeAttributes>
+                                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                        <integer key="value" value="20"/>
+                                                    </userDefinedRuntimeAttribute>
+                                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.borderWidth">
+                                                        <real key="value" value="1"/>
+                                                    </userDefinedRuntimeAttribute>
+                                                </userDefinedRuntimeAttributes>
+                                                <connections>
+                                                    <action selector="notificationsTapped:" destination="Dsc-Vc-Ctl" eventType="touchUpInside" id="Dsc-Bl-Act"/>
+                                                </connections>
+                                            </button>
+                                            <view hidden="YES" userInteractionEnabled="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Dsc-Bl-Dot" userLabel="Notification Dot">
+                                                <rect key="frame" x="23" y="8" width="8" height="8"/>
+                                                <color key="backgroundColor" red="0.76078431372549016" green="0.32941176470588235" blue="0.10196078431372549" alpha="1" colorSpace="calibratedRGB"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="width" constant="8" id="Dsc-Dt-Wdt"/>
+                                                    <constraint firstAttribute="height" constant="8" id="Dsc-Dt-Hgt"/>
+                                                </constraints>
+                                                <userDefinedRuntimeAttributes>
+                                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                        <integer key="value" value="4"/>
+                                                    </userDefinedRuntimeAttribute>
+                                                </userDefinedRuntimeAttributes>
+                                            </view>
+                                        </subviews>
+                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="40" id="Dsc-Bw-Wdt"/>
+                                            <constraint firstAttribute="height" constant="40" id="Dsc-Bw-Hgt"/>
+                                            <constraint firstItem="Dsc-Bl-Btn" firstAttribute="top" secondItem="Dsc-Bl-Wrp" secondAttribute="top" id="Dsc-Bb-Top"/>
+                                            <constraint firstItem="Dsc-Bl-Btn" firstAttribute="leading" secondItem="Dsc-Bl-Wrp" secondAttribute="leading" id="Dsc-Bb-Led"/>
+                                            <constraint firstAttribute="trailing" secondItem="Dsc-Bl-Btn" secondAttribute="trailing" id="Dsc-Bb-Trl"/>
+                                            <constraint firstAttribute="bottom" secondItem="Dsc-Bl-Btn" secondAttribute="bottom" id="Dsc-Bb-Btm"/>
+                                            <constraint firstItem="Dsc-Bl-Dot" firstAttribute="top" secondItem="Dsc-Bl-Wrp" secondAttribute="top" constant="8" id="Dsc-Dt-Top"/>
+                                            <constraint firstAttribute="trailing" secondItem="Dsc-Bl-Dot" secondAttribute="trailing" constant="9" id="Dsc-Dt-Trl"/>
+                                        </constraints>
+                                    </view>
+                                </subviews>
+                            </stackView>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Dsc-Sr-Row" userLabel="Search Row">
+                                <rect key="frame" x="16" y="117" width="361" height="46"/>
+                                <subviews>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Dsc-Sr-Box" userLabel="Search Box">
+                                        <rect key="frame" x="0.0" y="0.0" width="305" height="46"/>
+                                        <subviews>
+                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="magnifyingglass" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="Dsc-Sr-Icn" userLabel="Search Icon">
+                                                <rect key="frame" x="12" y="14" width="18" height="18"/>
+                                                <color key="tintColor" red="0.43137254901960786" green="0.40784313725490196" blue="0.37254901960784315" alpha="1" colorSpace="calibratedRGB"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="width" constant="18" id="Dsc-Si-Wdt"/>
+                                                    <constraint firstAttribute="height" constant="18" id="Dsc-Si-Hgt"/>
+                                                </constraints>
+                                            </imageView>
+                                            <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="Search food or venue" textAlignment="natural" minimumFontSize="15" clearButtonMode="whileEditing" translatesAutoresizingMaskIntoConstraints="NO" id="Dsc-Sr-Fld" userLabel="Search Field">
+                                                <rect key="frame" x="38" y="0.0" width="259" height="46"/>
+                                                <color key="textColor" red="0.11372549019607843" green="0.10588235294117647" blue="0.094117647058823528" alpha="1" colorSpace="calibratedRGB"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                                <textInputTraits key="textInputTraits" autocorrectionType="no" returnKeyType="search"/>
+                                                <connections>
+                                                    <action selector="searchTextChanged:" destination="Dsc-Vc-Ctl" eventType="editingChanged" id="Dsc-Sr-Act"/>
+                                                    <outlet property="delegate" destination="Dsc-Vc-Ctl" id="Dsc-Sr-Dlg"/>
+                                                </connections>
+                                            </textField>
+                                        </subviews>
+                                        <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                                        <constraints>
+                                            <constraint firstItem="Dsc-Sr-Icn" firstAttribute="leading" secondItem="Dsc-Sr-Box" secondAttribute="leading" constant="12" id="Dsc-Si-Led"/>
+                                            <constraint firstItem="Dsc-Sr-Icn" firstAttribute="centerY" secondItem="Dsc-Sr-Box" secondAttribute="centerY" id="Dsc-Si-Ctr"/>
+                                            <constraint firstItem="Dsc-Sr-Fld" firstAttribute="leading" secondItem="Dsc-Sr-Icn" secondAttribute="trailing" constant="8" id="Dsc-Sf-Led"/>
+                                            <constraint firstAttribute="trailing" secondItem="Dsc-Sr-Fld" secondAttribute="trailing" constant="8" id="Dsc-Sf-Trl"/>
+                                            <constraint firstItem="Dsc-Sr-Fld" firstAttribute="top" secondItem="Dsc-Sr-Box" secondAttribute="top" id="Dsc-Sf-Top"/>
+                                            <constraint firstAttribute="bottom" secondItem="Dsc-Sr-Fld" secondAttribute="bottom" id="Dsc-Sf-Btm"/>
+                                        </constraints>
+                                        <userDefinedRuntimeAttributes>
+                                            <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                <integer key="value" value="14"/>
+                                            </userDefinedRuntimeAttribute>
+                                            <userDefinedRuntimeAttribute type="number" keyPath="layer.borderWidth">
+                                                <real key="value" value="1"/>
+                                            </userDefinedRuntimeAttribute>
+                                        </userDefinedRuntimeAttributes>
+                                    </view>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Dsc-Fl-Btn" userLabel="Filter Button">
+                                        <rect key="frame" x="315" y="0.0" width="46" height="46"/>
+                                        <color key="backgroundColor" red="0.12156862745098039" green="0.36862745098039218" blue="0.23137254901960785" alpha="1" colorSpace="calibratedRGB"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="46" id="Dsc-Fb-Wdt"/>
+                                        </constraints>
+                                        <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                        <state key="normal" image="slider.horizontal.3" catalog="system"/>
+                                        <userDefinedRuntimeAttributes>
+                                            <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                <integer key="value" value="14"/>
+                                            </userDefinedRuntimeAttribute>
+                                        </userDefinedRuntimeAttributes>
+                                        <connections>
+                                            <action selector="filterButtonTapped:" destination="Dsc-Vc-Ctl" eventType="touchUpInside" id="Dsc-Fl-Act"/>
+                                        </connections>
+                                    </button>
+                                    <label hidden="YES" opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="1" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Dsc-Fl-Bdg" userLabel="Filter Badge">
+                                        <rect key="frame" x="348" y="-5" width="18" height="18"/>
+                                        <color key="backgroundColor" red="0.76078431372549016" green="0.32941176470588235" blue="0.10196078431372549" alpha="1" colorSpace="calibratedRGB"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="18" id="Dsc-Bg-Wdt"/>
+                                            <constraint firstAttribute="height" constant="18" id="Dsc-Bg-Hgt"/>
+                                        </constraints>
+                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="10"/>
+                                        <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <nil key="highlightedColor"/>
+                                        <userDefinedRuntimeAttributes>
+                                            <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                <integer key="value" value="9"/>
+                                            </userDefinedRuntimeAttribute>
+                                        </userDefinedRuntimeAttributes>
+                                    </label>
+                                </subviews>
+                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="46" id="Dsc-Sr-Hgt"/>
+                                    <constraint firstItem="Dsc-Sr-Box" firstAttribute="top" secondItem="Dsc-Sr-Row" secondAttribute="top" id="Dsc-Sb-Top"/>
+                                    <constraint firstItem="Dsc-Sr-Box" firstAttribute="leading" secondItem="Dsc-Sr-Row" secondAttribute="leading" id="Dsc-Sb-Led"/>
+                                    <constraint firstAttribute="bottom" secondItem="Dsc-Sr-Box" secondAttribute="bottom" id="Dsc-Sb-Btm"/>
+                                    <constraint firstItem="Dsc-Fl-Btn" firstAttribute="leading" secondItem="Dsc-Sr-Box" secondAttribute="trailing" constant="10" id="Dsc-Fb-Led"/>
+                                    <constraint firstItem="Dsc-Fl-Btn" firstAttribute="top" secondItem="Dsc-Sr-Row" secondAttribute="top" id="Dsc-Fb-Top"/>
+                                    <constraint firstAttribute="trailing" secondItem="Dsc-Fl-Btn" secondAttribute="trailing" id="Dsc-Fb-Trl"/>
+                                    <constraint firstAttribute="bottom" secondItem="Dsc-Fl-Btn" secondAttribute="bottom" id="Dsc-Fb-Btm"/>
+                                    <constraint firstItem="Dsc-Fl-Bdg" firstAttribute="top" secondItem="Dsc-Fl-Btn" secondAttribute="top" constant="-5" id="Dsc-Bg-Top"/>
+                                    <constraint firstItem="Dsc-Fl-Bdg" firstAttribute="trailing" secondItem="Dsc-Fl-Btn" secondAttribute="trailing" constant="5" id="Dsc-Bg-Trl"/>
+                                </constraints>
+                            </view>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" showsVerticalScrollIndicator="NO" keyboardDismissMode="onDrag" dataMode="prototypes" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="122" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="Dsc-Tb-Vw" userLabel="Listings Table View">
+                                <rect key="frame" x="0.0" y="171" width="393" height="681"/>
+                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <view key="tableHeaderView" contentMode="scaleToFill" id="Dsc-Th-Vw" userLabel="Table Header View">
+                                    <rect key="frame" x="0.0" y="0.0" width="393" height="224"/>
+                                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                    <subviews>
+                                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="14" translatesAutoresizingMaskIntoConstraints="NO" id="Dsc-Th-Stk" userLabel="Table Header Stack">
+                                            <rect key="frame" x="16" y="8" width="361" height="210"/>
+                                            <subviews>
+                                                <view clipsSubviews="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Dsc-Bn-Crd" userLabel="Hero Banner">
+                                                    <rect key="frame" x="0.0" y="0.0" width="361" height="122"/>
+                                                    <subviews>
+                                                        <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="Dsc-Bn-Row">
+                                                            <rect key="frame" x="16" y="14" width="329" height="94"/>
+                                                            <subviews>
+                                                                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="top" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="Dsc-Bn-Txt">
+                                                                    <rect key="frame" x="0.0" y="4" width="257" height="86"/>
+                                                                    <subviews>
+                                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Prices are dropping now" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Dsc-Bn-Ttl">
+                                                                            <rect key="frame" x="0.0" y="0.0" width="206" height="21.666666666666668"/>
+                                                                            <fontDescription key="fontDescription" type="boldSystem" pointSize="18"/>
+                                                                            <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                                            <nil key="highlightedColor"/>
+                                                                        </label>
+                                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Fresh surplus offers nearby · drops every 30 min" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Dsc-Bn-Sub" userLabel="Banner Subtitle">
+                                                                            <rect key="frame" x="0.0" y="27.666666666666657" width="257" height="28"/>
+                                                                            <fontDescription key="fontDescription" type="system" pointSize="12"/>
+                                                                            <color key="textColor" white="1" alpha="0.85" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                                            <nil key="highlightedColor"/>
+                                                                        </label>
+                                                                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Dsc-Bn-Btn" userLabel="Live Drops Button">
+                                                                            <rect key="frame" x="0.0" y="61.666666666666664" width="124" height="24.333333333333336"/>
+                                                                            <state key="normal" title="Button"/>
+                                                                            <buttonConfiguration key="configuration" style="filled" image="flame.fill" catalog="system" title="See live drops" imagePadding="5" cornerStyle="capsule">
+                                                                                <preferredSymbolConfiguration key="preferredSymbolConfigurationForImage" configurationType="pointSize" pointSize="10" weight="semibold"/>
+                                                                                <fontDescription key="titleFontDescription" type="system" weight="semibold" pointSize="12"/>
+                                                                                <directionalEdgeInsets key="contentInsets" top="5" leading="12" bottom="5" trailing="12"/>
+                                                                                <color key="baseForegroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                                                <color key="baseBackgroundColor" white="1" alpha="0.18" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                                            </buttonConfiguration>
+                                                                            <connections>
+                                                                                <action selector="liveDropsTapped:" destination="Dsc-Vc-Ctl" eventType="touchUpInside" id="Dsc-Bn-Act"/>
+                                                                            </connections>
+                                                                        </button>
+                                                                    </subviews>
+                                                                </stackView>
+                                                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="center" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="leaf.fill" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="Dsc-Bn-Icn" userLabel="Banner Leaf Icon">
+                                                                    <rect key="frame" x="269" y="17" width="60" height="60"/>
+                                                                    <color key="backgroundColor" red="0.98431372549019602" green="0.9137254901960784" blue="0.84313725490196079" alpha="1" colorSpace="calibratedRGB"/>
+                                                                    <color key="tintColor" red="0.12156862745098039" green="0.36862745098039218" blue="0.23137254901960785" alpha="1" colorSpace="calibratedRGB"/>
+                                                                    <constraints>
+                                                                        <constraint firstAttribute="width" constant="60" id="Dsc-Bi-Wdt"/>
+                                                                        <constraint firstAttribute="height" constant="60" id="Dsc-Bi-Hgt"/>
+                                                                    </constraints>
+                                                                    <preferredSymbolConfiguration key="preferredSymbolConfiguration" configurationType="pointSize" pointSize="24" weight="semibold"/>
+                                                                    <userDefinedRuntimeAttributes>
+                                                                        <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                                            <integer key="value" value="18"/>
+                                                                        </userDefinedRuntimeAttribute>
+                                                                    </userDefinedRuntimeAttributes>
+                                                                </imageView>
+                                                            </subviews>
+                                                        </stackView>
+                                                    </subviews>
+                                                    <color key="backgroundColor" red="0.12156862745098039" green="0.36862745098039218" blue="0.23137254901960785" alpha="1" colorSpace="calibratedRGB"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="height" constant="122" id="Dsc-Bn-Hgt"/>
+                                                        <constraint firstItem="Dsc-Bn-Row" firstAttribute="top" secondItem="Dsc-Bn-Crd" secondAttribute="top" constant="14" id="Dsc-Br-Top"/>
+                                                        <constraint firstItem="Dsc-Bn-Row" firstAttribute="leading" secondItem="Dsc-Bn-Crd" secondAttribute="leading" constant="16" id="Dsc-Br-Led"/>
+                                                        <constraint firstAttribute="trailing" secondItem="Dsc-Bn-Row" secondAttribute="trailing" constant="16" id="Dsc-Br-Trl"/>
+                                                        <constraint firstAttribute="bottom" secondItem="Dsc-Bn-Row" secondAttribute="bottom" constant="14" id="Dsc-Br-Btm"/>
+                                                    </constraints>
+                                                    <userDefinedRuntimeAttributes>
+                                                        <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                            <integer key="value" value="20"/>
+                                                        </userDefinedRuntimeAttribute>
+                                                    </userDefinedRuntimeAttributes>
+                                                </view>
+                                                <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Dsc-Ch-Scr" userLabel="Category Scroll View">
+                                                    <rect key="frame" x="0.0" y="136" width="361" height="36"/>
+                                                    <subviews>
+                                                        <stackView opaque="NO" contentMode="scaleToFill" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="Dsc-Ch-Stk" userLabel="Category Chips Stack">
+                                                            <rect key="frame" x="0.0" y="0.0" width="340" height="36"/>
+                                                            <subviews>
+                                                                <button opaque="NO" tag="-1" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Dsc-Ch-All" userLabel="All Chip">
+                                                                    <rect key="frame" x="0.0" y="0.0" width="48" height="36"/>
+                                                                    <state key="normal" title="Button"/>
+                                                                    <buttonConfiguration key="configuration" style="filled" title="All" cornerStyle="capsule">
+                                                                        <fontDescription key="titleFontDescription" type="system" weight="semibold" pointSize="13"/>
+                                                                        <directionalEdgeInsets key="contentInsets" top="7" leading="14" bottom="7" trailing="14"/>
+                                                                        <color key="baseForegroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                                        <color key="baseBackgroundColor" red="0.11372549019607843" green="0.10588235294117647" blue="0.094117647058823528" alpha="1" colorSpace="calibratedRGB"/>
+                                                                    </buttonConfiguration>
+                                                                    <userDefinedRuntimeAttributes>
+                                                                        <userDefinedRuntimeAttribute type="number" keyPath="layer.borderWidth">
+                                                                            <real key="value" value="1"/>
+                                                                        </userDefinedRuntimeAttribute>
+                                                                        <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                                            <integer key="value" value="18"/>
+                                                                        </userDefinedRuntimeAttribute>
+                                                                    </userDefinedRuntimeAttributes>
+                                                                    <connections>
+                                                                        <action selector="categoryChipTapped:" destination="Dsc-Vc-Ctl" eventType="touchUpInside" id="Dsc-Ca-Act"/>
+                                                                    </connections>
+                                                                </button>
+                                                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Dsc-Ch-Bak" userLabel="Bakery Chip">
+                                                                    <rect key="frame" x="56" y="0.0" width="90" height="36"/>
+                                                                    <state key="normal" title="Button"/>
+                                                                    <buttonConfiguration key="configuration" style="filled" image="birthday.cake.fill" catalog="system" title="Bakery" imagePadding="5" cornerStyle="capsule">
+                                                                        <preferredSymbolConfiguration key="preferredSymbolConfigurationForImage" configurationType="pointSize" pointSize="11" weight="semibold"/>
+                                                                        <fontDescription key="titleFontDescription" type="system" weight="semibold" pointSize="13"/>
+                                                                        <directionalEdgeInsets key="contentInsets" top="7" leading="14" bottom="7" trailing="14"/>
+                                                                        <color key="baseForegroundColor" red="0.11372549019607843" green="0.10588235294117647" blue="0.094117647058823528" alpha="1" colorSpace="calibratedRGB"/>
+                                                                        <color key="baseBackgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                                                                    </buttonConfiguration>
+                                                                    <userDefinedRuntimeAttributes>
+                                                                        <userDefinedRuntimeAttribute type="number" keyPath="layer.borderWidth">
+                                                                            <real key="value" value="1"/>
+                                                                        </userDefinedRuntimeAttribute>
+                                                                        <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                                            <integer key="value" value="18"/>
+                                                                        </userDefinedRuntimeAttribute>
+                                                                    </userDefinedRuntimeAttributes>
+                                                                    <connections>
+                                                                        <action selector="categoryChipTapped:" destination="Dsc-Vc-Ctl" eventType="touchUpInside" id="Dsc-Cb-Act"/>
+                                                                    </connections>
+                                                                </button>
+                                                                <button opaque="NO" tag="1" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Dsc-Ch-Mls" userLabel="Meals Chip">
+                                                                    <rect key="frame" x="154" y="0.0" width="84" height="36"/>
+                                                                    <state key="normal" title="Button"/>
+                                                                    <buttonConfiguration key="configuration" style="filled" image="fork.knife" catalog="system" title="Meals" imagePadding="5" cornerStyle="capsule">
+                                                                        <preferredSymbolConfiguration key="preferredSymbolConfigurationForImage" configurationType="pointSize" pointSize="11" weight="semibold"/>
+                                                                        <fontDescription key="titleFontDescription" type="system" weight="semibold" pointSize="13"/>
+                                                                        <directionalEdgeInsets key="contentInsets" top="7" leading="14" bottom="7" trailing="14"/>
+                                                                        <color key="baseForegroundColor" red="0.11372549019607843" green="0.10588235294117647" blue="0.094117647058823528" alpha="1" colorSpace="calibratedRGB"/>
+                                                                        <color key="baseBackgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                                                                    </buttonConfiguration>
+                                                                    <userDefinedRuntimeAttributes>
+                                                                        <userDefinedRuntimeAttribute type="number" keyPath="layer.borderWidth">
+                                                                            <real key="value" value="1"/>
+                                                                        </userDefinedRuntimeAttribute>
+                                                                        <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                                            <integer key="value" value="18"/>
+                                                                        </userDefinedRuntimeAttribute>
+                                                                    </userDefinedRuntimeAttributes>
+                                                                    <connections>
+                                                                        <action selector="categoryChipTapped:" destination="Dsc-Vc-Ctl" eventType="touchUpInside" id="Dsc-Cm-Act"/>
+                                                                    </connections>
+                                                                </button>
+                                                                <button opaque="NO" tag="2" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Dsc-Ch-Grc" userLabel="Grocery Chip">
+                                                                    <rect key="frame" x="246" y="0.0" width="94" height="36"/>
+                                                                    <state key="normal" title="Button"/>
+                                                                    <buttonConfiguration key="configuration" style="filled" image="basket.fill" catalog="system" title="Grocery" imagePadding="5" cornerStyle="capsule">
+                                                                        <preferredSymbolConfiguration key="preferredSymbolConfigurationForImage" configurationType="pointSize" pointSize="11" weight="semibold"/>
+                                                                        <fontDescription key="titleFontDescription" type="system" weight="semibold" pointSize="13"/>
+                                                                        <directionalEdgeInsets key="contentInsets" top="7" leading="14" bottom="7" trailing="14"/>
+                                                                        <color key="baseForegroundColor" red="0.11372549019607843" green="0.10588235294117647" blue="0.094117647058823528" alpha="1" colorSpace="calibratedRGB"/>
+                                                                        <color key="baseBackgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                                                                    </buttonConfiguration>
+                                                                    <userDefinedRuntimeAttributes>
+                                                                        <userDefinedRuntimeAttribute type="number" keyPath="layer.borderWidth">
+                                                                            <real key="value" value="1"/>
+                                                                        </userDefinedRuntimeAttribute>
+                                                                        <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                                            <integer key="value" value="18"/>
+                                                                        </userDefinedRuntimeAttribute>
+                                                                    </userDefinedRuntimeAttributes>
+                                                                    <connections>
+                                                                        <action selector="categoryChipTapped:" destination="Dsc-Vc-Ctl" eventType="touchUpInside" id="Dsc-Cg-Act"/>
+                                                                    </connections>
+                                                                </button>
+                                                            </subviews>
+                                                        </stackView>
+                                                    </subviews>
+                                                    <constraints>
+                                                        <constraint firstAttribute="height" constant="36" id="Dsc-Cs-Hgt"/>
+                                                        <constraint firstItem="Dsc-Ch-Stk" firstAttribute="top" secondItem="Dsc-Cs-Cnt" secondAttribute="top" id="Dsc-Cs-Top"/>
+                                                        <constraint firstItem="Dsc-Ch-Stk" firstAttribute="leading" secondItem="Dsc-Cs-Cnt" secondAttribute="leading" id="Dsc-Cs-Led"/>
+                                                        <constraint firstItem="Dsc-Ch-Stk" firstAttribute="trailing" secondItem="Dsc-Cs-Cnt" secondAttribute="trailing" id="Dsc-Cs-Trl"/>
+                                                        <constraint firstItem="Dsc-Ch-Stk" firstAttribute="bottom" secondItem="Dsc-Cs-Cnt" secondAttribute="bottom" id="Dsc-Cs-Btm"/>
+                                                        <constraint firstItem="Dsc-Ch-Stk" firstAttribute="height" secondItem="Dsc-Cs-Frm" secondAttribute="height" id="Dsc-Cs-Eht"/>
+                                                    </constraints>
+                                                    <viewLayoutGuide key="contentLayoutGuide" id="Dsc-Cs-Cnt"/>
+                                                    <viewLayoutGuide key="frameLayoutGuide" id="Dsc-Cs-Frm"/>
+                                                </scrollView>
+                                                <stackView opaque="NO" contentMode="scaleToFill" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="Dsc-Sc-Row" userLabel="Section Header Row">
+                                                    <rect key="frame" x="0.0" y="186" width="361" height="24"/>
+                                                    <subviews>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="249" verticalHuggingPriority="251" text="Dropping soon" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Dsc-Sc-Ttl" userLabel="Section Title">
+                                                            <rect key="frame" x="0.0" y="1.3333333333333428" width="281" height="21.666666666666668"/>
+                                                            <fontDescription key="fontDescription" type="boldSystem" pointSize="18"/>
+                                                            <color key="textColor" red="0.11372549019607843" green="0.10588235294117647" blue="0.094117647058823528" alpha="1" colorSpace="calibratedRGB"/>
+                                                            <nil key="highlightedColor"/>
+                                                        </label>
+                                                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="trailing" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Dsc-Sc-Btn" userLabel="Section Action Button">
+                                                            <rect key="frame" x="281" y="0.0" width="80" height="24"/>
+                                                            <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="13"/>
+                                                            <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                                            <state key="normal" title="8 active">
+                                                                <color key="titleColor" red="0.12156862745098039" green="0.36862745098039218" blue="0.23137254901960785" alpha="1" colorSpace="calibratedRGB"/>
+                                                            </state>
+                                                            <connections>
+                                                                <action selector="sectionActionTapped:" destination="Dsc-Vc-Ctl" eventType="touchUpInside" id="Dsc-Sc-Act"/>
+                                                            </connections>
+                                                        </button>
+                                                    </subviews>
+                                                    <constraints>
+                                                        <constraint firstAttribute="height" constant="24" id="Dsc-Sr-Chg"/>
+                                                    </constraints>
+                                                </stackView>
+                                            </subviews>
+                                        </stackView>
+                                    </subviews>
+                                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    <constraints>
+                                        <constraint firstItem="Dsc-Th-Stk" firstAttribute="top" secondItem="Dsc-Th-Vw" secondAttribute="top" constant="8" id="Dsc-Th-Top"/>
+                                        <constraint firstItem="Dsc-Th-Stk" firstAttribute="leading" secondItem="Dsc-Th-Vw" secondAttribute="leading" constant="16" id="Dsc-Th-Led"/>
+                                        <constraint firstAttribute="trailing" secondItem="Dsc-Th-Stk" secondAttribute="trailing" constant="16" id="Dsc-Th-Trl"/>
+                                        <constraint firstAttribute="bottom" secondItem="Dsc-Th-Stk" secondAttribute="bottom" constant="6" id="Dsc-Th-Btm"/>
+                                    </constraints>
+                                </view>
+                                <prototypes>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="none" indentationWidth="10" reuseIdentifier="ListingCell" rowHeight="122" id="Lst-Cl-Roo" customClass="ListingCell" customModule="Qalmasyn" customModuleProvider="target">
+                                        <rect key="frame" x="0.0" y="274" width="393" height="122"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="Lst-Cl-Roo" id="Lst-Cl-Cnt">
+                                            <rect key="frame" x="0.0" y="0.0" width="393" height="122"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Lst-Cl-Crd" userLabel="Card View">
+                                                    <rect key="frame" x="16" y="6" width="361" height="110"/>
+                                                    <subviews>
+                                                        <view clipsSubviews="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Lst-Th-Box" userLabel="Thumbnail Container">
+                                                            <rect key="frame" x="12" y="12" width="86" height="86"/>
+                                                            <subviews>
+                                                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="birthday.cake.fill" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="Lst-Th-Plc" userLabel="Placeholder Icon">
+                                                                    <rect key="frame" x="27" y="27" width="32" height="32"/>
+                                                                    <constraints>
+                                                                        <constraint firstAttribute="width" constant="32" id="Lst-Tp-Wdt"/>
+                                                                        <constraint firstAttribute="height" constant="32" id="Lst-Tp-Hgt"/>
+                                                                    </constraints>
+                                                                </imageView>
+                                                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="Lst-Th-Img" userLabel="Product Image">
+                                                                    <rect key="frame" x="0.0" y="0.0" width="86" height="86"/>
+                                                                </imageView>
+                                                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Lst-Qt-Pil" userLabel="Quantity Pill">
+                                                                    <rect key="frame" x="6" y="6" width="38" height="18"/>
+                                                                    <subviews>
+                                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="3 left" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Lst-Qt-Lbl" userLabel="Quantity Label">
+                                                                            <rect key="frame" x="6" y="3" width="26" height="12"/>
+                                                                            <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="10"/>
+                                                                            <color key="textColor" red="0.11372549019607843" green="0.10588235294117647" blue="0.094117647058823528" alpha="1" colorSpace="calibratedRGB"/>
+                                                                            <nil key="highlightedColor"/>
+                                                                        </label>
+                                                                    </subviews>
+                                                                    <color key="backgroundColor" white="1" alpha="0.92" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                                    <constraints>
+                                                                        <constraint firstItem="Lst-Qt-Lbl" firstAttribute="top" secondItem="Lst-Qt-Pil" secondAttribute="top" constant="3" id="Lst-Ql-Top"/>
+                                                                        <constraint firstAttribute="bottom" secondItem="Lst-Qt-Lbl" secondAttribute="bottom" constant="3" id="Lst-Ql-Btm"/>
+                                                                        <constraint firstItem="Lst-Qt-Lbl" firstAttribute="leading" secondItem="Lst-Qt-Pil" secondAttribute="leading" constant="6" id="Lst-Ql-Led"/>
+                                                                        <constraint firstAttribute="trailing" secondItem="Lst-Qt-Lbl" secondAttribute="trailing" constant="6" id="Lst-Ql-Trl"/>
+                                                                    </constraints>
+                                                                    <userDefinedRuntimeAttributes>
+                                                                        <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                                            <integer key="value" value="8"/>
+                                                                        </userDefinedRuntimeAttribute>
+                                                                    </userDefinedRuntimeAttributes>
+                                                                </view>
+                                                            </subviews>
+                                                            <color key="backgroundColor" red="0.98431372549019602" green="0.9137254901960784" blue="0.84313725490196079" alpha="1" colorSpace="calibratedRGB"/>
+                                                            <constraints>
+                                                                <constraint firstAttribute="width" constant="86" id="Lst-Tb-Wdt"/>
+                                                                <constraint firstAttribute="height" constant="86" id="Lst-Tb-Hgt"/>
+                                                                <constraint firstItem="Lst-Th-Plc" firstAttribute="centerX" secondItem="Lst-Th-Box" secondAttribute="centerX" id="Lst-Tp-Ctx"/>
+                                                                <constraint firstItem="Lst-Th-Plc" firstAttribute="centerY" secondItem="Lst-Th-Box" secondAttribute="centerY" id="Lst-Tp-Cty"/>
+                                                                <constraint firstItem="Lst-Th-Img" firstAttribute="top" secondItem="Lst-Th-Box" secondAttribute="top" id="Lst-Ti-Top"/>
+                                                                <constraint firstItem="Lst-Th-Img" firstAttribute="leading" secondItem="Lst-Th-Box" secondAttribute="leading" id="Lst-Ti-Led"/>
+                                                                <constraint firstAttribute="trailing" secondItem="Lst-Th-Img" secondAttribute="trailing" id="Lst-Ti-Trl"/>
+                                                                <constraint firstAttribute="bottom" secondItem="Lst-Th-Img" secondAttribute="bottom" id="Lst-Ti-Btm"/>
+                                                                <constraint firstItem="Lst-Qt-Pil" firstAttribute="top" secondItem="Lst-Th-Box" secondAttribute="top" constant="6" id="Lst-Qp-Top"/>
+                                                                <constraint firstItem="Lst-Qt-Pil" firstAttribute="leading" secondItem="Lst-Th-Box" secondAttribute="leading" constant="6" id="Lst-Qp-Led"/>
+                                                            </constraints>
+                                                            <userDefinedRuntimeAttributes>
+                                                                <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                                    <integer key="value" value="14"/>
+                                                                </userDefinedRuntimeAttribute>
+                                                            </userDefinedRuntimeAttributes>
+                                                        </view>
+                                                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="Lst-In-Stk" userLabel="Info Stack">
+                                                            <rect key="frame" x="110" y="12" width="239" height="86"/>
+                                                            <subviews>
+                                                                <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="Lst-Tl-Row">
+                                                                    <rect key="frame" x="0.0" y="0.0" width="239" height="24"/>
+                                                                    <subviews>
+                                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="249" verticalHuggingPriority="251" text="Croissant box ×6" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Lst-Tl-Lbl" userLabel="Title Label">
+                                                                            <rect key="frame" x="0.0" y="2.3333333333333339" width="203" height="19.333333333333332"/>
+                                                                            <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="16"/>
+                                                                            <color key="textColor" red="0.11372549019607843" green="0.10588235294117647" blue="0.094117647058823528" alpha="1" colorSpace="calibratedRGB"/>
+                                                                            <nil key="highlightedColor"/>
+                                                                        </label>
+                                                                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Lst-Fv-Btn" userLabel="Favorite Button">
+                                                                            <rect key="frame" x="211" y="0.0" width="28" height="24"/>
+                                                                            <constraints>
+                                                                                <constraint firstAttribute="width" constant="28" id="Lst-Fv-Wdt"/>
+                                                                                <constraint firstAttribute="height" constant="24" id="Lst-Fv-Hgt"/>
+                                                                            </constraints>
+                                                                            <color key="tintColor" red="0.43137254901960786" green="0.40784313725490196" blue="0.37254901960784315" alpha="1" colorSpace="calibratedRGB"/>
+                                                                            <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                                                            <state key="normal" image="heart" catalog="system"/>
+                                                                            <connections>
+                                                                                <action selector="favoriteTapped:" destination="Lst-Cl-Roo" eventType="touchUpInside" id="Lst-Fv-Act"/>
+                                                                            </connections>
+                                                                        </button>
+                                                                    </subviews>
+                                                                </stackView>
+                                                                <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="5" translatesAutoresizingMaskIntoConstraints="NO" id="Lst-Vn-Row">
+                                                                    <rect key="frame" x="0.0" y="28" width="239" height="16"/>
+                                                                    <subviews>
+                                                                        <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="storefront" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="Lst-Vn-Icn">
+                                                                            <rect key="frame" x="0.0" y="1.6666666666666661" width="13" height="13"/>
+                                                                            <color key="tintColor" red="0.43137254901960786" green="0.40784313725490196" blue="0.37254901960784315" alpha="1" colorSpace="calibratedRGB"/>
+                                                                            <constraints>
+                                                                                <constraint firstAttribute="width" constant="13" id="Lst-Vi-Wdt"/>
+                                                                                <constraint firstAttribute="height" constant="13" id="Lst-Vi-Hgt"/>
+                                                                            </constraints>
+                                                                        </imageView>
+                                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="249" verticalHuggingPriority="251" text="Paul Bakery · 0.4 km" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Lst-Vn-Lbl" userLabel="Venue Label">
+                                                                            <rect key="frame" x="18" y="0.33333333333333215" width="221" height="15.666666666666668"/>
+                                                                            <fontDescription key="fontDescription" type="system" pointSize="13"/>
+                                                                            <color key="textColor" red="0.43137254901960786" green="0.40784313725490196" blue="0.37254901960784315" alpha="1" colorSpace="calibratedRGB"/>
+                                                                            <nil key="highlightedColor"/>
+                                                                        </label>
+                                                                    </subviews>
+                                                                </stackView>
+                                                                <stackView opaque="NO" contentMode="scaleToFill" alignment="firstBaseline" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="Lst-Pr-Row">
+                                                                    <rect key="frame" x="0.0" y="48" width="239" height="20"/>
+                                                                    <subviews>
+                                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="252" verticalHuggingPriority="251" text="1 200 ₸" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Lst-Pr-Cur" userLabel="Current Price Label">
+                                                                            <rect key="frame" x="0.0" y="0.0" width="60" height="20"/>
+                                                                            <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
+                                                                            <color key="textColor" red="0.11372549019607843" green="0.10588235294117647" blue="0.094117647058823528" alpha="1" colorSpace="calibratedRGB"/>
+                                                                            <nil key="highlightedColor"/>
+                                                                        </label>
+                                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="3 000 ₸" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Lst-Pr-Org" userLabel="Original Price Label">
+                                                                            <rect key="frame" x="66" y="4" width="48" height="15.666666666666666"/>
+                                                                            <fontDescription key="fontDescription" type="system" pointSize="13"/>
+                                                                            <color key="textColor" red="0.43137254901960786" green="0.40784313725490196" blue="0.37254901960784315" alpha="1" colorSpace="calibratedRGB"/>
+                                                                            <nil key="highlightedColor"/>
+                                                                        </label>
+                                                                        <label hidden="YES" opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text=" Target 900 ₸ " textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Lst-Tr-Bdg" userLabel="Target Badge Label">
+                                                                            <rect key="frame" x="117" y="5" width="0.0" height="13.333333333333334"/>
+                                                                            <color key="backgroundColor" red="0.89411764705882357" green="0.94117647058823528" blue="0.90980392156862744" alpha="1" colorSpace="calibratedRGB"/>
+                                                                            <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="11"/>
+                                                                            <color key="textColor" red="0.12156862745098039" green="0.36862745098039218" blue="0.23137254901960785" alpha="1" colorSpace="calibratedRGB"/>
+                                                                            <nil key="highlightedColor"/>
+                                                                            <userDefinedRuntimeAttributes>
+                                                                                <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                                                    <integer key="value" value="6"/>
+                                                                                </userDefinedRuntimeAttribute>
+                                                                            </userDefinedRuntimeAttributes>
+                                                                        </label>
+                                                                        <view contentMode="scaleToFill" horizontalHuggingPriority="249" translatesAutoresizingMaskIntoConstraints="NO" id="Lst-Pr-Spc">
+                                                                            <rect key="frame" x="120" y="0.0" width="119" height="20"/>
+                                                                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                                        </view>
+                                                                    </subviews>
+                                                                </stackView>
+                                                                <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="Lst-Dr-Row">
+                                                                    <rect key="frame" x="0.0" y="72" width="239" height="14"/>
+                                                                    <subviews>
+                                                                        <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="flame.fill" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="Lst-Dr-Icn" userLabel="Drop Icon">
+                                                                            <rect key="frame" x="0.0" y="1" width="12" height="12"/>
+                                                                            <color key="tintColor" red="0.76078431372549016" green="0.32941176470588235" blue="0.10196078431372549" alpha="1" colorSpace="calibratedRGB"/>
+                                                                            <constraints>
+                                                                                <constraint firstAttribute="width" constant="12" id="Lst-Di-Wdt"/>
+                                                                                <constraint firstAttribute="height" constant="12" id="Lst-Di-Hgt"/>
+                                                                            </constraints>
+                                                                        </imageView>
+                                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="249" verticalHuggingPriority="251" text="900 ₸ in 12 min" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Lst-Dr-Lbl" userLabel="Drop Label">
+                                                                            <rect key="frame" x="16" y="0.0" width="223" height="14"/>
+                                                                            <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="12"/>
+                                                                            <color key="textColor" red="0.76078431372549016" green="0.32941176470588235" blue="0.10196078431372549" alpha="1" colorSpace="calibratedRGB"/>
+                                                                            <nil key="highlightedColor"/>
+                                                                        </label>
+                                                                    </subviews>
+                                                                </stackView>
+                                                            </subviews>
+                                                        </stackView>
+                                                    </subviews>
+                                                    <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                                                    <constraints>
+                                                        <constraint firstItem="Lst-Th-Box" firstAttribute="leading" secondItem="Lst-Cl-Crd" secondAttribute="leading" constant="12" id="Lst-Tb-Led"/>
+                                                        <constraint firstItem="Lst-Th-Box" firstAttribute="top" secondItem="Lst-Cl-Crd" secondAttribute="top" constant="12" id="Lst-Tb-Top"/>
+                                                        <constraint firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="Lst-Th-Box" secondAttribute="bottom" constant="12" id="Lst-Tb-Btm"/>
+                                                        <constraint firstItem="Lst-In-Stk" firstAttribute="leading" secondItem="Lst-Th-Box" secondAttribute="trailing" constant="12" id="Lst-Is-Led"/>
+                                                        <constraint firstAttribute="trailing" secondItem="Lst-In-Stk" secondAttribute="trailing" constant="12" id="Lst-Is-Trl"/>
+                                                        <constraint firstItem="Lst-In-Stk" firstAttribute="top" secondItem="Lst-Cl-Crd" secondAttribute="top" constant="12" id="Lst-Is-Top"/>
+                                                        <constraint firstAttribute="bottom" secondItem="Lst-In-Stk" secondAttribute="bottom" priority="750" constant="12" id="Lst-Is-Btm"/>
+                                                        <constraint firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="Lst-In-Stk" secondAttribute="bottom" constant="12" id="Lst-Is-Bmn"/>
+                                                    </constraints>
+                                                    <userDefinedRuntimeAttributes>
+                                                        <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                            <integer key="value" value="20"/>
+                                                        </userDefinedRuntimeAttribute>
+                                                        <userDefinedRuntimeAttribute type="number" keyPath="layer.borderWidth">
+                                                            <real key="value" value="1"/>
+                                                        </userDefinedRuntimeAttribute>
+                                                    </userDefinedRuntimeAttributes>
+                                                </view>
+                                            </subviews>
+                                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                            <constraints>
+                                                <constraint firstItem="Lst-Cl-Crd" firstAttribute="top" secondItem="Lst-Cl-Cnt" secondAttribute="top" constant="6" id="Lst-Cr-Top"/>
+                                                <constraint firstItem="Lst-Cl-Crd" firstAttribute="leading" secondItem="Lst-Cl-Cnt" secondAttribute="leading" constant="16" id="Lst-Cr-Led"/>
+                                                <constraint firstAttribute="trailing" secondItem="Lst-Cl-Crd" secondAttribute="trailing" constant="16" id="Lst-Cr-Trl"/>
+                                                <constraint firstAttribute="bottom" secondItem="Lst-Cl-Crd" secondAttribute="bottom" constant="6" id="Lst-Cr-Btm"/>
+                                            </constraints>
+                                        </tableViewCellContentView>
+                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <connections>
+                                            <outlet property="cardView" destination="Lst-Cl-Crd" id="Lst-Ot-Crd"/>
+                                            <outlet property="currentPriceLabel" destination="Lst-Pr-Cur" id="Lst-Ot-Cur"/>
+                                            <outlet property="dropIconView" destination="Lst-Dr-Icn" id="Lst-Ot-Dic"/>
+                                            <outlet property="dropLabel" destination="Lst-Dr-Lbl" id="Lst-Ot-Dlb"/>
+                                            <outlet property="favoriteButton" destination="Lst-Fv-Btn" id="Lst-Ot-Fav"/>
+                                            <outlet property="originalPriceLabel" destination="Lst-Pr-Org" id="Lst-Ot-Org"/>
+                                            <outlet property="placeholderIconView" destination="Lst-Th-Plc" id="Lst-Ot-Plc"/>
+                                            <outlet property="productImageView" destination="Lst-Th-Img" id="Lst-Ot-Img"/>
+                                            <outlet property="quantityLabel" destination="Lst-Qt-Lbl" id="Lst-Ot-Qty"/>
+                                            <outlet property="targetBadgeLabel" destination="Lst-Tr-Bdg" id="Lst-Ot-Trg"/>
+                                            <outlet property="thumbnailContainer" destination="Lst-Th-Box" id="Lst-Ot-Thb"/>
+                                            <outlet property="titleLabel" destination="Lst-Tl-Lbl" id="Lst-Ot-Ttl"/>
+                                            <outlet property="venueLabel" destination="Lst-Vn-Lbl" id="Lst-Ot-Vnu"/>
+                                        </connections>
+                                    </tableViewCell>
+                                </prototypes>
+                                <connections>
+                                    <outlet property="dataSource" destination="Dsc-Vc-Ctl" id="Dsc-Tb-Dst"/>
+                                    <outlet property="delegate" destination="Dsc-Vc-Ctl" id="Dsc-Tb-Dlg"/>
+                                </connections>
+                            </tableView>
+                            <view hidden="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Dsc-Em-Vw" userLabel="Empty State View">
+                                <rect key="frame" x="0.0" y="171" width="393" height="647"/>
+                                <subviews>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="14" translatesAutoresizingMaskIntoConstraints="NO" id="Dsc-Em-Stk">
+                                        <rect key="frame" x="24" y="36" width="345" height="314"/>
+                                        <subviews>
+                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Dsc-Em-Crc">
+                                                <rect key="frame" x="126.66666666666666" y="0.0" width="92" height="92"/>
+                                                <subviews>
+                                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="center" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="bag" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="Dsc-Em-Icn">
+                                                        <rect key="frame" x="16" y="16" width="60" height="60"/>
+                                                        <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                                                        <color key="tintColor" red="0.12156862745098039" green="0.36862745098039218" blue="0.23137254901960785" alpha="1" colorSpace="calibratedRGB"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="width" constant="60" id="Dsc-Ei-Wdt"/>
+                                                            <constraint firstAttribute="height" constant="60" id="Dsc-Ei-Hgt"/>
+                                                        </constraints>
+                                                        <preferredSymbolConfiguration key="preferredSymbolConfiguration" configurationType="pointSize" pointSize="24" weight="medium"/>
+                                                        <userDefinedRuntimeAttributes>
+                                                            <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                                <integer key="value" value="30"/>
+                                                            </userDefinedRuntimeAttribute>
+                                                        </userDefinedRuntimeAttributes>
+                                                    </imageView>
+                                                </subviews>
+                                                <color key="backgroundColor" red="0.89411764705882357" green="0.94117647058823528" blue="0.90980392156862744" alpha="1" colorSpace="calibratedRGB"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="width" constant="92" id="Dsc-Ec-Wdt"/>
+                                                    <constraint firstAttribute="height" constant="92" id="Dsc-Ec-Hgt"/>
+                                                    <constraint firstItem="Dsc-Em-Icn" firstAttribute="centerX" secondItem="Dsc-Em-Crc" secondAttribute="centerX" id="Dsc-Ei-Ctx"/>
+                                                    <constraint firstItem="Dsc-Em-Icn" firstAttribute="centerY" secondItem="Dsc-Em-Crc" secondAttribute="centerY" id="Dsc-Ei-Cty"/>
+                                                </constraints>
+                                                <userDefinedRuntimeAttributes>
+                                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                        <integer key="value" value="46"/>
+                                                    </userDefinedRuntimeAttribute>
+                                                </userDefinedRuntimeAttributes>
+                                            </view>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Nothing nearby yet" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Dsc-Em-Ttl">
+                                                <rect key="frame" x="74.666666666666671" y="106" width="195.66666666666663" height="26.333333333333329"/>
+                                                <fontDescription key="fontDescription" type="boldSystem" pointSize="22"/>
+                                                <color key="textColor" red="0.11372549019607843" green="0.10588235294117647" blue="0.094117647058823528" alpha="1" colorSpace="calibratedRGB"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="No offers match your filters right now." textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Dsc-Em-Sub" userLabel="Empty Subtitle Label">
+                                                <rect key="frame" x="48" y="146.33333333333334" width="249" height="45.666666666666657"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                <color key="textColor" red="0.43137254901960786" green="0.40784313725490196" blue="0.37254901960784315" alpha="1" colorSpace="calibratedRGB"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="Dsc-Em-Bts">
+                                                <rect key="frame" x="0.0" y="206" width="345" height="108"/>
+                                                <subviews>
+                                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Dsc-Em-Prb" userLabel="Empty Primary Button">
+                                                        <rect key="frame" x="0.0" y="0.0" width="345" height="50"/>
+                                                        <color key="backgroundColor" red="0.76078431372549016" green="0.32941176470588235" blue="0.10196078431372549" alpha="1" colorSpace="calibratedRGB"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="height" constant="50" id="Dsc-Ep-Hgt"/>
+                                                        </constraints>
+                                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="16"/>
+                                                        <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                                        <state key="normal" title="Reset all filters">
+                                                            <color key="titleColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                        </state>
+                                                        <userDefinedRuntimeAttributes>
+                                                            <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                                <integer key="value" value="14"/>
+                                                            </userDefinedRuntimeAttribute>
+                                                        </userDefinedRuntimeAttributes>
+                                                        <connections>
+                                                            <action selector="emptyPrimaryTapped:" destination="Dsc-Vc-Ctl" eventType="touchUpInside" id="Dsc-Ep-Act"/>
+                                                        </connections>
+                                                    </button>
+                                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Dsc-Em-Wdb" userLabel="Widen Radius Button">
+                                                        <rect key="frame" x="0.0" y="60" width="345" height="48"/>
+                                                        <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="height" constant="48" id="Dsc-Ew-Hgt"/>
+                                                        </constraints>
+                                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="15"/>
+                                                        <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                                        <state key="normal" title="Widen radius to 10 km">
+                                                            <color key="titleColor" red="0.11372549019607843" green="0.10588235294117647" blue="0.094117647058823528" alpha="1" colorSpace="calibratedRGB"/>
+                                                        </state>
+                                                        <userDefinedRuntimeAttributes>
+                                                            <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                                <integer key="value" value="14"/>
+                                                            </userDefinedRuntimeAttribute>
+                                                            <userDefinedRuntimeAttribute type="number" keyPath="layer.borderWidth">
+                                                                <real key="value" value="1"/>
+                                                            </userDefinedRuntimeAttribute>
+                                                        </userDefinedRuntimeAttributes>
+                                                        <connections>
+                                                            <action selector="widenRadiusTapped:" destination="Dsc-Vc-Ctl" eventType="touchUpInside" id="Dsc-Ew-Act"/>
+                                                        </connections>
+                                                    </button>
+                                                </subviews>
+                                            </stackView>
+                                        </subviews>
+                                        <constraints>
+                                            <constraint firstItem="Dsc-Em-Bts" firstAttribute="width" secondItem="Dsc-Em-Stk" secondAttribute="width" id="Dsc-Eb-Wdt"/>
+                                        </constraints>
+                                    </stackView>
+                                </subviews>
+                                <color key="backgroundColor" red="0.96470588235294119" green="0.94901960784313721" blue="0.91764705882352937" alpha="1" colorSpace="calibratedRGB"/>
+                                <constraints>
+                                    <constraint firstItem="Dsc-Em-Stk" firstAttribute="top" secondItem="Dsc-Em-Vw" secondAttribute="top" constant="36" id="Dsc-Es-Top"/>
+                                    <constraint firstItem="Dsc-Em-Stk" firstAttribute="leading" secondItem="Dsc-Em-Vw" secondAttribute="leading" constant="24" id="Dsc-Es-Led"/>
+                                    <constraint firstAttribute="trailing" secondItem="Dsc-Em-Stk" secondAttribute="trailing" constant="24" id="Dsc-Es-Trl"/>
+                                </constraints>
+                            </view>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Dsc-Ld-Vw" userLabel="Loading State View">
+                                <rect key="frame" x="0.0" y="113" width="393" height="705"/>
+                                <subviews>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="Dsc-Ld-Stk">
+                                        <rect key="frame" x="16" y="12" width="361" height="514"/>
+                                        <subviews>
+                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Dsc-Sk-01" userLabel="Skeleton Search">
+                                                <rect key="frame" x="0.0" y="0.0" width="361" height="44"/>
+                                                <color key="backgroundColor" red="0.92941176470588238" green="0.90980392156862744" blue="0.87058823529411766" alpha="1" colorSpace="calibratedRGB"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="44" id="Dsc-S1-Hgt"/>
+                                                </constraints>
+                                                <userDefinedRuntimeAttributes>
+                                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                        <integer key="value" value="14"/>
+                                                    </userDefinedRuntimeAttribute>
+                                                </userDefinedRuntimeAttributes>
+                                            </view>
+                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Dsc-Sk-02" userLabel="Skeleton Banner">
+                                                <rect key="frame" x="0.0" y="56" width="361" height="110"/>
+                                                <color key="backgroundColor" red="0.92941176470588238" green="0.90980392156862744" blue="0.87058823529411766" alpha="1" colorSpace="calibratedRGB"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="110" id="Dsc-S2-Hgt"/>
+                                                </constraints>
+                                                <userDefinedRuntimeAttributes>
+                                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                        <integer key="value" value="20"/>
+                                                    </userDefinedRuntimeAttribute>
+                                                </userDefinedRuntimeAttributes>
+                                            </view>
+                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Dsc-Sk-03" userLabel="Skeleton Card 1">
+                                                <rect key="frame" x="0.0" y="178" width="361" height="104"/>
+                                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="104" id="Dsc-S3-Hgt"/>
+                                                </constraints>
+                                                <userDefinedRuntimeAttributes>
+                                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                        <integer key="value" value="20"/>
+                                                    </userDefinedRuntimeAttribute>
+                                                </userDefinedRuntimeAttributes>
+                                            </view>
+                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Dsc-Sk-04" userLabel="Skeleton Card 2">
+                                                <rect key="frame" x="0.0" y="294" width="361" height="104"/>
+                                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="104" id="Dsc-S4-Hgt"/>
+                                                </constraints>
+                                                <userDefinedRuntimeAttributes>
+                                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                        <integer key="value" value="20"/>
+                                                    </userDefinedRuntimeAttribute>
+                                                </userDefinedRuntimeAttributes>
+                                            </view>
+                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Dsc-Sk-05" userLabel="Skeleton Card 3">
+                                                <rect key="frame" x="0.0" y="410" width="361" height="104"/>
+                                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="104" id="Dsc-S5-Hgt"/>
+                                                </constraints>
+                                                <userDefinedRuntimeAttributes>
+                                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                        <integer key="value" value="20"/>
+                                                    </userDefinedRuntimeAttribute>
+                                                </userDefinedRuntimeAttributes>
+                                            </view>
+                                        </subviews>
+                                    </stackView>
+                                    <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="Dsc-Ld-Row">
+                                        <rect key="frame" x="108.66666666666669" y="546" width="176" height="20"/>
+                                        <subviews>
+                                            <activityIndicatorView opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" hidesWhenStopped="YES" animating="YES" style="medium" translatesAutoresizingMaskIntoConstraints="NO" id="Dsc-Ld-Spn" userLabel="Loading Indicator">
+                                                <rect key="frame" x="0.0" y="0.0" width="20" height="20"/>
+                                                <color key="color" red="0.12156862745098039" green="0.36862745098039218" blue="0.23137254901960785" alpha="1" colorSpace="calibratedRGB"/>
+                                            </activityIndicatorView>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Finding offers near you..." textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Dsc-Ld-Lbl">
+                                                <rect key="frame" x="28" y="2" width="148" height="16"/>
+                                                <fontDescription key="fontDescription" type="system" weight="medium" pointSize="13"/>
+                                                <color key="textColor" red="0.43137254901960786" green="0.40784313725490196" blue="0.37254901960784315" alpha="1" colorSpace="calibratedRGB"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                        </subviews>
+                                    </stackView>
+                                </subviews>
+                                <color key="backgroundColor" red="0.96470588235294119" green="0.94901960784313721" blue="0.91764705882352937" alpha="1" colorSpace="calibratedRGB"/>
+                                <constraints>
+                                    <constraint firstItem="Dsc-Ld-Stk" firstAttribute="top" secondItem="Dsc-Ld-Vw" secondAttribute="top" constant="12" id="Dsc-Ls-Top"/>
+                                    <constraint firstItem="Dsc-Ld-Stk" firstAttribute="leading" secondItem="Dsc-Ld-Vw" secondAttribute="leading" constant="16" id="Dsc-Ls-Led"/>
+                                    <constraint firstAttribute="trailing" secondItem="Dsc-Ld-Stk" secondAttribute="trailing" constant="16" id="Dsc-Ls-Trl"/>
+                                    <constraint firstItem="Dsc-Ld-Row" firstAttribute="top" secondItem="Dsc-Ld-Stk" secondAttribute="bottom" constant="20" id="Dsc-Lr-Top"/>
+                                    <constraint firstItem="Dsc-Ld-Row" firstAttribute="centerX" secondItem="Dsc-Ld-Vw" secondAttribute="centerX" id="Dsc-Lr-Ctx"/>
+                                </constraints>
+                            </view>
+                            <view hidden="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Dsc-Er-Vw" userLabel="Error State View">
+                                <rect key="frame" x="0.0" y="113" width="393" height="705"/>
+                                <subviews>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="14" translatesAutoresizingMaskIntoConstraints="NO" id="Dsc-Er-Stk">
+                                        <rect key="frame" x="28" y="158" width="337" height="350"/>
+                                        <subviews>
+                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Dsc-Er-Crc">
+                                                <rect key="frame" x="122.66666666666666" y="0.0" width="92" height="92"/>
+                                                <subviews>
+                                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="center" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="wifi.slash" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="Dsc-Er-Icn">
+                                                        <rect key="frame" x="16" y="16" width="60" height="60"/>
+                                                        <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                                                        <color key="tintColor" red="0.76078431372549016" green="0.32941176470588235" blue="0.10196078431372549" alpha="1" colorSpace="calibratedRGB"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="width" constant="60" id="Dsc-Ri-Wdt"/>
+                                                            <constraint firstAttribute="height" constant="60" id="Dsc-Ri-Hgt"/>
+                                                        </constraints>
+                                                        <preferredSymbolConfiguration key="preferredSymbolConfiguration" configurationType="pointSize" pointSize="24" weight="medium"/>
+                                                        <userDefinedRuntimeAttributes>
+                                                            <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                                <integer key="value" value="30"/>
+                                                            </userDefinedRuntimeAttribute>
+                                                        </userDefinedRuntimeAttributes>
+                                                    </imageView>
+                                                </subviews>
+                                                <color key="backgroundColor" red="0.92941176470588238" green="0.90980392156862744" blue="0.87058823529411766" alpha="1" colorSpace="calibratedRGB"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="width" constant="92" id="Dsc-Rc-Wdt"/>
+                                                    <constraint firstAttribute="height" constant="92" id="Dsc-Rc-Hgt"/>
+                                                    <constraint firstItem="Dsc-Er-Icn" firstAttribute="centerX" secondItem="Dsc-Er-Crc" secondAttribute="centerX" id="Dsc-Ri-Ctx"/>
+                                                    <constraint firstItem="Dsc-Er-Icn" firstAttribute="centerY" secondItem="Dsc-Er-Crc" secondAttribute="centerY" id="Dsc-Ri-Cty"/>
+                                                </constraints>
+                                                <userDefinedRuntimeAttributes>
+                                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                        <integer key="value" value="46"/>
+                                                    </userDefinedRuntimeAttribute>
+                                                </userDefinedRuntimeAttributes>
+                                            </view>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="No connection" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Dsc-Er-Ttl">
+                                                <rect key="frame" x="94.666666666666671" y="106" width="147.66666666666663" height="26.333333333333329"/>
+                                                <fontDescription key="fontDescription" type="boldSystem" pointSize="22"/>
+                                                <color key="textColor" red="0.11372549019607843" green="0.10588235294117647" blue="0.094117647058823528" alpha="1" colorSpace="calibratedRGB"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="We couldn't load offers. Check your internet and try again — prices keep dropping meanwhile." textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Dsc-Er-Sub">
+                                                <rect key="frame" x="8" y="146.33333333333331" width="321" height="50.333333333333343"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                <color key="textColor" red="0.43137254901960786" green="0.40784313725490196" blue="0.37254901960784315" alpha="1" colorSpace="calibratedRGB"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="Dsc-Er-Bts">
+                                                <rect key="frame" x="0.0" y="210.66666666666669" width="337" height="108"/>
+                                                <subviews>
+                                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Dsc-Er-Rtr" userLabel="Try Again Button">
+                                                        <rect key="frame" x="0.0" y="0.0" width="337" height="50"/>
+                                                        <color key="backgroundColor" red="0.12156862745098039" green="0.36862745098039218" blue="0.23137254901960785" alpha="1" colorSpace="calibratedRGB"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="height" constant="50" id="Dsc-Rt-Hgt"/>
+                                                        </constraints>
+                                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="16"/>
+                                                        <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                                        <state key="normal" title="Try again">
+                                                            <color key="titleColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                        </state>
+                                                        <userDefinedRuntimeAttributes>
+                                                            <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                                <integer key="value" value="14"/>
+                                                            </userDefinedRuntimeAttribute>
+                                                        </userDefinedRuntimeAttributes>
+                                                        <connections>
+                                                            <action selector="retryTapped:" destination="Dsc-Vc-Ctl" eventType="touchUpInside" id="Dsc-Rt-Act"/>
+                                                        </connections>
+                                                    </button>
+                                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Dsc-Er-Svd" userLabel="Show Saved Button">
+                                                        <rect key="frame" x="0.0" y="60" width="337" height="48"/>
+                                                        <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="height" constant="48" id="Dsc-Sv-Hgt"/>
+                                                        </constraints>
+                                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="15"/>
+                                                        <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                                        <state key="normal" title="Show saved offers">
+                                                            <color key="titleColor" red="0.11372549019607843" green="0.10588235294117647" blue="0.094117647058823528" alpha="1" colorSpace="calibratedRGB"/>
+                                                        </state>
+                                                        <userDefinedRuntimeAttributes>
+                                                            <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                                <integer key="value" value="14"/>
+                                                            </userDefinedRuntimeAttribute>
+                                                            <userDefinedRuntimeAttribute type="number" keyPath="layer.borderWidth">
+                                                                <real key="value" value="1"/>
+                                                            </userDefinedRuntimeAttribute>
+                                                        </userDefinedRuntimeAttributes>
+                                                        <connections>
+                                                            <action selector="showSavedTapped:" destination="Dsc-Vc-Ctl" eventType="touchUpInside" id="Dsc-Sv-Act"/>
+                                                        </connections>
+                                                    </button>
+                                                </subviews>
+                                            </stackView>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Error: request timed out" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Dsc-Er-Dtl" userLabel="Error Detail Label">
+                                                <rect key="frame" x="98" y="332.66666666666669" width="141" height="17.333333333333314"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="12"/>
+                                                <color key="textColor" red="0.43137254901960786" green="0.40784313725490196" blue="0.37254901960784315" alpha="1" colorSpace="calibratedRGB"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                        </subviews>
+                                        <constraints>
+                                            <constraint firstItem="Dsc-Er-Bts" firstAttribute="width" secondItem="Dsc-Er-Stk" secondAttribute="width" id="Dsc-Rb-Wdt"/>
+                                        </constraints>
+                                    </stackView>
+                                </subviews>
+                                <color key="backgroundColor" red="0.96470588235294119" green="0.94901960784313721" blue="0.91764705882352937" alpha="1" colorSpace="calibratedRGB"/>
+                                <constraints>
+                                    <constraint firstItem="Dsc-Er-Stk" firstAttribute="centerY" secondItem="Dsc-Er-Vw" secondAttribute="centerY" constant="-20" id="Dsc-Rs-Cty"/>
+                                    <constraint firstItem="Dsc-Er-Stk" firstAttribute="leading" secondItem="Dsc-Er-Vw" secondAttribute="leading" constant="28" id="Dsc-Rs-Led"/>
+                                    <constraint firstAttribute="trailing" secondItem="Dsc-Er-Stk" secondAttribute="trailing" constant="28" id="Dsc-Rs-Trl"/>
+                                </constraints>
+                            </view>
+                        </subviews>
                         <viewLayoutGuide key="safeArea" id="Dsc-Sa-Gde"/>
-                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <color key="backgroundColor" red="0.96470588235294119" green="0.94901960784313721" blue="0.91764705882352937" alpha="1" colorSpace="calibratedRGB"/>
+                        <constraints>
+                            <constraint firstItem="Dsc-Hd-Row" firstAttribute="top" secondItem="Dsc-Sa-Gde" secondAttribute="top" constant="6" id="Dsc-Hr-Top"/>
+                            <constraint firstItem="Dsc-Hd-Row" firstAttribute="leading" secondItem="Dsc-Sa-Gde" secondAttribute="leading" constant="16" id="Dsc-Hr-Led"/>
+                            <constraint firstItem="Dsc-Sa-Gde" firstAttribute="trailing" secondItem="Dsc-Hd-Row" secondAttribute="trailing" constant="16" id="Dsc-Hr-Trl"/>
+                            <constraint firstItem="Dsc-Sr-Row" firstAttribute="top" secondItem="Dsc-Hd-Row" secondAttribute="bottom" constant="12" id="Dsc-Sr-Top"/>
+                            <constraint firstItem="Dsc-Sr-Row" firstAttribute="leading" secondItem="Dsc-Sa-Gde" secondAttribute="leading" constant="16" id="Dsc-Sr-Led"/>
+                            <constraint firstItem="Dsc-Sa-Gde" firstAttribute="trailing" secondItem="Dsc-Sr-Row" secondAttribute="trailing" constant="16" id="Dsc-Sr-Trl"/>
+                            <constraint firstItem="Dsc-Tb-Vw" firstAttribute="top" secondItem="Dsc-Sr-Row" secondAttribute="bottom" constant="8" id="Dsc-Tv-Top"/>
+                            <constraint firstItem="Dsc-Tb-Vw" firstAttribute="leading" secondItem="Dsc-Vw-Roo" secondAttribute="leading" id="Dsc-Tv-Led"/>
+                            <constraint firstItem="Dsc-Tb-Vw" firstAttribute="trailing" secondItem="Dsc-Vw-Roo" secondAttribute="trailing" id="Dsc-Tv-Trl"/>
+                            <constraint firstAttribute="bottom" secondItem="Dsc-Tb-Vw" secondAttribute="bottom" id="Dsc-Tv-Btm"/>
+                            <constraint firstItem="Dsc-Em-Vw" firstAttribute="top" secondItem="Dsc-Sr-Row" secondAttribute="bottom" constant="8" id="Dsc-Em-Top"/>
+                            <constraint firstItem="Dsc-Em-Vw" firstAttribute="leading" secondItem="Dsc-Vw-Roo" secondAttribute="leading" id="Dsc-Em-Led"/>
+                            <constraint firstItem="Dsc-Em-Vw" firstAttribute="trailing" secondItem="Dsc-Vw-Roo" secondAttribute="trailing" id="Dsc-Em-Trl"/>
+                            <constraint firstItem="Dsc-Em-Vw" firstAttribute="bottom" secondItem="Dsc-Sa-Gde" secondAttribute="bottom" id="Dsc-Em-Btm"/>
+                            <constraint firstItem="Dsc-Ld-Vw" firstAttribute="top" secondItem="Dsc-Hd-Row" secondAttribute="bottom" constant="8" id="Dsc-Ld-Top"/>
+                            <constraint firstItem="Dsc-Ld-Vw" firstAttribute="leading" secondItem="Dsc-Vw-Roo" secondAttribute="leading" id="Dsc-Ld-Led"/>
+                            <constraint firstItem="Dsc-Ld-Vw" firstAttribute="trailing" secondItem="Dsc-Vw-Roo" secondAttribute="trailing" id="Dsc-Ld-Trl"/>
+                            <constraint firstItem="Dsc-Ld-Vw" firstAttribute="bottom" secondItem="Dsc-Sa-Gde" secondAttribute="bottom" id="Dsc-Ld-Btm"/>
+                            <constraint firstItem="Dsc-Er-Vw" firstAttribute="top" secondItem="Dsc-Hd-Row" secondAttribute="bottom" constant="8" id="Dsc-Er-Top"/>
+                            <constraint firstItem="Dsc-Er-Vw" firstAttribute="leading" secondItem="Dsc-Vw-Roo" secondAttribute="leading" id="Dsc-Er-Led"/>
+                            <constraint firstItem="Dsc-Er-Vw" firstAttribute="trailing" secondItem="Dsc-Vw-Roo" secondAttribute="trailing" id="Dsc-Er-Trl"/>
+                            <constraint firstItem="Dsc-Er-Vw" firstAttribute="bottom" secondItem="Dsc-Sa-Gde" secondAttribute="bottom" id="Dsc-Er-Btm"/>
+                        </constraints>
                     </view>
                     <navigationItem key="navigationItem" title="Discover" id="Dsc-Ni-Itm"/>
+                    <connections>
+                        <outlet property="bannerSubtitleLabel" destination="Dsc-Bn-Sub" id="Dsc-Ot-Bsb"/>
+                        <outlet property="emptyPrimaryButton" destination="Dsc-Em-Prb" id="Dsc-Ot-Epb"/>
+                        <outlet property="emptySubtitleLabel" destination="Dsc-Em-Sub" id="Dsc-Ot-Esb"/>
+                        <outlet property="emptyView" destination="Dsc-Em-Vw" id="Dsc-Ot-Emv"/>
+                        <outlet property="errorDetailLabel" destination="Dsc-Er-Dtl" id="Dsc-Ot-Edt"/>
+                        <outlet property="errorView" destination="Dsc-Er-Vw" id="Dsc-Ot-Erv"/>
+                        <outlet property="filterBadgeLabel" destination="Dsc-Fl-Bdg" id="Dsc-Ot-Fbg"/>
+                        <outlet property="greetingLabel" destination="Dsc-Gr-Lbl" id="Dsc-Ot-Grl"/>
+                        <outlet property="loadingIndicator" destination="Dsc-Ld-Spn" id="Dsc-Ot-Lsp"/>
+                        <outlet property="loadingView" destination="Dsc-Ld-Vw" id="Dsc-Ot-Ldv"/>
+                        <outlet property="locationLabel" destination="Dsc-Lc-Lbl" id="Dsc-Ot-Lcl"/>
+                        <outlet property="notificationButton" destination="Dsc-Bl-Btn" id="Dsc-Ot-Nbt"/>
+                        <outlet property="notificationDot" destination="Dsc-Bl-Dot" id="Dsc-Ot-Ndt"/>
+                        <outlet property="savedOffersButton" destination="Dsc-Er-Svd" id="Dsc-Ot-Svd"/>
+                        <outlet property="searchContainerView" destination="Dsc-Sr-Box" id="Dsc-Ot-Sbx"/>
+                        <outlet property="searchField" destination="Dsc-Sr-Fld" id="Dsc-Ot-Sfl"/>
+                        <outlet property="sectionActionButton" destination="Dsc-Sc-Btn" id="Dsc-Ot-Sbt"/>
+                        <outlet property="sectionTitleLabel" destination="Dsc-Sc-Ttl" id="Dsc-Ot-Stl"/>
+                        <outlet property="tableView" destination="Dsc-Tb-Vw" id="Dsc-Ot-Tbv"/>
+                        <outlet property="widenRadiusButton" destination="Dsc-Em-Wdb" id="Dsc-Ot-Wdb"/>
+                        <outletCollection property="categoryButtons" destination="Dsc-Ch-All" collectionClass="NSMutableArray" id="Dsc-Oc-Ca0"/>
+                        <outletCollection property="categoryButtons" destination="Dsc-Ch-Bak" collectionClass="NSMutableArray" id="Dsc-Oc-Ca1"/>
+                        <outletCollection property="categoryButtons" destination="Dsc-Ch-Mls" collectionClass="NSMutableArray" id="Dsc-Oc-Ca2"/>
+                        <outletCollection property="categoryButtons" destination="Dsc-Ch-Grc" collectionClass="NSMutableArray" id="Dsc-Oc-Ca3"/>
+                        <outletCollection property="skeletonViews" destination="Dsc-Sk-01" collectionClass="NSMutableArray" id="Dsc-Oc-Sk1"/>
+                        <outletCollection property="skeletonViews" destination="Dsc-Sk-02" collectionClass="NSMutableArray" id="Dsc-Oc-Sk2"/>
+                        <outletCollection property="skeletonViews" destination="Dsc-Sk-03" collectionClass="NSMutableArray" id="Dsc-Oc-Sk3"/>
+                        <outletCollection property="skeletonViews" destination="Dsc-Sk-04" collectionClass="NSMutableArray" id="Dsc-Oc-Sk4"/>
+                        <outletCollection property="skeletonViews" destination="Dsc-Sk-05" collectionClass="NSMutableArray" id="Dsc-Oc-Sk5"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Dscv-Fr-Rsp" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
+            <point key="canvasLocation" x="-110" y="0"/>
+        </scene>
+        <!--Filter & Sort-->
+        <scene sceneID="Flt-Vc-Scn">
+            <objects>
+                <viewController storyboardIdentifier="FilterSortViewController" id="Flt-Vc-Ctl" userLabel="Filter &amp; Sort" customClass="FilterSortViewController" customModule="Qalmasyn" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="Flt-Vw-Roo">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Flt-Hd-Bar" userLabel="Header Bar">
+                                <rect key="frame" x="16" y="69" width="361" height="44"/>
+                                <subviews>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Flt-Cl-Btn" userLabel="Close Button">
+                                        <rect key="frame" x="0.0" y="4" width="36" height="36"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="36" id="Flt-Cb-Wdt"/>
+                                            <constraint firstAttribute="height" constant="36" id="Flt-Cb-Hgt"/>
+                                        </constraints>
+                                        <color key="tintColor" red="0.11372549019607843" green="0.10588235294117647" blue="0.094117647058823528" alpha="1" colorSpace="calibratedRGB"/>
+                                        <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                        <state key="normal" image="xmark" catalog="system"/>
+                                        <connections>
+                                            <action selector="closeTapped:" destination="Flt-Vc-Ctl" eventType="touchUpInside" id="Flt-Cl-Act"/>
+                                        </connections>
+                                    </button>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Filter &amp; sort" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Flt-Hd-Ttl">
+                                        <rect key="frame" x="133.66666666666666" y="12" width="93.666666666666657" height="20.333333333333329"/>
+                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
+                                        <color key="textColor" red="0.11372549019607843" green="0.10588235294117647" blue="0.094117647058823528" alpha="1" colorSpace="calibratedRGB"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Flt-Rs-Btn" userLabel="Reset Button">
+                                        <rect key="frame" x="315" y="7" width="42" height="30"/>
+                                        <fontDescription key="fontDescription" type="system" weight="medium" pointSize="15"/>
+                                        <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                        <state key="normal" title="Reset">
+                                            <color key="titleColor" red="0.43137254901960786" green="0.40784313725490196" blue="0.37254901960784315" alpha="1" colorSpace="calibratedRGB"/>
+                                        </state>
+                                        <connections>
+                                            <action selector="resetTapped:" destination="Flt-Vc-Ctl" eventType="touchUpInside" id="Flt-Rs-Act"/>
+                                        </connections>
+                                    </button>
+                                </subviews>
+                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="44" id="Flt-Hb-Hgt"/>
+                                    <constraint firstItem="Flt-Cl-Btn" firstAttribute="leading" secondItem="Flt-Hd-Bar" secondAttribute="leading" id="Flt-Cb-Led"/>
+                                    <constraint firstItem="Flt-Cl-Btn" firstAttribute="centerY" secondItem="Flt-Hd-Bar" secondAttribute="centerY" id="Flt-Cb-Cty"/>
+                                    <constraint firstItem="Flt-Hd-Ttl" firstAttribute="centerX" secondItem="Flt-Hd-Bar" secondAttribute="centerX" id="Flt-Ht-Ctx"/>
+                                    <constraint firstItem="Flt-Hd-Ttl" firstAttribute="centerY" secondItem="Flt-Hd-Bar" secondAttribute="centerY" id="Flt-Ht-Cty"/>
+                                    <constraint firstAttribute="trailing" secondItem="Flt-Rs-Btn" secondAttribute="trailing" constant="4" id="Flt-Rb-Trl"/>
+                                    <constraint firstItem="Flt-Rs-Btn" firstAttribute="centerY" secondItem="Flt-Hd-Bar" secondAttribute="centerY" id="Flt-Rb-Cty"/>
+                                </constraints>
+                            </view>
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" showsVerticalScrollIndicator="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Flt-Sc-Vw">
+                                <rect key="frame" x="0.0" y="121" width="393" height="621"/>
+                                <subviews>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="22" translatesAutoresizingMaskIntoConstraints="NO" id="Flt-Cn-Stk" userLabel="Content Stack">
+                                        <rect key="frame" x="20" y="12" width="353" height="490"/>
+                                        <subviews>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="Flt-Sr-Sec" userLabel="Sort Section">
+                                                <rect key="frame" x="0.0" y="0.0" width="353" height="68"/>
+                                                <subviews>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Sort by" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Flt-Sr-Lbl">
+                                                        <rect key="frame" x="0.0" y="0.0" width="353" height="18"/>
+                                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="15"/>
+                                                        <color key="textColor" red="0.11372549019607843" green="0.10588235294117647" blue="0.094117647058823528" alpha="1" colorSpace="calibratedRGB"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="Flt-Sr-Seg" userLabel="Sort Segmented Control">
+                                                        <rect key="frame" x="0.0" y="28" width="353" height="41"/>
+                                                        <color key="backgroundColor" red="0.92941176470588238" green="0.90980392156862744" blue="0.87058823529411766" alpha="1" colorSpace="calibratedRGB"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="height" constant="40" id="Flt-Sg-Hgt"/>
+                                                        </constraints>
+                                                        <segments>
+                                                            <segment title="Next drop"/>
+                                                            <segment title="Price"/>
+                                                            <segment title="Distance"/>
+                                                        </segments>
+                                                        <color key="selectedSegmentTintColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                                                        <connections>
+                                                            <action selector="sortChanged:" destination="Flt-Vc-Ctl" eventType="valueChanged" id="Flt-Sr-Act"/>
+                                                        </connections>
+                                                    </segmentedControl>
+                                                </subviews>
+                                            </stackView>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="Flt-Ct-Sec" userLabel="Category Section">
+                                                <rect key="frame" x="0.0" y="90" width="353" height="66"/>
+                                                <subviews>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Category" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Flt-Ct-Lbl">
+                                                        <rect key="frame" x="0.0" y="0.0" width="353" height="18"/>
+                                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="15"/>
+                                                        <color key="textColor" red="0.11372549019607843" green="0.10588235294117647" blue="0.094117647058823528" alpha="1" colorSpace="calibratedRGB"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="Flt-Ct-Row">
+                                                        <rect key="frame" x="0.0" y="28" width="353" height="38"/>
+                                                        <subviews>
+                                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Flt-Ct-Bak" userLabel="Bakery Filter Button">
+                                                                <rect key="frame" x="0.0" y="0.0" width="112.33333333333333" height="38"/>
+                                                                <state key="normal" title="Button"/>
+                                                                <buttonConfiguration key="configuration" style="filled" image="birthday.cake.fill" catalog="system" title="Bakery" imagePadding="5" cornerStyle="capsule">
+                                                                    <preferredSymbolConfiguration key="preferredSymbolConfigurationForImage" configurationType="pointSize" pointSize="11" weight="semibold"/>
+                                                                    <fontDescription key="titleFontDescription" type="system" weight="semibold" pointSize="13"/>
+                                                                    <color key="baseForegroundColor" red="0.11372549019607843" green="0.10588235294117647" blue="0.094117647058823528" alpha="1" colorSpace="calibratedRGB"/>
+                                                                    <color key="baseBackgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                                                                </buttonConfiguration>
+                                                                <userDefinedRuntimeAttributes>
+                                                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.borderWidth">
+                                                                        <real key="value" value="1"/>
+                                                                    </userDefinedRuntimeAttribute>
+                                                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                                        <integer key="value" value="19"/>
+                                                                    </userDefinedRuntimeAttribute>
+                                                                </userDefinedRuntimeAttributes>
+                                                                <connections>
+                                                                    <action selector="categoryTapped:" destination="Flt-Vc-Ctl" eventType="touchUpInside" id="Flt-Cb-Act"/>
+                                                                </connections>
+                                                            </button>
+                                                            <button opaque="NO" tag="1" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Flt-Ct-Mls" userLabel="Meals Filter Button">
+                                                                <rect key="frame" x="120.33333333333334" y="0.0" width="112.33333333333334" height="38"/>
+                                                                <state key="normal" title="Button"/>
+                                                                <buttonConfiguration key="configuration" style="filled" image="fork.knife" catalog="system" title="Meals" imagePadding="5" cornerStyle="capsule">
+                                                                    <preferredSymbolConfiguration key="preferredSymbolConfigurationForImage" configurationType="pointSize" pointSize="11" weight="semibold"/>
+                                                                    <fontDescription key="titleFontDescription" type="system" weight="semibold" pointSize="13"/>
+                                                                    <color key="baseForegroundColor" red="0.11372549019607843" green="0.10588235294117647" blue="0.094117647058823528" alpha="1" colorSpace="calibratedRGB"/>
+                                                                    <color key="baseBackgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                                                                </buttonConfiguration>
+                                                                <userDefinedRuntimeAttributes>
+                                                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.borderWidth">
+                                                                        <real key="value" value="1"/>
+                                                                    </userDefinedRuntimeAttribute>
+                                                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                                        <integer key="value" value="19"/>
+                                                                    </userDefinedRuntimeAttribute>
+                                                                </userDefinedRuntimeAttributes>
+                                                                <connections>
+                                                                    <action selector="categoryTapped:" destination="Flt-Vc-Ctl" eventType="touchUpInside" id="Flt-Cm-Act"/>
+                                                                </connections>
+                                                            </button>
+                                                            <button opaque="NO" tag="2" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Flt-Ct-Grc" userLabel="Grocery Filter Button">
+                                                                <rect key="frame" x="240.66666666666671" y="0.0" width="112.33333333333334" height="38"/>
+                                                                <state key="normal" title="Button"/>
+                                                                <buttonConfiguration key="configuration" style="filled" image="basket.fill" catalog="system" title="Grocery" imagePadding="5" cornerStyle="capsule">
+                                                                    <preferredSymbolConfiguration key="preferredSymbolConfigurationForImage" configurationType="pointSize" pointSize="11" weight="semibold"/>
+                                                                    <fontDescription key="titleFontDescription" type="system" weight="semibold" pointSize="13"/>
+                                                                    <color key="baseForegroundColor" red="0.11372549019607843" green="0.10588235294117647" blue="0.094117647058823528" alpha="1" colorSpace="calibratedRGB"/>
+                                                                    <color key="baseBackgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                                                                </buttonConfiguration>
+                                                                <userDefinedRuntimeAttributes>
+                                                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.borderWidth">
+                                                                        <real key="value" value="1"/>
+                                                                    </userDefinedRuntimeAttribute>
+                                                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                                        <integer key="value" value="19"/>
+                                                                    </userDefinedRuntimeAttribute>
+                                                                </userDefinedRuntimeAttributes>
+                                                                <connections>
+                                                                    <action selector="categoryTapped:" destination="Flt-Vc-Ctl" eventType="touchUpInside" id="Flt-Cg-Act"/>
+                                                                </connections>
+                                                            </button>
+                                                        </subviews>
+                                                        <constraints>
+                                                            <constraint firstAttribute="height" constant="38" id="Flt-Cr-Hgt"/>
+                                                        </constraints>
+                                                    </stackView>
+                                                </subviews>
+                                            </stackView>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="Flt-Ds-Sec" userLabel="Distance Section">
+                                                <rect key="frame" x="0.0" y="178" width="353" height="60"/>
+                                                <subviews>
+                                                    <stackView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Flt-Ds-Row">
+                                                        <rect key="frame" x="0.0" y="0.0" width="353" height="18"/>
+                                                        <subviews>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="249" verticalHuggingPriority="251" text="Max distance" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Flt-Ds-Ttl">
+                                                                <rect key="frame" x="0.0" y="0.0" width="303" height="18"/>
+                                                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="15"/>
+                                                                <color key="textColor" red="0.11372549019607843" green="0.10588235294117647" blue="0.094117647058823528" alpha="1" colorSpace="calibratedRGB"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="5.0 km" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Flt-Ds-Val" userLabel="Distance Value Label">
+                                                                <rect key="frame" x="303" y="0.0" width="50" height="18"/>
+                                                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="14"/>
+                                                                <color key="textColor" red="0.11372549019607843" green="0.10588235294117647" blue="0.094117647058823528" alpha="1" colorSpace="calibratedRGB"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                        </subviews>
+                                                    </stackView>
+                                                    <slider opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" value="5" minValue="0.5" maxValue="10" translatesAutoresizingMaskIntoConstraints="NO" id="Flt-Ds-Sld" userLabel="Distance Slider">
+                                                        <rect key="frame" x="-2" y="26" width="357" height="35"/>
+                                                        <color key="minimumTrackTintColor" red="0.12156862745098039" green="0.36862745098039218" blue="0.23137254901960785" alpha="1" colorSpace="calibratedRGB"/>
+                                                        <connections>
+                                                            <action selector="distanceChanged:" destination="Flt-Vc-Ctl" eventType="valueChanged" id="Flt-Ds-Act"/>
+                                                        </connections>
+                                                    </slider>
+                                                </subviews>
+                                            </stackView>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="Flt-Pr-Sec" userLabel="Price Section">
+                                                <rect key="frame" x="0.0" y="260" width="353" height="60"/>
+                                                <subviews>
+                                                    <stackView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Flt-Pr-Row">
+                                                        <rect key="frame" x="0.0" y="0.0" width="353" height="18"/>
+                                                        <subviews>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="249" verticalHuggingPriority="251" text="Max price" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Flt-Pr-Ttl">
+                                                                <rect key="frame" x="0.0" y="0.0" width="313" height="18"/>
+                                                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="15"/>
+                                                                <color key="textColor" red="0.11372549019607843" green="0.10588235294117647" blue="0.094117647058823528" alpha="1" colorSpace="calibratedRGB"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Any" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Flt-Pr-Val" userLabel="Price Value Label">
+                                                                <rect key="frame" x="313" y="0.0" width="40" height="18"/>
+                                                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="14"/>
+                                                                <color key="textColor" red="0.11372549019607843" green="0.10588235294117647" blue="0.094117647058823528" alpha="1" colorSpace="calibratedRGB"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                        </subviews>
+                                                    </stackView>
+                                                    <slider opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" value="5000" minValue="500" maxValue="5000" translatesAutoresizingMaskIntoConstraints="NO" id="Flt-Pr-Sld" userLabel="Price Slider">
+                                                        <rect key="frame" x="-2" y="26" width="357" height="35"/>
+                                                        <color key="minimumTrackTintColor" red="0.12156862745098039" green="0.36862745098039218" blue="0.23137254901960785" alpha="1" colorSpace="calibratedRGB"/>
+                                                        <connections>
+                                                            <action selector="priceChanged:" destination="Flt-Vc-Ctl" eventType="valueChanged" id="Flt-Pr-Act"/>
+                                                        </connections>
+                                                    </slider>
+                                                </subviews>
+                                            </stackView>
+                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Flt-Sw-Crd" userLabel="Switches Card">
+                                                <rect key="frame" x="0.0" y="342" width="353" height="166"/>
+                                                <subviews>
+                                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="Flt-Sw-Stk">
+                                                        <rect key="frame" x="16" y="4" width="321" height="158"/>
+                                                        <subviews>
+                                                            <stackView opaque="NO" contentMode="scaleToFill" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="Flt-Sw-R1">
+                                                                <rect key="frame" x="0.0" y="0.0" width="321" height="52"/>
+                                                                <subviews>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="249" verticalHuggingPriority="251" text="Pickup available now" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Flt-Sw-L1">
+                                                                        <rect key="frame" x="0.0" y="17" width="272" height="18"/>
+                                                                        <fontDescription key="fontDescription" type="system" weight="medium" pointSize="15"/>
+                                                                        <color key="textColor" red="0.11372549019607843" green="0.10588235294117647" blue="0.094117647058823528" alpha="1" colorSpace="calibratedRGB"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                    <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="Flt-Sw-T1" userLabel="Pickup Now Switch">
+                                                                        <rect key="frame" x="272" y="10.666666666666686" width="51" height="31"/>
+                                                                        <color key="onTintColor" red="0.12156862745098039" green="0.36862745098039218" blue="0.23137254901960785" alpha="1" colorSpace="calibratedRGB"/>
+                                                                        <connections>
+                                                                            <action selector="switchesChanged:" destination="Flt-Vc-Ctl" eventType="valueChanged" id="Flt-S1-Act"/>
+                                                                        </connections>
+                                                                    </switch>
+                                                                </subviews>
+                                                                <constraints>
+                                                                    <constraint firstAttribute="height" constant="52" id="Flt-R1-Hgt"/>
+                                                                </constraints>
+                                                            </stackView>
+                                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Flt-Dv-01">
+                                                                <rect key="frame" x="0.0" y="52" width="321" height="1"/>
+                                                                <color key="backgroundColor" red="0.89803921568627454" green="0.87450980392156863" blue="0.82745098039215681" alpha="1" colorSpace="calibratedRGB"/>
+                                                                <constraints>
+                                                                    <constraint firstAttribute="height" constant="1" id="Flt-D1-Hgt"/>
+                                                                </constraints>
+                                                            </view>
+                                                            <stackView opaque="NO" contentMode="scaleToFill" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="Flt-Sw-R2">
+                                                                <rect key="frame" x="0.0" y="53" width="321" height="52"/>
+                                                                <subviews>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="249" verticalHuggingPriority="251" text="Still dropping in price" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Flt-Sw-L2">
+                                                                        <rect key="frame" x="0.0" y="17" width="272" height="18"/>
+                                                                        <fontDescription key="fontDescription" type="system" weight="medium" pointSize="15"/>
+                                                                        <color key="textColor" red="0.11372549019607843" green="0.10588235294117647" blue="0.094117647058823528" alpha="1" colorSpace="calibratedRGB"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                    <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="Flt-Sw-T2" userLabel="Dropping Only Switch">
+                                                                        <rect key="frame" x="272" y="10.666666666666686" width="51" height="31"/>
+                                                                        <color key="onTintColor" red="0.12156862745098039" green="0.36862745098039218" blue="0.23137254901960785" alpha="1" colorSpace="calibratedRGB"/>
+                                                                        <connections>
+                                                                            <action selector="switchesChanged:" destination="Flt-Vc-Ctl" eventType="valueChanged" id="Flt-S2-Act"/>
+                                                                        </connections>
+                                                                    </switch>
+                                                                </subviews>
+                                                                <constraints>
+                                                                    <constraint firstAttribute="height" constant="52" id="Flt-R2-Hgt"/>
+                                                                </constraints>
+                                                            </stackView>
+                                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Flt-Dv-02">
+                                                                <rect key="frame" x="0.0" y="105" width="321" height="1"/>
+                                                                <color key="backgroundColor" red="0.89803921568627454" green="0.87450980392156863" blue="0.82745098039215681" alpha="1" colorSpace="calibratedRGB"/>
+                                                                <constraints>
+                                                                    <constraint firstAttribute="height" constant="1" id="Flt-D2-Hgt"/>
+                                                                </constraints>
+                                                            </view>
+                                                            <stackView opaque="NO" contentMode="scaleToFill" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="Flt-Sw-R3">
+                                                                <rect key="frame" x="0.0" y="106" width="321" height="52"/>
+                                                                <subviews>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="249" verticalHuggingPriority="251" text="Favorites only" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Flt-Sw-L3">
+                                                                        <rect key="frame" x="0.0" y="17" width="272" height="18"/>
+                                                                        <fontDescription key="fontDescription" type="system" weight="medium" pointSize="15"/>
+                                                                        <color key="textColor" red="0.11372549019607843" green="0.10588235294117647" blue="0.094117647058823528" alpha="1" colorSpace="calibratedRGB"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                    <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="Flt-Sw-T3" userLabel="Favorites Only Switch">
+                                                                        <rect key="frame" x="272" y="10.666666666666686" width="51" height="31"/>
+                                                                        <color key="onTintColor" red="0.12156862745098039" green="0.36862745098039218" blue="0.23137254901960785" alpha="1" colorSpace="calibratedRGB"/>
+                                                                        <connections>
+                                                                            <action selector="switchesChanged:" destination="Flt-Vc-Ctl" eventType="valueChanged" id="Flt-S3-Act"/>
+                                                                        </connections>
+                                                                    </switch>
+                                                                </subviews>
+                                                                <constraints>
+                                                                    <constraint firstAttribute="height" constant="52" id="Flt-R3-Hgt"/>
+                                                                </constraints>
+                                                            </stackView>
+                                                        </subviews>
+                                                    </stackView>
+                                                </subviews>
+                                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                                                <constraints>
+                                                    <constraint firstItem="Flt-Sw-Stk" firstAttribute="top" secondItem="Flt-Sw-Crd" secondAttribute="top" constant="4" id="Flt-Ss-Top"/>
+                                                    <constraint firstItem="Flt-Sw-Stk" firstAttribute="leading" secondItem="Flt-Sw-Crd" secondAttribute="leading" constant="16" id="Flt-Ss-Led"/>
+                                                    <constraint firstAttribute="trailing" secondItem="Flt-Sw-Stk" secondAttribute="trailing" constant="16" id="Flt-Ss-Trl"/>
+                                                    <constraint firstAttribute="bottom" secondItem="Flt-Sw-Stk" secondAttribute="bottom" constant="4" id="Flt-Ss-Btm"/>
+                                                </constraints>
+                                                <userDefinedRuntimeAttributes>
+                                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                        <integer key="value" value="20"/>
+                                                    </userDefinedRuntimeAttribute>
+                                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.borderWidth">
+                                                        <real key="value" value="1"/>
+                                                    </userDefinedRuntimeAttribute>
+                                                </userDefinedRuntimeAttributes>
+                                            </view>
+                                        </subviews>
+                                    </stackView>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstItem="Flt-Cn-Stk" firstAttribute="top" secondItem="Flt-Sc-Cnt" secondAttribute="top" constant="12" id="Flt-Cs-Top"/>
+                                    <constraint firstItem="Flt-Cn-Stk" firstAttribute="leading" secondItem="Flt-Sc-Cnt" secondAttribute="leading" constant="20" id="Flt-Cs-Led"/>
+                                    <constraint firstItem="Flt-Cn-Stk" firstAttribute="trailing" secondItem="Flt-Sc-Cnt" secondAttribute="trailing" constant="-20" id="Flt-Cs-Trl"/>
+                                    <constraint firstItem="Flt-Cn-Stk" firstAttribute="bottom" secondItem="Flt-Sc-Cnt" secondAttribute="bottom" constant="-24" id="Flt-Cs-Btm"/>
+                                    <constraint firstItem="Flt-Cn-Stk" firstAttribute="width" secondItem="Flt-Sc-Frm" secondAttribute="width" constant="-40" id="Flt-Cs-Wdt"/>
+                                </constraints>
+                                <viewLayoutGuide key="contentLayoutGuide" id="Flt-Sc-Cnt"/>
+                                <viewLayoutGuide key="frameLayoutGuide" id="Flt-Sc-Frm"/>
+                            </scrollView>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Flt-Ft-Vw" userLabel="Footer View">
+                                <rect key="frame" x="0.0" y="742" width="393" height="110"/>
+                                <subviews>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Flt-Ft-Ln">
+                                        <rect key="frame" x="0.0" y="0.0" width="393" height="1"/>
+                                        <color key="backgroundColor" red="0.89803921568627454" green="0.87450980392156863" blue="0.82745098039215681" alpha="1" colorSpace="calibratedRGB"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="1" id="Flt-Fl-Hgt"/>
+                                        </constraints>
+                                    </view>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Flt-Ap-Btn" userLabel="Apply Button">
+                                        <rect key="frame" x="20" y="12" width="353" height="52"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="52" id="Flt-Ab-Hgt"/>
+                                        </constraints>
+                                        <state key="normal" title="Button"/>
+                                        <buttonConfiguration key="configuration" style="filled" title="Show results" cornerStyle="large">
+                                            <fontDescription key="titleFontDescription" type="system" weight="semibold" pointSize="16"/>
+                                            <color key="baseBackgroundColor" red="0.12156862745098039" green="0.36862745098039218" blue="0.23137254901960785" alpha="1" colorSpace="calibratedRGB"/>
+                                        </buttonConfiguration>
+                                        <connections>
+                                            <action selector="applyTapped:" destination="Flt-Vc-Ctl" eventType="touchUpInside" id="Flt-Ap-Act"/>
+                                        </connections>
+                                    </button>
+                                </subviews>
+                                <color key="backgroundColor" red="0.96470588235294119" green="0.94901960784313721" blue="0.91764705882352937" alpha="1" colorSpace="calibratedRGB"/>
+                                <constraints>
+                                    <constraint firstItem="Flt-Ft-Ln" firstAttribute="top" secondItem="Flt-Ft-Vw" secondAttribute="top" id="Flt-Fl-Top"/>
+                                    <constraint firstItem="Flt-Ft-Ln" firstAttribute="leading" secondItem="Flt-Ft-Vw" secondAttribute="leading" id="Flt-Fl-Led"/>
+                                    <constraint firstAttribute="trailing" secondItem="Flt-Ft-Ln" secondAttribute="trailing" id="Flt-Fl-Trl"/>
+                                    <constraint firstItem="Flt-Ap-Btn" firstAttribute="top" secondItem="Flt-Ft-Vw" secondAttribute="top" constant="12" id="Flt-Ab-Top"/>
+                                    <constraint firstItem="Flt-Ap-Btn" firstAttribute="leading" secondItem="Flt-Ft-Vw" secondAttribute="leading" constant="20" id="Flt-Ab-Led"/>
+                                    <constraint firstAttribute="trailing" secondItem="Flt-Ap-Btn" secondAttribute="trailing" constant="20" id="Flt-Ab-Trl"/>
+                                </constraints>
+                            </view>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="Flt-Sa-Gde"/>
+                        <color key="backgroundColor" red="0.96470588235294119" green="0.94901960784313721" blue="0.91764705882352937" alpha="1" colorSpace="calibratedRGB"/>
+                        <constraints>
+                            <constraint firstItem="Flt-Hd-Bar" firstAttribute="top" secondItem="Flt-Sa-Gde" secondAttribute="top" constant="10" id="Flt-Hb-Top"/>
+                            <constraint firstItem="Flt-Hd-Bar" firstAttribute="leading" secondItem="Flt-Sa-Gde" secondAttribute="leading" constant="16" id="Flt-Hb-Led"/>
+                            <constraint firstItem="Flt-Sa-Gde" firstAttribute="trailing" secondItem="Flt-Hd-Bar" secondAttribute="trailing" constant="16" id="Flt-Hb-Trl"/>
+                            <constraint firstItem="Flt-Sc-Vw" firstAttribute="top" secondItem="Flt-Hd-Bar" secondAttribute="bottom" constant="8" id="Flt-Sv-Top"/>
+                            <constraint firstItem="Flt-Sc-Vw" firstAttribute="leading" secondItem="Flt-Vw-Roo" secondAttribute="leading" id="Flt-Sv-Led"/>
+                            <constraint firstItem="Flt-Sc-Vw" firstAttribute="trailing" secondItem="Flt-Vw-Roo" secondAttribute="trailing" id="Flt-Sv-Trl"/>
+                            <constraint firstItem="Flt-Sc-Vw" firstAttribute="bottom" secondItem="Flt-Ft-Vw" secondAttribute="top" id="Flt-Sv-Btm"/>
+                            <constraint firstItem="Flt-Ft-Vw" firstAttribute="leading" secondItem="Flt-Vw-Roo" secondAttribute="leading" id="Flt-Fv-Led"/>
+                            <constraint firstItem="Flt-Ft-Vw" firstAttribute="trailing" secondItem="Flt-Vw-Roo" secondAttribute="trailing" id="Flt-Fv-Trl"/>
+                            <constraint firstAttribute="bottom" secondItem="Flt-Ft-Vw" secondAttribute="bottom" id="Flt-Fv-Btm"/>
+                            <constraint firstItem="Flt-Sa-Gde" firstAttribute="bottom" secondItem="Flt-Ap-Btn" secondAttribute="bottom" constant="12" id="Flt-Ab-Btm"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="applyButton" destination="Flt-Ap-Btn" id="Flt-Ot-Apb"/>
+                        <outlet property="distanceSlider" destination="Flt-Ds-Sld" id="Flt-Ot-Dsl"/>
+                        <outlet property="distanceValueLabel" destination="Flt-Ds-Val" id="Flt-Ot-Dvl"/>
+                        <outlet property="droppingOnlySwitch" destination="Flt-Sw-T2" id="Flt-Ot-S2"/>
+                        <outlet property="favoritesOnlySwitch" destination="Flt-Sw-T3" id="Flt-Ot-S3"/>
+                        <outlet property="pickupNowSwitch" destination="Flt-Sw-T1" id="Flt-Ot-S1"/>
+                        <outlet property="priceSlider" destination="Flt-Pr-Sld" id="Flt-Ot-Psl"/>
+                        <outlet property="priceValueLabel" destination="Flt-Pr-Val" id="Flt-Ot-Pvl"/>
+                        <outlet property="sortSegmentedControl" destination="Flt-Sr-Seg" id="Flt-Ot-Srt"/>
+                        <outlet property="switchesCardView" destination="Flt-Sw-Crd" id="Flt-Ot-Swc"/>
+                        <outletCollection property="categoryButtons" destination="Flt-Ct-Bak" collectionClass="NSMutableArray" id="Flt-Oc-Cb0"/>
+                        <outletCollection property="categoryButtons" destination="Flt-Ct-Mls" collectionClass="NSMutableArray" id="Flt-Oc-Cb1"/>
+                        <outletCollection property="categoryButtons" destination="Flt-Ct-Grc" collectionClass="NSMutableArray" id="Flt-Oc-Cb2"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Flt-Fr-Rsp" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="720" y="-260"/>
+        </scene>
+        <!--Item Detail-->
+        <scene sceneID="Dtl-Vc-Scn">
+            <objects>
+                <viewController storyboardIdentifier="ItemDetailViewController" id="Dtl-Vc-Ctl" userLabel="Item Detail" customClass="ItemDetailViewController" customModule="Qalmasyn" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="Dtl-Vw-Roo">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <viewLayoutGuide key="safeArea" id="Dtl-Sa-Gde"/>
+                        <color key="backgroundColor" red="0.96470588235294119" green="0.94901960784313721" blue="0.91764705882352937" alpha="1" colorSpace="calibratedRGB"/>
+                    </view>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Dtl-Fr-Rsp" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="720" y="420"/>
         </scene>
     </scenes>
     <resources>
+        <image name="bag" catalog="system" width="128" height="128"/>
+        <image name="basket.fill" catalog="system" width="128" height="128"/>
+        <image name="bell" catalog="system" width="128" height="128"/>
+        <image name="birthday.cake.fill" catalog="system" width="128" height="128"/>
+        <image name="flame.fill" catalog="system" width="128" height="128"/>
+        <image name="fork.knife" catalog="system" width="128" height="128"/>
+        <image name="heart" catalog="system" width="128" height="128"/>
         <image name="house" catalog="system" width="128" height="128"/>
-        <systemColor name="systemBackgroundColor">
-            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-        </systemColor>
+        <image name="leaf.fill" catalog="system" width="128" height="128"/>
+        <image name="magnifyingglass" catalog="system" width="128" height="128"/>
+        <image name="mappin.and.ellipse" catalog="system" width="128" height="128"/>
+        <image name="slider.horizontal.3" catalog="system" width="128" height="128"/>
+        <image name="storefront" catalog="system" width="128" height="128"/>
+        <image name="wifi.slash" catalog="system" width="128" height="128"/>
+        <image name="xmark" catalog="system" width="128" height="128"/>
     </resources>
 </document>
