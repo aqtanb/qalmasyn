@@ -150,6 +150,9 @@
                                                     <color key="baseForegroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                     <color key="baseBackgroundColor" red="0.12156862745098039" green="0.36862745098039218" blue="0.23137254901960785" alpha="1" colorSpace="calibratedRGB"/>
                                                 </buttonConfiguration>
+                                                <connections>
+                                                    <action selector="useTapped:" destination="2jU-kM-OSx" eventType="touchUpInside" id="1FB-cH-PYK"/>
+                                                </connections>
                                             </button>
                                         </subviews>
                                     </stackView>
@@ -227,7 +230,7 @@
         <!--Post surplus-->
         <scene sceneID="AKn-j6-l1v">
             <objects>
-                <viewController storyboardIdentifier="PostListingViewController" title="Post surplus" id="Bn7-qr-KhA" sceneMemberID="viewController">
+                <viewController storyboardIdentifier="PostListingViewController" title="Post surplus" id="Bn7-qr-KhA" customClass="PostListingViewController" customModule="Qalmasyn" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="UTA-Af-Myy">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -313,12 +316,14 @@
                                                                     </label>
                                                                     <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="650" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="SWl-Of-Ktu" userLabel="Price Field">
                                                                         <rect key="frame" x="0.0" y="21.666666666666686" width="154.66666666666666" height="44"/>
-                                                                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                                         <constraints>
                                                                             <constraint firstAttribute="height" constant="44" id="mWe-Tm-NDW"/>
                                                                         </constraints>
                                                                         <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                                                         <textInputTraits key="textInputTraits" keyboardType="numberPad"/>
+                                                                        <connections>
+                                                                            <action selector="fieldChanged:" destination="Bn7-qr-KhA" eventType="editingChanged" id="u1Z-lu-PCw"/>
+                                                                        </connections>
                                                                     </textField>
                                                                 </subviews>
                                                             </stackView>
@@ -336,6 +341,9 @@
                                                                         <color key="textColor" red="0.43137254901960786" green="0.40784313725490196" blue="0.37254901960784315" alpha="1" colorSpace="calibratedRGB"/>
                                                                         <fontDescription key="fontDescription" type="system" pointSize="13"/>
                                                                         <textInputTraits key="textInputTraits"/>
+                                                                        <connections>
+                                                                            <action selector="fieldChanged:" destination="Bn7-qr-KhA" eventType="editingChanged" id="YVK-6p-W0d"/>
+                                                                        </connections>
                                                                     </textField>
                                                                 </subviews>
                                                             </stackView>
@@ -357,6 +365,9 @@
                                                                     <segment title="Meals"/>
                                                                     <segment title="Grocery"/>
                                                                 </segments>
+                                                                <connections>
+                                                                    <action selector="optionChanged:" destination="Bn7-qr-KhA" eventType="valueChanged" id="b6O-jZ-01e"/>
+                                                                </connections>
                                                             </segmentedControl>
                                                         </subviews>
                                                     </stackView>
@@ -390,6 +401,9 @@
                                                             </label>
                                                             <datePicker contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="right" contentVerticalAlignment="center" datePickerMode="time" minuteInterval="1" style="compact" translatesAutoresizingMaskIntoConstraints="NO" id="QbT-9B-m1t" userLabel="Pickup Picker">
                                                                 <rect key="frame" x="133" y="0.0" width="188" height="216"/>
+                                                                <connections>
+                                                                    <action selector="optionChanged:" destination="Bn7-qr-KhA" eventType="valueChanged" id="DUZ-ax-DMR"/>
+                                                                </connections>
                                                             </datePicker>
                                                         </subviews>
                                                     </stackView>
@@ -465,6 +479,9 @@
                                     <color key="baseForegroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                     <color key="baseBackgroundColor" red="0.12156862745098039" green="0.36862745098039218" blue="0.23137254901960785" alpha="1" colorSpace="calibratedRGB"/>
                                 </buttonConfiguration>
+                                <connections>
+                                    <action selector="publishTapped:" destination="Bn7-qr-KhA" eventType="touchUpInside" id="Bpx-k6-Ga9"/>
+                                </connections>
                             </button>
                             <activityIndicatorView hidden="YES" opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" hidesWhenStopped="YES" style="medium" translatesAutoresizingMaskIntoConstraints="NO" id="dzr-5B-Pjk" userLabel="Publish Spinner">
                                 <rect key="frame" x="186.66666666666666" y="766" width="20" height="20"/>
@@ -485,6 +502,20 @@
                             <constraint firstItem="dzr-5B-Pjk" firstAttribute="centerX" secondItem="3Rv-Qr-26K" secondAttribute="centerX" id="wDW-5K-Aw7"/>
                         </constraints>
                     </view>
+                    <connections>
+                        <outlet property="categoryControl" destination="cnv-yV-0Ub" id="5yO-kn-Bcz"/>
+                        <outlet property="discountControl" destination="7Ww-gp-IgI" id="T0k-xc-Kta"/>
+                        <outlet property="pickupPicker" destination="QbT-9B-m1t" id="5Xz-1B-N0B"/>
+                        <outlet property="previewDetailLabel" destination="5Su-rn-qbx" id="UXC-Pg-Hws"/>
+                        <outlet property="previewPriceLabel" destination="mQV-5I-EwX" id="xSd-TW-JXT"/>
+                        <outlet property="priceField" destination="SWl-Of-Ktu" id="xLy-b4-lRz"/>
+                        <outlet property="productBrandLabel" destination="772-Zn-hXt" id="CdF-8E-cLz"/>
+                        <outlet property="productImageView" destination="SiF-eY-x8a" id="nZO-fQ-zwX"/>
+                        <outlet property="productNameLabel" destination="jsg-wJ-gtq" id="fwo-b5-rkv"/>
+                        <outlet property="publishButton" destination="3Rv-Qr-26K" id="83r-5o-j7d"/>
+                        <outlet property="publishSpinner" destination="dzr-5B-Pjk" id="4EN-CB-wsb"/>
+                        <outlet property="quantityField" destination="5ry-av-IYF" id="5PP-XE-2Y6"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="1fe-Wt-bBh" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>

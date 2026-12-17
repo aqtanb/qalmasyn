@@ -9,10 +9,10 @@ final class ScanViewController: UIViewController {
     private static let storyboardID = "ScanViewController"
 
     
-    static func make() -> UINavigationController {
+    static func make(onPublished: ((Listing) -> Void)? = nil) -> UINavigationController {
         let storyboard = UIStoryboard(name: storyboardName, bundle: nil)
         let scan = storyboard.instantiateViewController(identifier: storyboardID) { coder in
-            ScanViewController(coder: coder)
+            ScanViewController(coder: coder, onPublished: onPublished)
         }
         let navigation = UINavigationController(rootViewController: scan)
         navigation.modalPresentationStyle = .fullScreen
@@ -42,9 +42,27 @@ final class ScanViewController: UIViewController {
     // MARK: - Data
 
     private let scanner = BarcodeScanner()
+    private let onPublished: ((Listing) -> Void)?
     private var foundProduct: Product?
     private var lastBarcode: String?
     private var lookupTask: Task<Void, Never>?
+
+    // MARK: - Init
+
+    init?(coder: NSCoder, onPublished: ((Listing) -> Void)?) {
+        self.onPublished = onPublished
+        super.init(coder: coder)
+    }
+
+    @available(*, unavailable, message: "Use ScanViewController.make(onPublished:)")
+    required init?(coder: NSCoder) {
+        fatalError("Use ScanViewController.make(onPublished:)")
+    }
+
+    deinit {
+        lookupTask?.cancel()
+        scanner.stop()
+    }
 
     // MARK: - Lifecycle
 
@@ -71,11 +89,6 @@ final class ScanViewController: UIViewController {
 
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
-        scanner.stop()
-    }
-
-    deinit {
-        lookupTask?.cancel()
         scanner.stop()
     }
 
@@ -109,6 +122,12 @@ final class ScanViewController: UIViewController {
         present(alert, animated: true)
     }
 
+    @IBAction private func useTapped(_ sender: UIButton) {
+        guard let foundProduct else { return }
+        let post = PostListingViewController.make(product: foundProduct, onPublished: onPublished)
+        navigationController?.pushViewController(post, animated: true)
+    }
+
     // MARK: - Camera
 
     private func startCamera() {
@@ -138,6 +157,7 @@ final class ScanViewController: UIViewController {
 
     // MARK: - Lookup
 
+    
     private func handleScanned(_ code: String) {
         guard code != lastBarcode else { return }
         lookUp(barcode: code)
