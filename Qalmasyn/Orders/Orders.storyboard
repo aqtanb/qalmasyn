@@ -4,7 +4,6 @@
     <dependencies>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="25507"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
-        <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <scenes>
@@ -13,8 +12,8 @@
             <objects>
                 <navigationController id="Ord-Nv-Ctl" sceneMemberID="viewController">
                     <tabBarItem key="tabBarItem" title="Orders" image="bag" catalog="system" id="Ord-Tb-Itm"/>
-                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="Ord-Nv-Bar">
-                        <rect key="frame" x="0.0" y="62" width="440" height="54"/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" largeTitles="YES" id="Ord-Nv-Bar">
+                        <rect key="frame" x="0.0" y="62" width="440" height="106"/>
                         <autoresizingMask key="autoresizingMask"/>
                     </navigationBar>
                     <connections>
@@ -605,10 +604,10 @@
                                 <rect key="frame" x="20" y="62" width="400" height="860"/>
                                 <subviews>
                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="5Yq-1u-X2I" userLabel="Content View">
-                                        <rect key="frame" x="0.0" y="0.0" width="400" height="873"/>
+                                        <rect key="frame" x="0.0" y="0.0" width="400" height="905"/>
                                         <subviews>
                                             <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="gu1-AQ-omP" userLabel="Main Stack">
-                                                <rect key="frame" x="20" y="12" width="360" height="837"/>
+                                                <rect key="frame" x="20" y="12" width="360" height="869"/>
                                                 <subviews>
                                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Siy-F2-0pq" userLabel="Status Container">
                                                         <rect key="frame" x="0.0" y="0.0" width="360" height="128"/>
@@ -646,10 +645,10 @@
                                                         </constraints>
                                                     </view>
                                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="UV8-Yx-xAV" userLabel="Code Card">
-                                                        <rect key="frame" x="0.0" y="144" width="360" height="313"/>
+                                                        <rect key="frame" x="0.0" y="144" width="360" height="345"/>
                                                         <subviews>
                                                             <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="mS4-XE-olH" userLabel="Code Stack">
-                                                                <rect key="frame" x="24" y="24" width="312" height="265"/>
+                                                                <rect key="frame" x="24" y="24" width="312" height="297"/>
                                                                 <subviews>
                                                                     <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="qrcode" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="507-2g-7a8" userLabel="QR Image">
                                                                         <rect key="frame" x="56" y="1.3333333333333286" width="200" height="197.66666666666669"/>
@@ -659,9 +658,15 @@
                                                                         </constraints>
                                                                     </imageView>
                                                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="4827" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="qGa-f7-4Ur" userLabel="Code Label">
-                                                                        <rect key="frame" x="101" y="212" width="110.33333333333331" height="53"/>
+                                                                        <rect key="frame" x="101" y="212" width="110.33333333333331" height="57.333333333333314"/>
                                                                         <fontDescription key="fontDescription" type="boldSystem" pointSize="44"/>
                                                                         <color key="textColor" red="0.11372549019607843" green="0.10588235294117647" blue="0.094117647058823528" alpha="1" colorSpace="calibratedRGB"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Show the QR or say the code at the counter" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="LUk-4K-DYZ" userLabel="Hint Label">
+                                                                        <rect key="frame" x="24" y="281.33333333333337" width="264" height="15.666666666666686"/>
+                                                                        <fontDescription key="fontDescription" type="system" pointSize="13"/>
+                                                                        <color key="textColor" red="0.43137254901960786" green="0.40784313725490196" blue="0.37254901960784315" alpha="1" colorSpace="calibratedRGB"/>
                                                                         <nil key="highlightedColor"/>
                                                                     </label>
                                                                 </subviews>
@@ -681,7 +686,7 @@
                                                         </userDefinedRuntimeAttributes>
                                                     </view>
                                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="tEo-rC-Mdy" userLabel="Venue Card">
-                                                        <rect key="frame" x="0.0" y="473" width="360" height="224"/>
+                                                        <rect key="frame" x="0.0" y="505" width="360" height="224"/>
                                                         <subviews>
                                                             <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="F34-a9-yo8" userLabel="Venue Row">
                                                                 <rect key="frame" x="12" y="12" width="336" height="200"/>
@@ -754,7 +759,7 @@
                                                         </userDefinedRuntimeAttributes>
                                                     </view>
                                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="9uJ-au-pFa" userLabel="Slide Track">
-                                                        <rect key="frame" x="0.0" y="713" width="360" height="56"/>
+                                                        <rect key="frame" x="0.0" y="745" width="360" height="56"/>
                                                         <subviews>
                                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Slide when you got it" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="zOs-h2-bVE" userLabel="Slide Label">
                                                                 <rect key="frame" x="64" y="18" width="165" height="20.333333333333329"/>
@@ -788,13 +793,13 @@
                                                         </userDefinedRuntimeAttributes>
                                                     </view>
                                                     <label hidden="YES" opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Picked up · enjoy your meal!" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="QKX-QU-gTy" userLabel="Picked Up Label">
-                                                        <rect key="frame" x="0.0" y="777" width="360" height="0.0"/>
+                                                        <rect key="frame" x="0.0" y="809" width="360" height="0.0"/>
                                                         <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="17"/>
                                                         <color key="textColor" red="0.12156862745098039" green="0.36862745098039218" blue="0.23137254901960785" alpha="1" colorSpace="calibratedRGB"/>
                                                         <nil key="highlightedColor"/>
                                                     </label>
                                                     <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="2" translatesAutoresizingMaskIntoConstraints="NO" id="Mo2-x6-WqR" userLabel="Problem Stack">
-                                                        <rect key="frame" x="0.0" y="785" width="360" height="52"/>
+                                                        <rect key="frame" x="0.0" y="817" width="360" height="52"/>
                                                         <subviews>
                                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Rzj-hU-W0t" userLabel="Problem Button">
                                                                 <rect key="frame" x="62" y="0.0" width="236" height="34.333333333333336"/>
@@ -871,10 +876,192 @@
                     <view key="view" contentMode="scaleToFill" id="Ord-Vw-Roo">
                         <rect key="frame" x="0.0" y="0.0" width="440" height="956"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="xCv-iG-AHG" userLabel="Segment Control">
+                                <rect key="frame" x="20" y="176" width="400" height="32"/>
+                                <segments>
+                                    <segment title="Active"/>
+                                    <segment title="History"/>
+                                </segments>
+                                <connections>
+                                    <action selector="segmentChanged:" destination="Ord-Vc-Ctl" eventType="valueChanged" id="r4q-s3-uWh"/>
+                                </connections>
+                            </segmentedControl>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="100" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="u6A-Hh-VXc">
+                                <rect key="frame" x="0.0" y="219" width="440" height="737"/>
+                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <color key="sectionIndexBackgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <prototypes>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="none" indentationWidth="10" reuseIdentifier="OrderCell" rowHeight="100" id="M0U-7i-Wo2" userLabel="Order Cell" customClass="OrderCell" customModule="Qalmasyn" customModuleProvider="target">
+                                        <rect key="frame" x="0.0" y="50" width="440" height="100"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="M0U-7i-Wo2" id="XJH-F9-fvI">
+                                            <rect key="frame" x="0.0" y="0.0" width="440" height="100"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Pnt-UH-FZ0" userLabel="Card View">
+                                                    <rect key="frame" x="20" y="6" width="400" height="88"/>
+                                                    <subviews>
+                                                        <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="Yp4-pW-QRV" userLabel="Row Stack ">
+                                                            <rect key="frame" x="12" y="12" width="372" height="64"/>
+                                                            <subviews>
+                                                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="Y6J-nr-nV8" userLabel="Item Image">
+                                                                    <rect key="frame" x="0.0" y="4" width="56" height="56"/>
+                                                                    <color key="backgroundColor" red="0.92941176470588238" green="0.90980392156862744" blue="0.87058823529411766" alpha="1" colorSpace="calibratedRGB"/>
+                                                                    <constraints>
+                                                                        <constraint firstAttribute="width" constant="56" id="5Mh-Ia-jHj"/>
+                                                                        <constraint firstAttribute="height" constant="56" id="gme-w0-tTh"/>
+                                                                    </constraints>
+                                                                    <userDefinedRuntimeAttributes>
+                                                                        <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                                            <integer key="value" value="12"/>
+                                                                        </userDefinedRuntimeAttribute>
+                                                                    </userDefinedRuntimeAttributes>
+                                                                </imageView>
+                                                                <stackView opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="249" axis="vertical" alignment="top" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="KRY-ET-3Ce" userLabel="Text Stack">
+                                                                    <rect key="frame" x="68" y="0.0" width="282" height="64"/>
+                                                                    <subviews>
+                                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Lagman with beef" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="glf-QY-QXG" userLabel="Title Label">
+                                                                            <rect key="frame" x="0.0" y="0.0" width="135" height="19.333333333333332"/>
+                                                                            <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="16"/>
+                                                                            <color key="textColor" red="0.11372549019607843" green="0.10588235294117647" blue="0.094117647058823528" alpha="1" colorSpace="calibratedRGB"/>
+                                                                            <nil key="highlightedColor"/>
+                                                                        </label>
+                                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Kaganat · today until 19:24" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="mQD-Xu-lSA" userLabel="Subtitle Label">
+                                                                            <rect key="frame" x="0.0" y="23.333333333333336" width="161.66666666666666" height="15.666666666666664"/>
+                                                                            <fontDescription key="fontDescription" type="system" pointSize="13"/>
+                                                                            <color key="textColor" red="0.43137254901960786" green="0.40784313725490196" blue="0.37254901960784315" alpha="1" colorSpace="calibratedRGB"/>
+                                                                            <nil key="highlightedColor"/>
+                                                                        </label>
+                                                                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="xIU-fk-v24" userLabel="Badge View">
+                                                                            <rect key="frame" x="0.0" y="43" width="161.66666666666666" height="21"/>
+                                                                            <subviews>
+                                                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Pickup in 18 min" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="t3X-hg-2k9" userLabel="Badge Label">
+                                                                                    <rect key="frame" x="8" y="3" width="145.66666666666666" height="15"/>
+                                                                                    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="12"/>
+                                                                                    <color key="textColor" red="0.76078431372549016" green="0.32941176470588235" blue="0.10196078431372549" alpha="1" colorSpace="calibratedRGB"/>
+                                                                                    <nil key="highlightedColor"/>
+                                                                                </label>
+                                                                            </subviews>
+                                                                            <color key="backgroundColor" red="0.98431372549019602" green="0.92549019607843142" blue="0.89411764705882346" alpha="1" colorSpace="calibratedRGB"/>
+                                                                            <constraints>
+                                                                                <constraint firstAttribute="bottom" secondItem="t3X-hg-2k9" secondAttribute="bottom" constant="3" id="43s-oU-AOh"/>
+                                                                                <constraint firstItem="t3X-hg-2k9" firstAttribute="top" secondItem="xIU-fk-v24" secondAttribute="top" constant="3" id="6ia-kD-NWC"/>
+                                                                                <constraint firstItem="t3X-hg-2k9" firstAttribute="leading" secondItem="xIU-fk-v24" secondAttribute="leading" constant="8" id="Mz8-nx-dee"/>
+                                                                                <constraint firstAttribute="trailing" secondItem="t3X-hg-2k9" secondAttribute="trailing" constant="8" id="Ox3-yz-8O8"/>
+                                                                            </constraints>
+                                                                            <userDefinedRuntimeAttributes>
+                                                                                <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                                                    <integer key="value" value="8"/>
+                                                                                </userDefinedRuntimeAttribute>
+                                                                            </userDefinedRuntimeAttributes>
+                                                                        </view>
+                                                                    </subviews>
+                                                                </stackView>
+                                                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="chevron.right" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="5aN-lf-ivg" userLabel="Chevron Image">
+                                                                    <rect key="frame" x="362" y="25.666666666666668" width="10" height="12.999999999999982"/>
+                                                                    <color key="tintColor" red="0.43137254901960786" green="0.40784313725490196" blue="0.37254901960784315" alpha="1" colorSpace="calibratedRGB"/>
+                                                                    <constraints>
+                                                                        <constraint firstAttribute="width" constant="10" id="4xW-Hi-Xrx"/>
+                                                                        <constraint firstAttribute="height" constant="16" id="v2G-i9-JXb"/>
+                                                                    </constraints>
+                                                                </imageView>
+                                                            </subviews>
+                                                        </stackView>
+                                                    </subviews>
+                                                    <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="trailing" secondItem="Yp4-pW-QRV" secondAttribute="trailing" constant="16" id="9LP-uC-mfe"/>
+                                                        <constraint firstItem="Yp4-pW-QRV" firstAttribute="top" secondItem="Pnt-UH-FZ0" secondAttribute="top" constant="12" id="YfQ-DL-Bhw"/>
+                                                        <constraint firstAttribute="bottom" secondItem="Yp4-pW-QRV" secondAttribute="bottom" constant="12" id="Yom-uR-edu"/>
+                                                        <constraint firstItem="Yp4-pW-QRV" firstAttribute="leading" secondItem="Pnt-UH-FZ0" secondAttribute="leading" constant="12" id="fcA-iW-1r4"/>
+                                                    </constraints>
+                                                    <userDefinedRuntimeAttributes>
+                                                        <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                            <integer key="value" value="16"/>
+                                                        </userDefinedRuntimeAttribute>
+                                                    </userDefinedRuntimeAttributes>
+                                                </view>
+                                            </subviews>
+                                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                            <constraints>
+                                                <constraint firstItem="Pnt-UH-FZ0" firstAttribute="top" secondItem="XJH-F9-fvI" secondAttribute="top" constant="6" id="STo-cu-P6G"/>
+                                                <constraint firstAttribute="trailing" secondItem="Pnt-UH-FZ0" secondAttribute="trailing" constant="20" id="fhB-xi-hdk"/>
+                                                <constraint firstItem="Pnt-UH-FZ0" firstAttribute="leading" secondItem="XJH-F9-fvI" secondAttribute="leading" constant="20" id="kv7-Pn-MiA"/>
+                                                <constraint firstAttribute="bottom" secondItem="Pnt-UH-FZ0" secondAttribute="bottom" constant="6" id="qiR-FC-a90"/>
+                                            </constraints>
+                                        </tableViewCellContentView>
+                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <connections>
+                                            <outlet property="badgeLabel" destination="t3X-hg-2k9" id="4IF-qQ-rCP"/>
+                                            <outlet property="badgeView" destination="xIU-fk-v24" id="J0a-52-2lC"/>
+                                            <outlet property="itemImageView" destination="Y6J-nr-nV8" id="YYS-Gv-fHy"/>
+                                            <outlet property="subtitleLabel" destination="mQD-Xu-lSA" id="lyg-sR-1zg"/>
+                                            <outlet property="titleLabel" destination="glf-QY-QXG" id="9wa-5l-OGf"/>
+                                        </connections>
+                                    </tableViewCell>
+                                </prototypes>
+                            </tableView>
+                            <activityIndicatorView hidden="YES" opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" hidesWhenStopped="YES" style="large" translatesAutoresizingMaskIntoConstraints="NO" id="Z8l-He-kAS" userLabel="Loading Indicator">
+                                <rect key="frame" x="201.66666666666666" y="526.66666666666663" width="37" height="37"/>
+                                <color key="color" red="0.43137254901960786" green="0.40784313725490196" blue="0.37254901960784315" alpha="1" colorSpace="calibratedRGB"/>
+                            </activityIndicatorView>
+                            <stackView hidden="YES" opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="jUS-zn-WkD" userLabel="Message Stack">
+                                <rect key="frame" x="52" y="498.99999999999994" width="336" height="92.333333333333314"/>
+                                <subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="No active orders" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="QXq-vt-Pfe" userLabel="Message Title Label">
+                                        <rect key="frame" x="93" y="0.0" width="150" height="24"/>
+                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="20"/>
+                                        <color key="textColor" red="0.11372549019607843" green="0.10588235294117647" blue="0.094117647058823528" alpha="1" colorSpace="calibratedRGB"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Grab something before it's gone" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="jOl-u4-foc" userLabel="Message Label">
+                                        <rect key="frame" x="57.666666666666686" y="32" width="221" height="18"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                        <color key="textColor" red="0.43137254901960786" green="0.40784313725490196" blue="0.37254901960784315" alpha="1" colorSpace="calibratedRGB"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="aen-49-PiW" userLabel="Action Button">
+                                        <rect key="frame" x="103.66666666666666" y="58" width="129" height="34.333333333333343"/>
+                                        <state key="normal" title="Button"/>
+                                        <buttonConfiguration key="configuration" style="filled" title="Browse offers" cornerStyle="large">
+                                            <color key="baseForegroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                            <color key="baseBackgroundColor" red="0.12156862745098039" green="0.36862745098039218" blue="0.23137254901960785" alpha="1" colorSpace="calibratedRGB"/>
+                                        </buttonConfiguration>
+                                        <connections>
+                                            <action selector="actionTapped:" destination="Ord-Vc-Ctl" eventType="touchUpInside" id="jWU-lj-qr8"/>
+                                        </connections>
+                                    </button>
+                                </subviews>
+                            </stackView>
+                        </subviews>
                         <viewLayoutGuide key="safeArea" id="Ord-Sa-Gde"/>
-                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <color key="backgroundColor" red="0.96470588235294119" green="0.94901960784313721" blue="0.91764705882352937" alpha="1" colorSpace="calibratedRGB"/>
+                        <constraints>
+                            <constraint firstItem="u6A-Hh-VXc" firstAttribute="top" secondItem="xCv-iG-AHG" secondAttribute="bottom" constant="12" id="0Jr-da-8AM"/>
+                            <constraint firstItem="u6A-Hh-VXc" firstAttribute="leading" secondItem="Ord-Vw-Roo" secondAttribute="leading" id="9zo-oc-U91"/>
+                            <constraint firstAttribute="trailing" secondItem="u6A-Hh-VXc" secondAttribute="trailing" id="G6b-aN-w6n"/>
+                            <constraint firstAttribute="trailingMargin" secondItem="jUS-zn-WkD" secondAttribute="trailing" constant="32" id="GGr-ea-BYT"/>
+                            <constraint firstItem="xCv-iG-AHG" firstAttribute="top" secondItem="Ord-Sa-Gde" secondAttribute="top" constant="8" id="HRc-DS-9cY"/>
+                            <constraint firstItem="jUS-zn-WkD" firstAttribute="centerY" secondItem="Ord-Sa-Gde" secondAttribute="centerY" id="Ipf-6p-XaA"/>
+                            <constraint firstItem="xCv-iG-AHG" firstAttribute="leading" secondItem="Ord-Sa-Gde" secondAttribute="leading" constant="20" id="SNg-sG-Xd8"/>
+                            <constraint firstItem="Z8l-He-kAS" firstAttribute="centerY" secondItem="Ord-Sa-Gde" secondAttribute="centerY" id="WeM-oh-DQe"/>
+                            <constraint firstItem="Ord-Sa-Gde" firstAttribute="trailing" secondItem="xCv-iG-AHG" secondAttribute="trailing" constant="20" id="Wn3-3F-vaM"/>
+                            <constraint firstAttribute="bottom" secondItem="u6A-Hh-VXc" secondAttribute="bottom" id="dm2-GK-uKZ"/>
+                            <constraint firstItem="jUS-zn-WkD" firstAttribute="leading" secondItem="Ord-Vw-Roo" secondAttribute="leadingMargin" constant="32" id="jCk-Jy-z69"/>
+                            <constraint firstItem="Z8l-He-kAS" firstAttribute="centerX" secondItem="Ord-Sa-Gde" secondAttribute="centerX" id="lM4-9a-dEr"/>
+                        </constraints>
                     </view>
                     <navigationItem key="navigationItem" title="Orders" id="Ord-Ni-Itm"/>
+                    <connections>
+                        <outlet property="actionButton" destination="aen-49-PiW" id="bWj-mS-J18"/>
+                        <outlet property="loadingIndicator" destination="Z8l-He-kAS" id="FiA-dk-Qpe"/>
+                        <outlet property="messageLabel" destination="jOl-u4-foc" id="Oyu-z7-FrH"/>
+                        <outlet property="messageStack" destination="jUS-zn-WkD" id="QtL-Ws-Xw0"/>
+                        <outlet property="messageTitleLabel" destination="QXq-vt-Pfe" id="rYh-Ey-ONa"/>
+                        <outlet property="segmentControl" destination="xCv-iG-AHG" id="QkP-m7-Fff"/>
+                        <outlet property="tableView" destination="u6A-Hh-VXc" id="rc4-Ea-OnO"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Ordv-Fr-Rsp" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
@@ -884,13 +1071,11 @@
     <resources>
         <image name="bag" catalog="system" width="123" height="128"/>
         <image name="bell.fill" catalog="system" width="119" height="128"/>
+        <image name="chevron.right" catalog="system" width="93" height="128"/>
         <image name="clock" catalog="system" width="128" height="128"/>
         <image name="exclamationmark.circle" catalog="system" width="128" height="128"/>
         <image name="location.fill" catalog="system" width="128" height="123"/>
         <image name="lock.fill" catalog="system" width="107" height="128"/>
         <image name="qrcode" catalog="system" width="128" height="119"/>
-        <systemColor name="systemBackgroundColor">
-            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-        </systemColor>
     </resources>
 </document>
