@@ -42,7 +42,7 @@ final class OpenFoodFactsService {
             throw OpenFoodFactsError.invalidURL
         }
 
-        let data = try await performRequest(url: url)
+        let data = try await performRequest(url: url, acceptsNotFound: true)
         let response = try JSONDecoder().decode(ProductLookup.self, from: data)
         if response.status == 0 {
             return nil
@@ -75,12 +75,16 @@ final class OpenFoodFactsService {
         return response.products
     }
 
-    private func performRequest(url: URL) async throws -> Data {
+    private func performRequest(url: URL, acceptsNotFound: Bool = false) async throws -> Data {
         var request = URLRequest(url: url)
         request.setValue("Qalmasyn/1.0 (iOS)", forHTTPHeaderField: "User-Agent")
 
         let (data, response) = try await session.data(for: request)
-        guard let http = response as? HTTPURLResponse, (200...299).contains(http.statusCode) else {
+        guard let http = response as? HTTPURLResponse else {
+            throw OpenFoodFactsError.badResponse
+        }
+        let isNotFound = acceptsNotFound && http.statusCode == 404
+        guard (200...299).contains(http.statusCode) || isNotFound else {
             throw OpenFoodFactsError.badResponse
         }
         return data
