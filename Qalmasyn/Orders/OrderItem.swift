@@ -50,6 +50,16 @@ struct OrderItem {
         return "\(listing.venueName) · \(day) until \(Theme.Format.time(listing.pickupUntil))"
     }
 
+    // MARK: - Loading
+
+    
+    static func load() async throws -> [OrderItem] {
+        async let ordersRequest = OrderService.shared.fetchOrders()
+        async let listingsRequest = ListingService.shared.fetchListings()
+        let (orders, listings) = try await (ordersRequest, listingsRequest)
+        return makeItems(orders: orders, listings: listings)
+    }
+
     // MARK: - Building
 
     
