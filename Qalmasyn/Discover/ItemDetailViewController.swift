@@ -65,6 +65,7 @@ final class ItemDetailViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        navigationController?.interactivePopGestureRecognizer?.delegate = nil
         configureStaticUI()
         loadHeroImage()
         refreshDynamicUI()
