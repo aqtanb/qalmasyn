@@ -134,7 +134,7 @@ final class CheckoutViewController: UIViewController {
     private func configureItem() {
         itemTitleLabel.text = listing.title
         itemVenueLabel.text = "\(listing.venueName) · until \(Theme.Format.time(listing.pickupUntil))"
-        itemImageView.loadImage(from: listing.imageLink)
+        itemImageView.showListingImage(listing)
 
         quantityStepper.minimumValue = 1
         quantityStepper.maximumValue = Double(max(1, listing.quantity))

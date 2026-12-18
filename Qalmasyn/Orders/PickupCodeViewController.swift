@@ -171,7 +171,7 @@ final class PickupCodeViewController: UIViewController {
         venueNameLabel.text = listing.venueName
         venueDetailLabel.text = "\(listing.title) ×\(order.quantity)"
         venueTimeLabel.text = "until \(Theme.Format.time(listing.pickupUntil))"
-        venueImageView.loadImage(from: listing.imageLink)
+        venueImageView.showListingImage(listing)
     }
 
     // MARK: - Status
