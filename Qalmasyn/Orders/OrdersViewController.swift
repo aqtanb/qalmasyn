@@ -100,13 +100,9 @@ final class OrdersViewController: UIViewController {
         loadTask = Task { @MainActor [weak self] in
             guard let self else { return }
             do {
-                
-                async let ordersRequest = OrderService.shared.fetchOrders()
-                async let listingsRequest = ListingService.shared.fetchListings()
-                let (orders, listings) = try await (ordersRequest, listingsRequest)
-
+                let loaded = try await OrderItem.load()
                 guard !Task.isCancelled else { return }
-                items = OrderItem.makeItems(orders: orders, listings: listings)
+                items = loaded
                 state = .loaded
             } catch {
                 guard !Task.isCancelled else { return }
