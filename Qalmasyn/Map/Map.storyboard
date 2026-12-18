@@ -1,19 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="24127" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="Mpv-Nv-Ctl">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="25509" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="Mpv-Nv-Ctl">
     <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24063"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="25507"/>
+        <capability name="Map view configurations" minToolsVersion="14.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <scenes>
+        <!--Map-->
         <scene sceneID="Mpv-Nv-Scn">
             <objects>
                 <navigationController id="Mpv-Nv-Ctl" sceneMemberID="viewController">
                     <tabBarItem key="tabBarItem" title="Map" image="map" catalog="system" id="Mpv-Tb-Itm"/>
                     <navigationBar key="navigationBar" contentMode="scaleToFill" id="Mpv-Nv-Bar">
-                        <rect key="frame" x="0.0" y="59" width="393" height="44"/>
+                        <rect key="frame" x="0.0" y="59" width="393" height="54"/>
                         <autoresizingMask key="autoresizingMask"/>
                     </navigationBar>
                     <connections>
@@ -22,24 +24,167 @@
                 </navigationController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Mpvn-Fr-Rsp" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
+            <point key="canvasLocation" x="-300" y="8"/>
         </scene>
+        <!--Map-->
         <scene sceneID="Mpv-Vc-Scn">
             <objects>
                 <viewController id="Mpv-Vc-Ctl" customClass="MapViewController" customModule="Qalmasyn" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="Mpv-Vw-Roo">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <mapView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="8gd-3A-tNX">
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="818"/>
+                                <standardMapConfiguration key="preferredConfiguration"/>
+                            </mapView>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="mIH-34-pSQ" userLabel="Recenter Button">
+                                <rect key="frame" x="333" y="125" width="44" height="44"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="44" id="k29-3G-gbv"/>
+                                    <constraint firstAttribute="width" constant="44" id="pr4-A9-Es2"/>
+                                </constraints>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="filled" image="location.fill" catalog="system" cornerStyle="capsule">
+                                    <color key="baseForegroundColor" red="0.12156862745098039" green="0.36862745098039218" blue="0.23137254901960785" alpha="1" colorSpace="calibratedRGB"/>
+                                    <color key="baseBackgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                </buttonConfiguration>
+                                <connections>
+                                    <action selector="recenterTapped:" destination="Mpv-Vc-Ctl" eventType="touchUpInside" id="noV-A5-aKD"/>
+                                </connections>
+                            </button>
+                            <activityIndicatorView hidden="YES" opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" hidesWhenStopped="YES" style="large" translatesAutoresizingMaskIntoConstraints="NO" id="IT2-Es-28a" userLabel="Loading Indicator">
+                                <rect key="frame" x="178" y="447" width="37" height="37"/>
+                                <color key="color" red="0.43137254901960786" green="0.40784313725490196" blue="0.37254901960784315" alpha="1" colorSpace="calibratedRGB"/>
+                            </activityIndicatorView>
+                            <view hidden="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="a5d-Y5-0e8" userLabel="Venue Card">
+                                <rect key="frame" x="16" y="646" width="361" height="156"/>
+                                <subviews>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="W0i-KP-Ezn" userLabel="Venue Stack">
+                                        <rect key="frame" x="16" y="16" width="329" height="124"/>
+                                        <subviews>
+                                            <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="ZK6-ra-StM" userLabel="Venue Row">
+                                                <rect key="frame" x="0.0" y="0.0" width="329" height="64"/>
+                                                <subviews>
+                                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="mwu-bY-LlW" userLabel="Venue Image ">
+                                                        <rect key="frame" x="0.0" y="0.0" width="64" height="64"/>
+                                                        <color key="backgroundColor" red="0.92941176470588238" green="0.90980392156862744" blue="0.87058823529411766" alpha="1" colorSpace="calibratedRGB"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="height" constant="64" id="gpS-NJ-iO0"/>
+                                                            <constraint firstAttribute="width" constant="64" id="khZ-p8-5HP"/>
+                                                        </constraints>
+                                                        <userDefinedRuntimeAttributes>
+                                                            <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                                <integer key="value" value="14"/>
+                                                            </userDefinedRuntimeAttribute>
+                                                        </userDefinedRuntimeAttributes>
+                                                    </imageView>
+                                                    <stackView opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="249" axis="vertical" alignment="top" spacing="2" translatesAutoresizingMaskIntoConstraints="NO" id="54N-ZO-JdS" userLabel="Venue Text Stack">
+                                                        <rect key="frame" x="76" y="4.3333333333333677" width="209" height="55.666666666666657"/>
+                                                        <subviews>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Paul Bakery" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="dvP-S0-Kf0" userLabel="Venue Name Label">
+                                                                <rect key="frame" x="0.0" y="0.0" width="93.666666666666671" height="20.333333333333332"/>
+                                                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="17"/>
+                                                                <color key="textColor" red="0.11372549019607843" green="0.10588235294117647" blue="0.094117647058823528" alpha="1" colorSpace="calibratedRGB"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="0.4 km away" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ISi-KE-yaY" userLabel="Venue Distance Label">
+                                                                <rect key="frame" x="0.0" y="22.333333333333258" width="75.333333333333329" height="15.666666666666664"/>
+                                                                <fontDescription key="fontDescription" type="system" pointSize="13"/>
+                                                                <color key="textColor" red="0.43137254901960786" green="0.40784313725490196" blue="0.37254901960784315" alpha="1" colorSpace="calibratedRGB"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="3 items · from 600 ₸" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="RYf-PQ-q5G" userLabel="Venue Offers Label">
+                                                                <rect key="frame" x="0.0" y="40" width="128.66666666666666" height="15.666666666666664"/>
+                                                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="13"/>
+                                                                <color key="textColor" red="0.12156862745098039" green="0.36862745098039218" blue="0.23137254901960785" alpha="1" colorSpace="calibratedRGB"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                        </subviews>
+                                                    </stackView>
+                                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="iyC-Nr-30U" userLabel="Close Card Button">
+                                                        <rect key="frame" x="297" y="16" width="32" height="32"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="width" constant="32" id="2Rd-S6-n8s"/>
+                                                            <constraint firstAttribute="height" constant="32" id="mf6-8c-uci"/>
+                                                        </constraints>
+                                                        <state key="normal" title="Button"/>
+                                                        <buttonConfiguration key="configuration" style="plain" image="xmark" catalog="system">
+                                                            <color key="baseForegroundColor" red="0.43137254901960786" green="0.40784313725490196" blue="0.37254901960784315" alpha="1" colorSpace="calibratedRGB"/>
+                                                        </buttonConfiguration>
+                                                        <connections>
+                                                            <action selector="closeCardTapped:" destination="Mpv-Vc-Ctl" eventType="touchUpInside" id="e0d-iq-vt4"/>
+                                                        </connections>
+                                                    </button>
+                                                </subviews>
+                                            </stackView>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="AvB-SV-t49" userLabel="Offers Button">
+                                                <rect key="frame" x="0.0" y="76" width="329" height="48"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="48" id="VNy-4X-MFu"/>
+                                                </constraints>
+                                                <state key="normal" title="Button"/>
+                                                <buttonConfiguration key="configuration" style="filled" title="View offers" cornerStyle="large">
+                                                    <color key="baseForegroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                    <color key="baseBackgroundColor" red="0.12156862745098039" green="0.36862745098039218" blue="0.23137254901960785" alpha="1" colorSpace="calibratedRGB"/>
+                                                </buttonConfiguration>
+                                                <connections>
+                                                    <action selector="offersTapped:" destination="Mpv-Vc-Ctl" eventType="touchUpInside" id="eTQ-3J-j3Y"/>
+                                                </connections>
+                                            </button>
+                                        </subviews>
+                                    </stackView>
+                                </subviews>
+                                <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <constraints>
+                                    <constraint firstItem="W0i-KP-Ezn" firstAttribute="top" secondItem="a5d-Y5-0e8" secondAttribute="top" constant="16" id="5YX-s6-DaJ"/>
+                                    <constraint firstAttribute="bottom" secondItem="W0i-KP-Ezn" secondAttribute="bottom" constant="16" id="LnE-TD-chA"/>
+                                    <constraint firstItem="W0i-KP-Ezn" firstAttribute="leading" secondItem="a5d-Y5-0e8" secondAttribute="leading" constant="16" id="nBf-UU-2mk"/>
+                                    <constraint firstAttribute="trailing" secondItem="W0i-KP-Ezn" secondAttribute="trailing" constant="16" id="u5B-lJ-dOU"/>
+                                </constraints>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                        <integer key="value" value="20"/>
+                                    </userDefinedRuntimeAttribute>
+                                </userDefinedRuntimeAttributes>
+                            </view>
+                        </subviews>
                         <viewLayoutGuide key="safeArea" id="Mpv-Sa-Gde"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstAttribute="trailing" secondItem="8gd-3A-tNX" secondAttribute="trailing" id="2pN-YM-rBn"/>
+                            <constraint firstItem="8gd-3A-tNX" firstAttribute="top" secondItem="Mpv-Vw-Roo" secondAttribute="top" id="6EK-i3-PA2"/>
+                            <constraint firstAttribute="bottomMargin" secondItem="8gd-3A-tNX" secondAttribute="bottom" id="7ID-fh-wfp"/>
+                            <constraint firstItem="8gd-3A-tNX" firstAttribute="leading" secondItem="Mpv-Vw-Roo" secondAttribute="leading" id="brr-y1-R6E"/>
+                            <constraint firstItem="IT2-Es-28a" firstAttribute="centerY" secondItem="Mpv-Sa-Gde" secondAttribute="centerY" id="c6f-Gs-6d9"/>
+                            <constraint firstItem="mIH-34-pSQ" firstAttribute="top" secondItem="Mpv-Sa-Gde" secondAttribute="top" constant="12" id="dhE-7d-HbX"/>
+                            <constraint firstItem="Mpv-Sa-Gde" firstAttribute="trailing" secondItem="mIH-34-pSQ" secondAttribute="trailing" constant="16" id="pFB-vT-gGi"/>
+                            <constraint firstItem="IT2-Es-28a" firstAttribute="centerX" secondItem="Mpv-Sa-Gde" secondAttribute="centerX" id="saK-ma-bdh"/>
+                            <constraint firstItem="a5d-Y5-0e8" firstAttribute="leading" secondItem="Mpv-Sa-Gde" secondAttribute="leading" constant="16" id="up1-AT-sa7"/>
+                            <constraint firstItem="Mpv-Sa-Gde" firstAttribute="bottom" secondItem="a5d-Y5-0e8" secondAttribute="bottom" constant="16" id="vBx-J2-JUn"/>
+                            <constraint firstItem="Mpv-Sa-Gde" firstAttribute="trailing" secondItem="a5d-Y5-0e8" secondAttribute="trailing" constant="16" id="w29-fV-gGg"/>
+                        </constraints>
                     </view>
                     <navigationItem key="navigationItem" title="Map" id="Mpv-Ni-Itm"/>
+                    <connections>
+                        <outlet property="loadingIndicator" destination="IT2-Es-28a" id="cPG-6o-xLT"/>
+                        <outlet property="mapView" destination="8gd-3A-tNX" id="q75-uS-el3"/>
+                        <outlet property="venueCard" destination="a5d-Y5-0e8" id="Crh-4B-mQo"/>
+                        <outlet property="venueDistanceLabel" destination="ISi-KE-yaY" id="UB7-oQ-jbh"/>
+                        <outlet property="venueImageView" destination="mwu-bY-LlW" id="eG0-va-DwV"/>
+                        <outlet property="venueNameLabel" destination="dvP-S0-Kf0" id="jNg-TO-LJa"/>
+                        <outlet property="venueOffersLabel" destination="RYf-PQ-q5G" id="OhG-YD-FwV"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Mpvv-Fr-Rsp" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
+            <point key="canvasLocation" x="-1047" y="-20"/>
         </scene>
     </scenes>
     <resources>
-        <image name="map" catalog="system" width="128" height="128"/>
+        <image name="location.fill" catalog="system" width="128" height="123"/>
+        <image name="map" catalog="system" width="128" height="116"/>
+        <image name="xmark" catalog="system" width="128" height="118"/>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>
