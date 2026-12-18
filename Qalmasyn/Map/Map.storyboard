@@ -35,7 +35,7 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <mapView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="8gd-3A-tNX">
-                                <rect key="frame" x="0.0" y="0.0" width="377" height="818"/>
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="818"/>
                                 <standardMapConfiguration key="preferredConfiguration"/>
                             </mapView>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="mIH-34-pSQ" userLabel="Recenter Button">
@@ -49,6 +49,9 @@
                                     <color key="baseForegroundColor" red="0.12156862745098039" green="0.36862745098039218" blue="0.23137254901960785" alpha="1" colorSpace="calibratedRGB"/>
                                     <color key="baseBackgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 </buttonConfiguration>
+                                <connections>
+                                    <action selector="recenterTapped:" destination="Mpv-Vc-Ctl" eventType="touchUpInside" id="noV-A5-aKD"/>
+                                </connections>
                             </button>
                             <activityIndicatorView hidden="YES" opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" hidesWhenStopped="YES" style="large" translatesAutoresizingMaskIntoConstraints="NO" id="IT2-Es-28a" userLabel="Loading Indicator">
                                 <rect key="frame" x="178" y="447" width="37" height="37"/>
@@ -109,6 +112,9 @@
                                                         <buttonConfiguration key="configuration" style="plain" image="xmark" catalog="system">
                                                             <color key="baseForegroundColor" red="0.43137254901960786" green="0.40784313725490196" blue="0.37254901960784315" alpha="1" colorSpace="calibratedRGB"/>
                                                         </buttonConfiguration>
+                                                        <connections>
+                                                            <action selector="closeCardTapped:" destination="Mpv-Vc-Ctl" eventType="touchUpInside" id="e0d-iq-vt4"/>
+                                                        </connections>
                                                     </button>
                                                 </subviews>
                                             </stackView>
@@ -122,6 +128,9 @@
                                                     <color key="baseForegroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                     <color key="baseBackgroundColor" red="0.12156862745098039" green="0.36862745098039218" blue="0.23137254901960785" alpha="1" colorSpace="calibratedRGB"/>
                                                 </buttonConfiguration>
+                                                <connections>
+                                                    <action selector="offersTapped:" destination="Mpv-Vc-Ctl" eventType="touchUpInside" id="eTQ-3J-j3Y"/>
+                                                </connections>
                                             </button>
                                         </subviews>
                                     </stackView>
@@ -143,7 +152,7 @@
                         <viewLayoutGuide key="safeArea" id="Mpv-Sa-Gde"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
-                            <constraint firstAttribute="trailingMargin" secondItem="8gd-3A-tNX" secondAttribute="trailing" id="2pN-YM-rBn"/>
+                            <constraint firstAttribute="trailing" secondItem="8gd-3A-tNX" secondAttribute="trailing" id="2pN-YM-rBn"/>
                             <constraint firstItem="8gd-3A-tNX" firstAttribute="top" secondItem="Mpv-Vw-Roo" secondAttribute="top" id="6EK-i3-PA2"/>
                             <constraint firstAttribute="bottomMargin" secondItem="8gd-3A-tNX" secondAttribute="bottom" id="7ID-fh-wfp"/>
                             <constraint firstItem="8gd-3A-tNX" firstAttribute="leading" secondItem="Mpv-Vw-Roo" secondAttribute="leading" id="brr-y1-R6E"/>
@@ -157,6 +166,15 @@
                         </constraints>
                     </view>
                     <navigationItem key="navigationItem" title="Map" id="Mpv-Ni-Itm"/>
+                    <connections>
+                        <outlet property="loadingIndicator" destination="IT2-Es-28a" id="cPG-6o-xLT"/>
+                        <outlet property="mapView" destination="8gd-3A-tNX" id="q75-uS-el3"/>
+                        <outlet property="venueCard" destination="a5d-Y5-0e8" id="Crh-4B-mQo"/>
+                        <outlet property="venueDistanceLabel" destination="ISi-KE-yaY" id="UB7-oQ-jbh"/>
+                        <outlet property="venueImageView" destination="mwu-bY-LlW" id="eG0-va-DwV"/>
+                        <outlet property="venueNameLabel" destination="dvP-S0-Kf0" id="jNg-TO-LJa"/>
+                        <outlet property="venueOffersLabel" destination="RYf-PQ-q5G" id="OhG-YD-FwV"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Mpvv-Fr-Rsp" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
