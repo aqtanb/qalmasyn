@@ -90,7 +90,7 @@ final class DiscoverViewController: UIViewController {
             } catch {
                 refreshControl.endRefreshing()
                 if allListings.isEmpty || showSkeleton { setState(.error(error.localizedDescription)) }
-                else { presentAlert(title: "Couldn't refresh", message: error.localizedDescription) }
+                else { showAlert(title: "Couldn't refresh", message: error.localizedDescription) }
             }
         }
     }
@@ -178,12 +178,6 @@ final class DiscoverViewController: UIViewController {
         }
     }
 
-    private func presentAlert(title: String, message: String) {
-        let alert = UIAlertController(title: title, message: message, preferredStyle: .alert)
-        alert.addAction(UIAlertAction(title: "OK", style: .default))
-        present(alert, animated: true)
-    }
-
     // MARK: - Actions
 
     @objc private func handlePullToRefresh() { loadListings(showSkeleton: false) }
@@ -231,7 +225,7 @@ final class DiscoverViewController: UIViewController {
         let message = count == 0
             ? "You have no target price alerts yet. Open any offer and tap Target to catch it when the price drops."
             : "You have \(count) active target price \(count == 1 ? "alert" : "alerts"). We will keep tracking drops for you."
-        presentAlert(title: "Price alerts", message: message)
+        showAlert(title: "Price alerts", message: message)
     }
 
     @IBAction private func retryTapped(_ sender: UIButton) { loadListings(showSkeleton: true) }

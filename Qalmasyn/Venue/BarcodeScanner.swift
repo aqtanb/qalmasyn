@@ -1,6 +1,5 @@
 import AVFoundation
 
-
 final class BarcodeScanner: NSObject {
 
     // MARK: - Errors
@@ -26,7 +25,6 @@ final class BarcodeScanner: NSObject {
         AVCaptureDevice.default(for: .video)
     }
 
-    
     var hasCamera: Bool {
         device != nil
     }
@@ -64,7 +62,6 @@ final class BarcodeScanner: NSObject {
         session.addInput(input)
         session.addOutput(metadataOutput)
 
-        
         metadataOutput.setMetadataObjectsDelegate(self, queue: .main)
         let wanted: [AVMetadataObject.ObjectType] = [.ean13, .ean8, .upce]
         metadataOutput.metadataObjectTypes = wanted.filter {
@@ -73,7 +70,6 @@ final class BarcodeScanner: NSObject {
         isConfigured = true
     }
 
-    
     func start() {
         guard isConfigured else { return }
         sessionQueue.async { [session] in
@@ -93,7 +89,6 @@ final class BarcodeScanner: NSObject {
 
     // MARK: - Torch
 
-   
     func toggleTorch() -> Bool {
         guard let device, device.hasTorch else { return false }
         do {

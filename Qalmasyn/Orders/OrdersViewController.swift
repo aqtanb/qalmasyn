@@ -1,6 +1,5 @@
 import UIKit
 
-
 final class OrdersViewController: UIViewController {
 
     // MARK: - Types
@@ -106,7 +105,7 @@ final class OrdersViewController: UIViewController {
                 state = .loaded
             } catch {
                 guard !Task.isCancelled else { return }
-                
+
                 if showsLoading || items.isEmpty {
                     state = .failed(error.localizedDescription)
                 }
@@ -170,7 +169,6 @@ final class OrdersViewController: UIViewController {
         navigationController?.pushViewController(pickup, animated: true)
     }
 
-  
     private func replaceOrder(with order: Order) {
         guard let index = items.firstIndex(where: { $0.order.id == order.id }) else { return }
         items[index] = OrderItem(order: order, listing: items[index].listing)
@@ -187,10 +185,12 @@ extension OrdersViewController: UITableViewDataSource {
     }
 
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        let cell = tableView.dequeueReusableCell(
+        guard let cell = tableView.dequeueReusableCell(
             withIdentifier: OrderCell.reuseIdentifier,
             for: indexPath
-        ) as! OrderCell
+        ) as? OrderCell else {
+            return UITableViewCell()
+        }
         cell.configure(with: visibleItems[indexPath.row])
         return cell
     }

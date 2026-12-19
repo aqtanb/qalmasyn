@@ -1,14 +1,13 @@
 import Foundation
 
-
 struct ImpactStats {
 
     // MARK: - Constants
 
     private enum Constants {
-        
+
         static let kilogramsPerPortion = 0.5
-        
+
         static let co2PerKilogram = 2.5
     }
 
@@ -89,12 +88,10 @@ struct ImpactStats {
         return formatter
     }()
 
-    /// 34.0 → «34», 12.5 → «12.5».
     private static func format(_ value: Double) -> String {
         value.rounded() == value ? String(Int(value)) : String(format: "%.1f", value)
     }
 
-    
     private static func weekStreak(dates: [Date], now: Date, calendar: Calendar) -> Int {
         let weeks = Set(dates.compactMap { calendar.dateInterval(of: .weekOfYear, for: $0)?.start })
         guard var week = calendar.dateInterval(of: .weekOfYear, for: now)?.start else { return 0 }

@@ -4,7 +4,6 @@ extension UIImageView {
 
     // MARK: - Listing image
 
-    
     @MainActor
     @discardableResult
     func showListingImage(_ listing: Listing) -> Task<Void, Never> {

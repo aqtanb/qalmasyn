@@ -1,6 +1,5 @@
 import MapKit
 
-
 struct MapVenue {
 
     // MARK: - Data
@@ -25,14 +24,12 @@ struct MapVenue {
         return "\(items) · from \(priceText)"
     }
 
-   
     var bestDiscount: Int {
         listings.map(\.discountPercent).max() ?? 0
     }
 
     // MARK: - Building
 
-    
     static func makeVenues(from listings: [Listing], now: Date = Date()) -> [MapVenue] {
         let available = listings.filter { $0.pickupUntil > now && $0.quantity > 0 }
         let groups = Dictionary(grouping: available) { listing in
@@ -52,7 +49,6 @@ struct MapVenue {
     }
 }
 
-
 final class VenueAnnotation: NSObject, MKAnnotation {
 
     let venue: MapVenue
@@ -61,7 +57,6 @@ final class VenueAnnotation: NSObject, MKAnnotation {
         venue.coordinate
     }
 
-    
     var title: String? {
         venue.priceText
     }

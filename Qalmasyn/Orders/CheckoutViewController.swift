@@ -1,6 +1,5 @@
 import UIKit
 
-
 final class CheckoutViewController: UIViewController {
 
     // MARK: - Factory
@@ -8,7 +7,6 @@ final class CheckoutViewController: UIViewController {
     private static let storyboardName = "Orders"
     private static let storyboardID = "CheckoutViewController"
 
-   
     static func make(
         listing: Listing,
         lockedPrice: Int,
@@ -113,7 +111,7 @@ final class CheckoutViewController: UIViewController {
         Task { @MainActor [weak self] in
             guard let self else { return }
             do {
-                
+
                 let order = try await OrderService.shared.createOrder(
                     listingId: listing.id,
                     price: lockedPrice,
@@ -144,7 +142,7 @@ final class CheckoutViewController: UIViewController {
     // MARK: - Price lock
 
     private func startPriceLock() {
-        
+
         lockedPrice = min(lockedPrice, listing.currentPrice)
         lockExpiresAt = Date().addingTimeInterval(Constants.lockDuration)
         updateLockLabel()
@@ -182,7 +180,6 @@ final class CheckoutViewController: UIViewController {
         payButton.configuration?.title = "Pay \(Theme.Format.price(total))"
     }
 
-    
     private static func roundUpAmount(for amount: Int) -> Int {
         let remainder = amount % Constants.donationStep
         return Constants.donationStep - remainder
@@ -196,13 +193,11 @@ final class CheckoutViewController: UIViewController {
         payButton.configuration?.title = isPaying ? "" : "Pay \(Theme.Format.price(total))"
         isPaying ? paySpinner.startAnimating() : paySpinner.stopAnimating()
 
-        
         isModalInPresentation = isPaying
         navigationItem.leftBarButtonItem?.isEnabled = !isPaying
         quantityStepper.isEnabled = !isPaying
         donationSwitch.isEnabled = !isPaying
     }
-
 
     // MARK: - Navigation
 

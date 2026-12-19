@@ -1,6 +1,5 @@
 import UIKit
 
-
 final class TargetPriceViewController: UIViewController {
 
     // MARK: - Factory
@@ -8,14 +7,6 @@ final class TargetPriceViewController: UIViewController {
     private static let storyboardName = "Orders"
     private static let storyboardID = "TargetPriceViewController"
 
-    /// Создаёт экран из Orders.storyboard и передаёт данные в init.
-    /// Пример с экрана Detail:
-    /// ```
-    /// let controller = TargetPriceViewController.make(listing: listing, currentTarget: target) { price in
-    ///     // обновить кнопку Target на Detail
-    /// }
-    /// present(controller, animated: true)
-    /// ```
     static func make(
         listing: Listing,
         currentTarget: Int?,
@@ -46,7 +37,6 @@ final class TargetPriceViewController: UIViewController {
     private let currentTarget: Int?
     private let onSave: (Int) -> Void
 
-    
     private lazy var prices: [Int] = listing.reachablePrices.reversed()
     private var selectedPrice = 0
 

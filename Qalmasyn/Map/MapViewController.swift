@@ -112,7 +112,6 @@ final class MapViewController: UIViewController {
             } catch {
                 guard !Task.isCancelled else { return }
                 loadingIndicator.stopAnimating()
-                // При тихом обновлении оставляем уже показанные метки
                 if showsLoading || venues.isEmpty {
                     showLoadError(error)
                 }
@@ -137,8 +136,6 @@ final class MapViewController: UIViewController {
         imageTask?.cancel()
         venueCard.isHidden = true
     }
-
-    
 
     // MARK: - Navigation
 

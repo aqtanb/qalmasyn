@@ -1,6 +1,5 @@
 import Foundation
 
-
 struct OrderItem {
 
     // MARK: - Badge
@@ -18,7 +17,6 @@ struct OrderItem {
 
     // MARK: - Status
 
-    
     var isActive: Bool {
         order.status == .reserved && listing.pickupUntil > Date()
     }
@@ -52,7 +50,6 @@ struct OrderItem {
 
     // MARK: - Loading
 
-    
     static func load() async throws -> [OrderItem] {
         async let ordersRequest = OrderService.shared.fetchOrders()
         async let listingsRequest = ListingService.shared.fetchListings()
@@ -62,7 +59,6 @@ struct OrderItem {
 
     // MARK: - Building
 
-    
     static func makeItems(orders: [Order], listings: [Listing]) -> [OrderItem] {
         let listingsByID = Dictionary(
             listings.map { ($0.id, $0) },
