@@ -84,7 +84,7 @@ struct DiscoverFilter: Equatable {
                 return false
             }
 
-            if listing.price(at: now) > maxPrice {
+            if maxPrice < Self.maxPriceLimit && listing.price(at: now) > maxPrice {
                 return false
             }
 
