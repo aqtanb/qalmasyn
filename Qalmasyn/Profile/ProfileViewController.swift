@@ -1,6 +1,5 @@
 import UIKit
 
-
 final class ProfileViewController: UIViewController {
 
     // MARK: - Types
@@ -49,7 +48,7 @@ final class ProfileViewController: UIViewController {
 
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
-        
+
         updateMenu()
         if case .loaded = state {
             loadStats(showsLoading: false)
@@ -69,7 +68,7 @@ final class ProfileViewController: UIViewController {
     }
 
     @IBAction private func venueTapped(_ sender: UITapGestureRecognizer) {
-       
+
         let scan = ScanViewController.make { [weak self] _ in
             self?.tabBarController?.selectedIndex = Constants.discoverTabIndex
         }
@@ -111,7 +110,6 @@ final class ProfileViewController: UIViewController {
                 state = .loaded(ImpactStats(items: items))
             } catch {
                 guard !Task.isCancelled else { return }
-                // При тихом обновлении оставляем уже показанные цифры
                 if case .loaded = state, !showsLoading {
                     refreshControl.endRefreshing()
                     return
@@ -164,7 +162,6 @@ final class ProfileViewController: UIViewController {
 
     // MARK: - Language
 
-    
     private static var appLanguageName: String {
         let code = Bundle.main.preferredLocalizations.first ?? "en"
         return Locale(identifier: "en").localizedString(forLanguageCode: code)?.capitalized ?? "English"

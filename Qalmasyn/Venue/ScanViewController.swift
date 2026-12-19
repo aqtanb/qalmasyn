@@ -1,6 +1,5 @@
 import UIKit
 
-
 final class ScanViewController: UIViewController {
 
     // MARK: - Factory
@@ -8,7 +7,6 @@ final class ScanViewController: UIViewController {
     private static let storyboardName = "Venue"
     private static let storyboardID = "ScanViewController"
 
-    
     static func make(onPublished: ((Listing) -> Void)? = nil) -> UINavigationController {
         let storyboard = UIStoryboard(name: storyboardName, bundle: nil)
         let scan = storyboard.instantiateViewController(identifier: storyboardID) { coder in
@@ -157,7 +155,6 @@ final class ScanViewController: UIViewController {
 
     // MARK: - Lookup
 
-    
     private func handleScanned(_ code: String) {
         guard code != lastBarcode else { return }
         lookUp(barcode: code)

@@ -1,6 +1,5 @@
 import UIKit
 
-
 final class PostListingViewController: UIViewController {
 
     // MARK: - Factory
@@ -159,7 +158,6 @@ final class PostListingViewController: UIViewController {
         publishButton.configuration?.title = isPublishing ? "" : Constants.publishTitle
         isPublishing ? publishSpinner.startAnimating() : publishSpinner.stopAnimating()
 
-        
         isModalInPresentation = isPublishing
         navigationItem.hidesBackButton = isPublishing
     }
@@ -176,5 +174,4 @@ final class PostListingViewController: UIViewController {
         present(alert, animated: true)
     }
 
-    
 }

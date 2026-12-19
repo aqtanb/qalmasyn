@@ -1,6 +1,5 @@
 import UIKit
 
-
 final class OrderCell: UITableViewCell {
 
     // MARK: - Reuse
@@ -23,7 +22,7 @@ final class OrderCell: UITableViewCell {
 
     override func prepareForReuse() {
         super.prepareForReuse()
-        
+
         imageTask?.cancel()
         imageTask = nil
         itemImageView.image = nil

@@ -1,7 +1,6 @@
 import UIKit
 import CoreImage.CIFilterBuiltins
 
-
 final class PickupCodeViewController: UIViewController {
 
     // MARK: - Factory
@@ -9,7 +8,6 @@ final class PickupCodeViewController: UIViewController {
     private static let storyboardName = "Orders"
     private static let storyboardID = "PickupCodeViewController"
 
- 
     static func make(
         order: Order,
         listing: Listing,
@@ -61,7 +59,6 @@ final class PickupCodeViewController: UIViewController {
     private let showsDoneButton: Bool
     private let onPickedUp: ((Order) -> Void)?
 
-    
     private var qrPayload: String {
         "qalmasyn:order:\(order.id.uuidString):\(order.pickupCode)"
     }
@@ -110,7 +107,6 @@ final class PickupCodeViewController: UIViewController {
     // MARK: - Actions
 
     @IBAction private func slideChanged(_ sender: UISlider) {
-        // Надпись тает по мере того, как ползунок едет вправо
         slideLabel.alpha = CGFloat(1 - sender.value)
     }
 
@@ -218,7 +214,6 @@ final class PickupCodeViewController: UIViewController {
             self.slideLabel.alpha = 1
         }
     }
-
 
     // MARK: - Drawing
 

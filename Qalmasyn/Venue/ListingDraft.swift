@@ -1,18 +1,15 @@
 import Foundation
 
-
 enum DemoVenue {
     static let name = "Qalmasyn Market"
     static let latitude = 43.2380
     static let longitude = 76.9450
 }
 
-
 struct ListingDraft {
 
     // MARK: - Discount
 
-    
     enum Discount: Int {
         case thirty
         case fifty
@@ -42,18 +39,15 @@ struct ListingDraft {
 
     // MARK: - Prices
 
-    
     var minPrice: Int {
         startPrice * (100 - discount.percent) / 100
     }
 
-   
     var dropCount: Int {
         let minutesLeft = Int(pickupUntil.timeIntervalSinceNow / 60)
         return max(1, minutesLeft / Self.dropEveryMinutes)
     }
 
-    
     var dropStep: Int {
         let difference = Double(startPrice - minPrice)
         return max(1, Int((difference / Double(dropCount)).rounded(.up)))
