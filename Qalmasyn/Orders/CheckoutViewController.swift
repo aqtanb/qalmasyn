@@ -124,7 +124,7 @@ final class CheckoutViewController: UIViewController {
                 showPickupCode(for: order)
             } catch {
                 setPaying(false)
-                showError(error)
+                showAlert(title: "Couldn't place the order", message: error.localizedDescription)
             }
         }
     }
@@ -203,15 +203,6 @@ final class CheckoutViewController: UIViewController {
         donationSwitch.isEnabled = !isPaying
     }
 
-    private func showError(_ error: Error) {
-        let alert = UIAlertController(
-            title: "Couldn't place the order",
-            message: error.localizedDescription,
-            preferredStyle: .alert
-        )
-        alert.addAction(UIAlertAction(title: "OK", style: .default))
-        present(alert, animated: true)
-    }
 
     // MARK: - Navigation
 
