@@ -127,7 +127,8 @@ final class MapViewController: UIViewController {
         venueNameLabel.text = venue.name
         venueDistanceLabel.text = venue.distanceText
         venueOffersLabel.text = venue.offersText
-        loadImage(for: venue.cheapest)
+        imageTask?.cancel()
+        imageTask = venueImageView.showListingImage(venue.cheapest)
         venueCard.isHidden = false
     }
 
@@ -137,20 +138,7 @@ final class MapViewController: UIViewController {
         venueCard.isHidden = true
     }
 
-    private func loadImage(for listing: Listing) {
-        imageTask?.cancel()
-        venueImageView.image = UIImage(systemName: listing.category.symbolName)
-        venueImageView.tintColor = listing.category.tintForeground
-        venueImageView.backgroundColor = listing.category.tintBackground
-
-        imageTask = Task { @MainActor [weak self] in
-            guard let urlString = await ListingImageResolver.shared.resolveURL(for: listing),
-                  let image = await ImageLoader.shared.image(from: urlString),
-                  !Task.isCancelled,
-                  let self else { return }
-            venueImageView.image = image
-        }
-    }
+    
 
     // MARK: - Navigation
 

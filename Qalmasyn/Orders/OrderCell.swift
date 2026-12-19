@@ -1,5 +1,6 @@
 import UIKit
 
+
 final class OrderCell: UITableViewCell {
 
     // MARK: - Reuse
@@ -14,10 +15,17 @@ final class OrderCell: UITableViewCell {
     @IBOutlet private weak var badgeView: UIView!
     @IBOutlet private weak var badgeLabel: UILabel!
 
+    // MARK: - Data
+
+    private var imageTask: Task<Void, Never>?
+
     // MARK: - Lifecycle
 
     override func prepareForReuse() {
         super.prepareForReuse()
+        
+        imageTask?.cancel()
+        imageTask = nil
         itemImageView.image = nil
         titleLabel.text = nil
         subtitleLabel.text = nil
@@ -31,7 +39,7 @@ final class OrderCell: UITableViewCell {
         subtitleLabel.text = item.subtitle
         badgeLabel.text = item.badgeText
         applyBadgeColors(for: item.badge)
-        itemImageView.loadImage(from: item.listing.imageLink)
+        imageTask = itemImageView.showListingImage(item.listing)
     }
 
     // MARK: - Private
